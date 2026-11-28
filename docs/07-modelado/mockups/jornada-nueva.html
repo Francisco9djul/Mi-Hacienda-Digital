@@ -55,26 +55,32 @@
 
       <!-- Vacunar -->
       <div class="form-grid campos-tipo" data-para="vacunar">
-        <div class="campo"><label>Vacuna <span class="req">*</span></label><select class="input"><option selected>Carbunclo (plan: sep – nov)</option><option>Mancha-gangrena-enterotoxemia 1.ª dosis (plan: oct – nov)</option><option>Brucelosis (plan: dic – ene)</option><option>Aftosa</option><option>Diarrea de los terneros (Rotatec)</option></select></div>
+        <div class="campo"><label>Vacuna <span class="req">*</span></label><select class="input"><option selected>Carbunclo (plan: sep – nov)</option><option>Mancha-gangrena-enterotoxemia (plan: 1.ª oct – nov, 2.ª 21 a 45 días después)</option><option>Brucelosis (plan: dic – ene)</option><option>Aftosa</option><option>Diarrea de los terneros (Rotatec)</option></select></div>
         <div class="campo"><label>Marca / laboratorio</label><input class="input" value="Laboratorio Sur" disabled><span class="ayuda">Sale del producto elegido.</span></div>
         <div class="campo"><label>Serie <span class="req">*</span></label><input class="input mono" value="4410"></div>
-        <div class="campo"><label>Vencimiento de la serie</label><input class="input" type="month" value="2027-03"></div>
+        <div class="campo"><label>Vencimiento de la serie</label><input class="input" type="month" value="2027-03" data-venc-serie><span class="ayuda">Probá poner un mes anterior a la vacunación.</span></div>
+        <div class="completo aviso warn oculto" data-serie-vencida><i data-ico="aviso"></i><div></div></div>
+        <div class="campo"><label>Fecha de vacunación <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"><span class="ayuda">Se copia a todas las categorías que marques. Si alguna fue otro día, cambiala en su fila.</span></div>
         <div class="completo">
           <span class="label">Categorías y fecha de cada una <span class="req">*</span></span>
           <div class="tabla-wrap responsive" style="margin-top:.5rem">
             <table class="tabla">
               <thead><tr><th class="centro"><input type="checkbox" aria-label="Todas las categorías"> Todas</th><th>Categoría</th><th class="num">Animales</th><th>Fecha</th><th>Plan</th></tr></thead>
               <tbody>
-                <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Categoría">Vacas</td><td data-label="Animales" class="num">92</td><td data-label="Fecha">—</td><td data-label="Plan"><span class="badge ok">Ya vacunadas 08/10</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vacas</td><td data-label="Animales" class="num">3 de 92</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td><td data-label="Plan"><span class="badge warn">3 pendientes · 89 vacunadas 08/10</span> <a href="#">Ver cuáles</a></td></tr>
                 <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Categoría">Toros</td><td data-label="Animales" class="num">4</td><td data-label="Fecha">—</td><td data-label="Plan"><span class="badge ok">Ya vacunados 08/10</span></td></tr>
                 <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vaquillonas</td><td data-label="Animales" class="num">5</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td><td data-label="Plan"><span class="badge danger">Pendiente</span></td></tr>
                 <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Novillitos</td><td data-label="Animales" class="num">1</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-12"></td><td data-label="Plan"><span class="badge danger">Pendiente</span></td></tr>
                 <tr><td class="centro sin-label"><input type="checkbox" disabled></td><td data-label="Categoría" style="color:var(--gris)">Terneros al pie</td><td data-label="Animales" class="num">87</td><td data-label="Fecha">—</td><td data-label="Plan">No corresponde (menos de 8 meses)</td></tr>
               </tbody>
-              <tfoot><tr><td></td><td>Total</td><td class="num"><strong>6</strong></td><td colspan="2"></td></tr></tfoot>
+              <tfoot><tr><td></td><td>Total</td><td class="num"><strong>9</strong></td><td colspan="2"></td></tr></tfoot>
             </table>
           </div>
-          <span class="ayuda">La vacuna se registra para todos los animales de las categorías elegidas: no hace falta cargar caravanas. La dosis no se carga.</span>
+          <span class="ayuda">La vacuna se registra para todos los animales de las categorías elegidas: no hace falta cargar caravanas. Si a cada animal le toca la 1.ª o la 2.ª dosis lo calcula el sistema. En una categoría vacunada a medias, se registra solo a los que les falta.</span>
+        </div>
+        <div class="campo completo">
+          <label><input type="checkbox"> No cuenta para el plan</label>
+          <span class="ayuda">Marcalo solo si es una aplicación extra (por ejemplo, por un brote). Si no, aunque la des antes o después de los meses del plan, cuenta para esta campaña y no te vuelve a aparecer como pendiente.</span>
         </div>
       </div>
 
@@ -100,6 +106,7 @@
         <div class="campo"><label>Contra qué <span class="req">*</span></label><select class="input"><option selected>Parásitos internos</option><option>Mosca de los cuernos</option><option>Piojo</option><option>Sarna</option></select></div>
         <div class="campo"><label>Producto <span class="req">*</span></label><select class="input"><option>Ivermectina 1% (inyectable)</option><option selected>Doramectina (inyectable)</option><option>Levamisol (inyectable)</option><option>Cipermetrina (pour-on)</option><option>Cipermetrina (baño de aspersión)</option></select></div>
         <div class="completo aviso info"><i data-ico="info"></i><div>La última desparasitación interna fue con <strong>ivermectina</strong> (14/04/2026). Para rotar, conviene otra droga: elegiste <strong>doramectina</strong>.</div></div>
+        <div class="campo"><label>Fecha de desparasitación <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"><span class="ayuda">Se copia a todas las categorías que marques. Si alguna fue otro día, cambiala en su fila.</span></div>
         <div class="completo">
           <span class="label">Categorías y fecha de cada una <span class="req">*</span></span>
           <div class="tabla-wrap responsive" style="margin-top:.5rem">
@@ -664,6 +671,24 @@
         }
       }
     });
+  });
+</script>
+<script>
+  // Serie vencida: compara el vencimiento (mes) con la fecha más tardía de la vacunación
+  document.addEventListener("DOMContentLoaded", function () {
+    var sec = document.querySelector('[data-para="vacunar"]');
+    var venc = sec.querySelector("[data-venc-serie]"), aviso = sec.querySelector("[data-serie-vencida]");
+    function revisar() {
+      var fechas = [].map.call(sec.querySelectorAll('input[type="date"]'), function (i) { return i.value; }).filter(Boolean).sort();
+      var ultima = fechas[fechas.length - 1], v = venc.value;
+      var vencida = v && ultima && ultima.slice(0, 7) > v;
+      aviso.classList.toggle("oculto", !vencida);
+      if (vencida) {
+        var p = v.split("-"), f = ultima.split("-");
+        aviso.lastElementChild.innerHTML = "La serie <strong>venció en " + p[1] + "/" + p[0] + "</strong>, antes de la vacunación del " + f[2] + "/" + f[1] + "/" + f[0] + ". Podés guardar igual: queda marcada como <strong>serie vencida</strong> en el historial.";
+      }
+    }
+    sec.addEventListener("input", revisar); sec.addEventListener("change", revisar); revisar();
   });
 </script>
 

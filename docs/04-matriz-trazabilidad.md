@@ -23,9 +23,9 @@
 | RF-013 | Genealogía | OE-01, OE-03 | M2 | HU-13 | CP-013 | S | 3 | Pendiente |
 | RF-014 | Importar desde planilla | OE-01 | M2 | HU-14 | CP-014 | M | 3 | Pendiente |
 | RF-015 | Jornada: evento para varios animales | OE-01, OE-06 | M2 | HU-15 | CP-015 | M | 3 | Pendiente |
-| RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d | M | 4 | Pendiente |
+| RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d, CP-016e, CP-016f | M | 4 | Pendiente |
 | RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-016d, CP-038f | M | 4 | Pendiente |
-| RF-018 | Plan sanitario anual | OE-02 | M3 | HU-18 | CP-018 | M | 4 | Pendiente |
+| RF-018 | Plan sanitario anual | OE-02 | M3 | HU-18 | CP-018, CP-018d, CP-018e, CP-018f, CP-018g | M | 4 | Pendiente |
 | RF-019 | Alertas sanitarias | OE-02 | M3 | HU-19 | CP-019, CP-016b | M | 4 | Pendiente |
 | RF-020 | Historial sanitario | OE-02 | M3 | HU-20 | CP-020 | M | 4 | Pendiente |
 | RF-021 | Registrar celos (opcional) | OE-03 | M4 | HU-21 | CP-021 | C | 5 | Pendiente |
@@ -77,6 +77,7 @@
 | RNF-012 | Costo de operación USD 0 | — | Plan contratado sin cargo | 2 | Pendiente |
 | RNF-013 | API REST separada (preparado para PWA) | — | Revisión de arquitectura | 2 | Pendiente |
 | RNF-014 | Sin borrado físico | OE-01, OE-05 | CP-N14 | 3–7 | Pendiente |
+| RNF-015 | UUID, reenvío sin duplicar y fecha de carga (preparado para offline) | — | CP-N15 | 2–6 | Pendiente |
 
 ## Reglas de negocio
 
@@ -96,7 +97,7 @@
 | RN-012 | RF-029 | CP-029 |
 | RN-013 | RF-005, RF-014 | CP-005b |
 | RN-014 | RF-015, RF-026 | CP-026b |
-| RN-015 | RF-018, RF-019 | CP-018b |
+| RN-015 | RF-016, RF-018, RF-019 | CP-018b, CP-018g |
 | RN-016 | RF-024, RF-030, RF-039 | CP-039 |
 | RN-017 | RF-039 | CP-039 |
 | RN-018 | RF-015, RF-026 | CP-026b |
@@ -104,7 +105,7 @@
 | RN-020 | RF-015, RF-041 | CP-041 |
 | RN-021 | RF-017, RF-038 | CP-017c, CP-038b, CP-038c |
 | RN-022 | RF-018, RF-019 | CP-018c |
-| RN-023 | RF-016, RF-017 | CP-016 |
+| RN-023 | RF-016, RF-017 | CP-016, CP-016e |
 | RN-024 | RF-044 | CP-044 |
 | RN-025 | RF-013 | CP-013b |
 | RN-026 | RF-041 | CP-041b |
@@ -112,6 +113,9 @@
 | RN-028 | RF-030, RF-038 | CP-038d |
 | RN-029 | RF-038, RF-048 | CP-038e |
 | RN-030 | RF-017, RF-038 | CP-038f |
+| RN-031 | RF-016, RF-017, RF-018, RF-019, RF-031 | CP-018d, CP-018e, CP-018f |
+| RN-032 | RF-018, RF-019 | CP-018g |
+| RN-033 | RF-016, RF-020 | CP-016f |
 
 ## Cobertura
 
@@ -146,3 +150,7 @@
 | 0.16 | 2026-11-07 | Francisco Garcia Martinez | RN-021 con RF-017; nueva RN-028; CP-017c y CP-038d |
 | 0.17 | 2026-11-07 | Francisco Garcia Martinez | Nueva RN-029; CP-038e |
 | 0.18 | 2026-11-07 | Francisco Garcia Martinez | Nueva RN-030; CP-038f |
+| 0.19 | 2026-11-28 | Francisco Garcia Martinez | RNF-015 |
+| 0.20 | 2026-11-28 | Francisco Garcia Martinez | RN-031 y RN-032; CP-018d a CP-018g |
+| 0.21 | 2026-11-28 | Francisco Garcia Martinez | CP-016e |
+| 0.22 | 2026-11-28 | Francisco Garcia Martinez | RN-033; CP-016f |

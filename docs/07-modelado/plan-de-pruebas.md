@@ -8,7 +8,7 @@ Verificar que Mi Hacienda Digital cumple los requisitos funcionales y no funcion
 
 ## 2. Alcance
 
-- **Incluye:** todos los RF (RF-001 a RF-037), los RNF verificables (RNF-001 a RNF-010 y RNF-014) y todas las reglas de negocio (RN-001 a RN-012).
+- **Incluye:** todos los RF (RF-001 a RF-037), los RNF verificables (RNF-001 a RNF-010, RNF-014 y RNF-015) y todas las reglas de negocio (RN-001 a RN-012).
 - **Excluye:** pruebas de carga masiva (más allá de 5.000 animales), pruebas de penetración profesionales y funcionalidades de la v2.0.
 
 ## 3. Niveles y tipos de prueba
@@ -62,6 +62,8 @@ Verificar que Mi Hacienda Digital cumple los requisitos funcionales y no funcion
 | CP-016c | RF-016, RF-047 | Cargar una fila "3 vacas" sin más datos; identificar una como AB123 B081, marcar otra como "ya la vacuné" el 15/10 sin identificarla y cerrar la tercera con motivo "se vendió" | La fila genera 3 avisos; AB123 B081 queda con la vacuna de la jornada *no aplicada* y su aviso sigue, ahora con la caravana y también en su ficha; los otros dos desaparecen de Pendientes; las tres acciones figuran en la auditoría (RN-027) |
 | CP-017 | RF-017 | Cargar una vaca enferma (por caravana) con un tratamiento de 21 días de retiro; desparasitar todas las categorías | La vaca figura "no apta para venta" hasta fecha + 21 (RN-009); la desparasitación queda para todo el rodeo con la fecha de cada categoría |
 | CP-017c | RF-017 | Cargar un caso sin identificar (Terneros al pie, colorado, "estaba rengo") con oxitetraciclina (28 días de retiro) | Avisa que no se puede controlar el retiro; el caso y su tratamiento figuran en el historial, en ninguna ficha, y ningún animal queda no apto para venta (RN-021) |
+| CP-016e | RF-016 | Carbunclo ya aplicado a 89 de las 92 vacas; nueva vacunación con fecha general 10/10 marcando Vacas y Toros, y cambiar la de Toros al 12/10 | Vacas muestra "3 pendientes de 92" y se registra solo a esas 3 el 10/10; los toros quedan el 12/10; el total suma 7 (RN-023) |
+| CP-016f | RF-016, RF-020 | Vacunar el 10/10/2026 con una serie que vence en 09/2026; guardar igual; luego con una que vence en 10/2026 | Con 09/2026 avisa antes de guardar y la vacunación queda "serie vencida" en el historial y en la búsqueda por serie; con 10/2026 no avisa (RN-033) |
 | CP-016d | RF-016, RF-017 | Vacunar carbunclo a Vacas y Toros cargando en campos separados AB123 B081, AB123 B094, otra vez AB123 B094 y AB123 B990 (no existe); agregar una caravana de otra categoría y quitarla; repetir en una desparasitación | Cada campo avisa al cargarlo: repetida, inexistente o de otra categoría; con un solo campo no se ofrece "Quitar"; una caravana quitada no cuenta; al corregirlas quedan 2 animales sin el evento, cada uno con su aviso en Pendientes y en su ficha (RN-027) |
 | CP-017b | RF-017, RF-047 | Desparasitar contra piojo a todas las categorías excluyendo una vaca por caravana y cargando una fila "2 terneros"; identificar después uno por madre y seña | Tres avisos en Pendientes: la vaca con su caravana y los 2 terneros sin identificar; al identificar uno, su desparasitación queda *no aplicada* y su aviso sigue con los datos del ternero (RN-027, RN-021) |
 | CP-018 | RF-018 | Crear el plan del año y copiarlo al siguiente | El plan copiado tiene los mismos ítems con el año nuevo |
@@ -111,6 +113,10 @@ Verificar que Mi Hacienda Digital cumple los requisitos funcionales y no funcion
 | CP-038e | RF-038, RF-048 | Cargar en curso un ternero por la madre y uno sin identificar; desde Pendientes ir a Sanidad; finalizar el primero como "se recuperó" y el segundo como "murió"; repetir como Peón; cargar otro caso en curso y dar de baja al animal por venta | Cada uno figura en Pendientes con su dato y sin botón para finalizarlo; al finalizarlo en Sanidad, el aviso desaparece de Pendientes y baja el contador sin hacer nada más; los casos siguen en el historial con su fecha; el segundo aplica la RN-028; el Peón solo puede indicar "se recuperó"; con la venta, el caso deja de figurar (RN-029) |
 | CP-038f | RF-017, RF-038 | Cargar una vaca enferma sin tratamiento y filtrar la grilla por "sin tratamiento" y "en curso"; en Sanidad, agregar uno con 14 días de retiro y otro con 28 | El animal se carga una sola vez, figura en la misma grilla con y sin tratamiento, los filtros lo muestran según corresponda y sigue "en tratamiento"; el caso muestra los dos tratamientos; queda no apto hasta que termine el retiro más largo; no hay otra forma de cargar un tratamiento suelto (RN-030, RN-009) |
 | CP-018c | RF-018, RF-019 | Plan con mosca (dic – mar, 3 aplicaciones) y una sola aplicación hecha | El pendiente sigue y muestra "1 de 3" (RN-022) |
+| CP-018d | RF-016, RF-018 | Plan con carbunclo (sep – nov); vacunar las vacas el 15/08/2026 y consultar los pendientes en septiembre | Las vacas no figuran como pendientes en 2026; la vacuna queda "adelantada"; en septiembre de 2027 vuelven a figurar (RN-031) |
+| CP-018e | RF-016, RF-019 | Plan con carbunclo (sep – nov) sin vacunar a los toros; en diciembre vacunarlos el 10/12/2026 | En diciembre figuran atrasados; después de cargarla dejan de figurar y la vacuna queda "fuera de término" (RN-031) |
+| CP-018f | RF-016, RF-018 | Carbunclo ya aplicado a las vacas en octubre; aplicarles otra en enero marcando "No cuenta para el plan", y otra en febrero sin marcarla | Las dos quedan en el historial; ninguna cambia la campaña 2026 ni cumple la de 2027 (RN-031) |
+| CP-018g | RF-018, RF-019 | Rotatec con 2.ª dosis entre 21 y 45 días; 1.ª a 40 vacas el 10/03 y a 5 vacas el 20/04; cargar la 2.ª a una a los 10 días, a otra a los 60 días, y vacunar una vaca comprada sin 1.ª | El sistema asigna 1.ª o 2.ª sin elegirla; la 2.ª de cada vaca vence según su 1.ª; a los 10 días avisa antes de guardar; a los 60 días cuenta como 2.ª fuera de término; la comprada recibe la 1.ª y se le pide la 2.ª (RN-015, RN-032) |
 
 ## 7. Casos de prueba no funcionales
 
@@ -127,6 +133,7 @@ Verificar que Mi Hacienda Digital cumple los requisitos funcionales y no funcion
 | CP-N09 | RNF-009 | Listado con 5.000 animales, red limitada a 2 Mbps (DevTools) | Carga en < 3 s |
 | CP-N10 | RNF-010 | Revisar fechas y números en pantallas y exportaciones | dd/mm/aaaa y separadores argentinos |
 | CP-N14 | RNF-014 | Dar de baja y anular, luego revisar la base | Los registros siguen existiendo con su estado |
+| CP-N15 | RNF-015 | Enviar dos veces a la API la misma alta con un UUID generado por el cliente, con fecha del hecho anterior a hoy | Queda un solo registro, con la fecha del hecho y la fecha de carga |
 
 ## 8. Pruebas de aceptación con el productor
 
@@ -184,3 +191,7 @@ Los defectos se registran como *issues* en GitHub con la etiqueta `bug` y su sev
 | 0.21 | 2026-11-07 | Francisco Garcia Martinez | CP-015, CP-017, CP-017c y CP-044 actualizados; nuevo CP-038f: tratamientos dentro del caso |
 | 0.22 | 2026-11-07 | Francisco Garcia Martinez | CP-038e y CP-038f: tratar y finalizar en Sanidad |
 | 0.23 | 2026-11-07 | Francisco Garcia Martinez | CP-038f: una sola grilla de enfermos y filtros |
+| 0.24 | 2026-11-28 | Francisco Garcia Martinez | CP-N15 (RNF-015) |
+| 0.25 | 2026-11-28 | Francisco Garcia Martinez | CP-018d a CP-018g: aplicaciones fuera de la ventana y 2.ª dosis (RN-031, RN-032) |
+| 0.26 | 2026-11-28 | Francisco Garcia Martinez | CP-016e: fecha general y categoría vacunada a medias (RN-023) |
+| 0.27 | 2026-11-28 | Francisco Garcia Martinez | CP-016f: serie vencida (RN-033) |

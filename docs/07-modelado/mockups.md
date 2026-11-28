@@ -295,3 +295,6 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.23 | 2026-11-07 | Francisco Garcia Martinez | Se quita "Tratar un animal": el tratamiento se carga en "Animal enfermo" o con "Agregar tratamiento" en Pendientes (P04, P06, P12, P13) |
 | 0.24 | 2026-11-07 | Francisco Garcia Martinez | Agregar tratamiento y finalizar pasan a Sanidad (P13); Pendientes (P12) solo avisa y se actualiza |
 | 0.25 | 2026-11-07 | Francisco Garcia Martinez | Sanidad (P13): filtros de tratamiento y evolución en Animales enfermos |
+| 0.26 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): dosis asignada por el sistema y "No cuenta para el plan"; Plan sanitario (P14): plazo de la 2.ª dosis en días (RN-031, RN-032) |
+| 0.27 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): fecha general en vacunación y desparasitación; categoría vacunada a medias (RN-023) |
+| 0.28 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): aviso de serie vencida (RN-033); Plan sanitario (P14): el formulario incluye desparasitaciones y análisis |

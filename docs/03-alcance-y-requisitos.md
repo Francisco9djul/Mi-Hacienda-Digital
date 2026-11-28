@@ -142,7 +142,7 @@ La versión 1.0 incluirá:
 ### 7.3 Limitaciones y restricciones
 
 - **Uso principal en PC:** las pantallas se diseñan primero para computadora. En celular serán usables, pero no se optimizan para carga intensiva en el campo.
-- **Requiere conexión a internet:** la versión 1.0 no funciona sin conexión.
+- **Requiere conexión a internet:** la versión 1.0 no funciona sin conexión, tampoco en una notebook llevada al campo.
 - **Conectividad rural:** el productor tiene buena conexión en su casa, pero el sistema igual debe ser liviano (ver RNF-009).
 - **Usuario con poca experiencia tecnológica:** limita la complejidad de las pantallas y obliga a capacitar.
 - **Un solo desarrollador y 230 horas:** el alcance debe ajustarse a esa capacidad. Las funcionalidades no esenciales pasan a la v2.0.
@@ -163,7 +163,7 @@ La versión 1.0 incluirá:
 No forman parte de la versión 1.0:
 
 - **Aplicación móvil nativa** (Android o iOS).
-- **Funcionamiento sin conexión (offline)** y sincronización: previstos como PWA en la v2.0.
+- **Funcionamiento sin conexión (offline)** y sincronización: previstos como PWA en la v2.0. La v1.0 solo deja la base preparada (RNF-015).
 - **Lectores RFID**, bastones electrónicos o balanzas electrónicas. El número de la caravana electrónica sí se puede cargar a mano.
 - **Integración con SENASA / SIGSA** o generación de DT-e.
 - **Gestión económica:** costos, compras de insumos y de productos veterinarios, facturación, liquidaciones o impuestos. Sí se registran los datos comerciales de cada venta de hacienda y su cobro (RF-041) y de cada compra de animales (RF-043).
@@ -262,6 +262,7 @@ No forman parte de la versión 1.0:
 | RNF-012 | Costo | El costo mensual de operación de la v1.0 deberá ser **USD 0**: hosting, base de datos y respaldos en planes gratuitos, sin dominio pago. |
 | RNF-013 | Mantenibilidad | El sistema deberá separar el frontend de una API REST, para que pueda incorporarse una PWA (v2.0) sin reescribir la lógica de negocio. |
 | RNF-014 | Integridad | Ningún registro de animal ni de evento se eliminará físicamente: se anula o se da de baja, conservando la trazabilidad. |
+| RNF-015 | Mantenibilidad | Para incorporar la carga offline (v2.0), los registros usarán identificadores UUID que puede generar el cliente, reenviar un alta con el mismo identificador no la duplicará, y la fecha del hecho se guardará separada de la fecha de carga. |
 
 ### 8.3 Reglas de negocio
 
@@ -281,7 +282,7 @@ No forman parte de la versión 1.0:
 | RN-012 | Los índices reproductivos se calculan por temporada de servicio (en Los Álamos, de fines de agosto a principios de enero; las fechas cambian cada año), tomando como base las hembras que entraron en servicio en esa temporada. |
 | RN-013 | La caravana sigue el formato oficial de SENASA: 2 letras, 3 números, 1 letra y 3 números (por ejemplo, AB123 B081). Se guarda en mayúsculas y sin espacios, y se muestra con un espacio en el medio. La primera parte (2 letras y 3 números) es el código del establecimiento y la segunda (1 letra y 3 números), el número del animal: al caravanear animales nacidos en el campo, el sistema completa el código del establecimiento (AB123). Si el animal tiene caravana electrónica, se guarda también su número (opcional, único entre animales activos). ⚠️ *Validar el formato con la normativa de SENASA antes de implementar.* |
 | RN-014 | Al vender terneros sin destetar, el sistema registra en la misma fecha su destete, el peso promedio (RN-020) y la caravana de cada uno, y después la baja por venta. |
-| RN-015 | La segunda dosis de una vacuna del plan se pide solo a los animales que recibieron la primera en la misma campaña. |
+| RN-015 | La dosis no se elige al cargar: el sistema la asigna a cada animal. Su primera aplicación del producto en la campaña es la 1.ª dosis y la siguiente, la 2.ª. La 2.ª se pide solo a los animales que recibieron la 1.ª en la misma campaña, y su plazo se cuenta desde la fecha de la 1.ª (RN-032), no desde los meses del plan. |
 | RN-016 | Un ternero que nace muerto o que muere antes del destete cuenta en la mortalidad de terneros de su temporada de parición. |
 | RN-017 | En el % de terneros enfermos, cada ternero cuenta una sola vez por enfermedad y temporada, aunque tenga varios casos. |
 | RN-018 | En el destete y la venta, los terneros al pie se eligen por sexo, pelaje y cantidad (el productor no sabe de qué madre es cada uno). El sistema toma los terneros al pie de cada grupo, de mayor a menor edad, y les asigna las caravanas cargadas. Su vínculo con la madre queda marcado como "no verificado". |
@@ -289,7 +290,7 @@ No forman parte de la versión 1.0:
 | RN-020 | En una venta se carga el peso total del lote y el % de desbaste. Kilos netos = kilos × (1 − desbaste); bruto = kilos netos × precio por kilo; neto = bruto − comisión − gastos. Cada animal vendido queda con el peso promedio (kilos netos ÷ cantidad), marcado como promedio. |
 | RN-021 | Un caso de enfermedad identifica al animal de una de tres formas: **por caravana**; **por la madre**, en un ternero al pie, con la caravana de su madre; o **sin identificar**, con su categoría y, de forma opcional, pelaje y observación. Los dos primeros quedan en la ficha del animal y en el historial de enfermedades. Uno sin identificar, como el que perdió la caravana y no se sabe cuál es, queda solo en ese historial, no se puede identificar después y, en un ternero, cuenta como un ternero distinto en el % de enfermos. Si lleva un producto con retiro, no se controla la RN-009, porque no se sabe qué animal es. |
 | RN-022 | Un ítem del plan con varias aplicaciones mínimas (por ejemplo, 3 contra la mosca en verano) sigue pendiente hasta que se completan todas dentro de la ventana. El pendiente muestra cuántas van ("mosca: 1 de 3"). |
-| RN-023 | Una vacunación o desparasitación por categoría se registra para todos los animales activos de las categorías elegidas (y que cumplan las condiciones del ítem del plan), en la fecha indicada para cada categoría. Los animales que no pasaron por la manga se excluyen por caravana o, si no se sabe cuáles fueron, se indican por categoría, con pelaje y observación opcionales (RN-027). |
+| RN-023 | Una vacunación o desparasitación por categoría se registra para todos los animales activos de las categorías elegidas (y que cumplan las condiciones del ítem del plan), en la fecha indicada para cada categoría (una fecha general que se copia a todas y se puede cambiar en cada una). En una categoría en la que parte de los animales ya recibió ese ítem del plan en la campaña, se registra solo a los que les falta, y la pantalla muestra cuántos son ("3 pendientes de 92"). Los animales que no pasaron por la manga se excluyen por caravana o, si no se sabe cuáles fueron, se indican por categoría, con pelaje y observación opcionales (RN-027). |
 | RN-024 | Un recordatorio de seguimiento aparece en el tablero y en Pendientes desde su fecha hasta que se marca como hecho. Los avisos se ven dentro del sistema (no hay correo ni WhatsApp en la v1.0). |
 | RN-025 | La madre de un ternero se puede corregir (por ejemplo, "era otra vaca"). El cambio queda en la auditoría con fecha, usuario y motivo, y los índices se recalculan. |
 | RN-026 | Una venta puede cobrarse en varias cuotas. Queda pendiente de cobro hasta que se cobran todas, y cada cuota vencida sin cobrar aparece en Pendientes. |
@@ -297,6 +298,9 @@ No forman parte de la versión 1.0:
 | RN-028 | Si un animal sin identificar muere, el caso queda como muerto en el historial de enfermedades y cuenta una vez en la mortalidad. El stock de su categoría baja en 1: el sistema da de baja por muerte a un animal activo de esa categoría y pelaje (o de cualquier pelaje, si no se sabe), primero los sin caravana y de mayor a menor edad, sin atribuirle el caso. Si no hay ninguno, avisa y el stock no cambia. Al anular el caso, ese animal vuelve a estar activo. |
 | RN-029 | Todo caso de enfermedad con evolución en curso, identificado o no, figura en Pendientes y en el tablero hasta que se finaliza en Sanidad, indicando la fecha y si el animal se recuperó o murió; no vence con el tiempo. Pendientes solo avisa y lleva a Sanidad: el aviso se actualiza solo. Si se recuperó, el caso sigue en el historial y sale de Pendientes. Si murió, se da de baja con la enfermedad como causa o, sin identificar, se aplica la RN-028; por la RN-011, esta opción es solo del administrador. Si un animal identificado se da de baja por otro motivo, su caso deja de figurar en Pendientes. |
 | RN-030 | Todo tratamiento individual pertenece a un caso de enfermedad y toma de él al animal: no hay tratamientos sueltos. Un caso puede no tener tratamiento o tener varios, cargados con el caso o después, en Sanidad. La evolución es del caso, no de cada tratamiento. Si hay varios con retiro, el animal queda no apto hasta que termine el último (RN-009). |
+| RN-033 | Si alguna fecha de aplicación de una vacunación es posterior al mes de vencimiento de la serie, el sistema avisa antes de guardar. Si se confirma, se registra igual y queda marcada como "serie vencida" en el historial y en la búsqueda por serie. |
+| RN-031 | Una vacunación, desparasitación o análisis del plan cuenta para la campaña cuya ventana está más cerca de la fecha en que se aplicó, aunque sea antes o después de la ventana: el animal no vuelve a figurar como pendiente por algo que ya recibió. Si se aplicó fuera de la ventana, queda marcada "adelantada" o "fuera de término". Las condiciones del ítem (edad, sexo, preñez) se evalúan a la fecha de aplicación. Si esa campaña ya estaba cumplida para el animal, o si al cargarla se marca "No cuenta para el plan" (por ejemplo, por un brote), queda solo en el historial. ⚠️ Supuesto — a validar con el productor. |
+| RN-032 | El ítem del plan de una 2.ª dosis indica entre cuántos días después de la 1.ª se da (por defecto, el intervalo de refuerzo del producto). La 2.ª dosis figura como próxima 30 días antes de ese plazo (RN-010), pendiente durante el plazo y atrasada cuando termina. Si se carga antes del mínimo, el sistema avisa y, si se confirma, la registra como 2.ª. Si se carga después del máximo, cuenta como 2.ª "fuera de término", sin reiniciar el esquema. Un animal que recibe su primera aplicación en la ventana de la 2.ª (por ejemplo, una vaca comprada) la recibe como 1.ª, y su 2.ª se pide después. Una tercera aplicación en la campaña queda solo en el historial. ⚠️ Supuesto — a validar con el productor (plazos de cada vacuna). |
 
 ### 8.4 Matriz de trazabilidad
 
@@ -335,3 +339,7 @@ Ver [05 — EDT](05-edt.md).
 | 0.23 | 2026-11-07 | Francisco Garcia Martinez | RN-029 y RF-038, RF-048: los animales en tratamiento quedan en Pendientes hasta finalizarlos |
 | 0.24 | 2026-11-07 | Francisco Garcia Martinez | RN-030: el tratamiento pertenece al caso de enfermedad, con una sola carga; RF-017, RF-038 y RN-021 |
 | 0.25 | 2026-11-07 | Francisco Garcia Martinez | RN-029 y RN-030: agregar tratamientos y finalizar se hace en Sanidad; Pendientes se actualiza solo |
+| 0.26 | 2026-11-28 | Francisco Garcia Martinez | RNF-015: base preparada para la carga offline de la v2.0 |
+| 0.27 | 2026-11-28 | Francisco Garcia Martinez | RN-015 (la dosis la asigna el sistema); nuevas RN-031 (aplicación fuera de la ventana) y RN-032 (plazo de la 2.ª dosis) |
+| 0.28 | 2026-11-28 | Francisco Garcia Martinez | RN-023: fecha general de la jornada y categorías vacunadas a medias |
+| 0.29 | 2026-11-28 | Francisco Garcia Martinez | Nueva RN-033: aviso de serie vencida |

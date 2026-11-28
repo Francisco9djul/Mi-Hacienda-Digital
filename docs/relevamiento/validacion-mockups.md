@@ -62,6 +62,7 @@
 ## 3. Jornadas (cargar muchos animales de una vez) *(pregunta 43)*
 
 - [ ] **F10 — Vacunar** (por categoría, con marca, serie y vencimiento) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=vacunar)
+  - Mostrar: una sola fecha para todas las categorías, que se cambia en la que fue otro día; las vacas vacunadas a medias ("3 pendientes de 92"); el aviso de serie vencida (poner un vencimiento anterior).
   - Mostrar: si faltaron animales, carga una o varias caravanas o, si no se acuerda, por categoría con pelaje y observación ("vaca colorada, la que estaba renga"). Queda con aviso en [Pendientes](../07-modelado/mockups/alertas.html) y con **Resolver** elige la caravana entre las vacas coloradas, marca que ya la vacunó o que no se va a vacunar.
   - Fecha OK: ____ · Observaciones:
 - [ ] **F11 — Desparasitar** (por categoría, contra qué, aviso para rotar la droga) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=desparasitar)
@@ -109,7 +110,7 @@
 - [ ] **F28 — Historial y búsqueda por serie de vacuna** · [historial](../07-modelado/mockups/sanidad.html#historial)
   - Fecha OK: ____ · Observaciones:
 - [ ] **F29 — Plan sanitario anual** · [plan sanitario](../07-modelado/mockups/plan-sanitario.html)
-  - Mostrar: vacunas, desparasitaciones y análisis con sus meses; ítems inactivos (neumonía, aftosa estratégica).
+  - Mostrar: vacunas, desparasitaciones y análisis con sus meses; ítems inactivos (neumonía, aftosa estratégica); plazo de la 2.ª dosis en días desde la 1.ª.
   - Preguntar: ¿está bien el plan? Confirmar que la mosca va de diciembre a marzo. Llevar también el [plan relevado](plan-sanitario-establecimiento.md).
   - Fecha OK: ____ · Observaciones:
 
@@ -167,7 +168,10 @@
 - [ ] ¿Qué significa "(Azul)" al lado de algunas vacas en el cuaderno?
 - [ ] En la vacunación, "la fecha de la categoría": ¿es la fecha en que se vacunó cada categoría?
 - [ ] ¿De qué tamaño es la pantalla de su PC?
+- [ ] Más adelante, ¿cargaría en el campo con un celular o llevando una notebook, o seguiría anotando en papel? ¿Hay señal donde está la manga? *(PWA, v2.0)*
 - [ ] Cuando falta un animal y no se acuerda de la caravana, ¿le sirve anotar la categoría, el pelaje y una observación ("vaca colorada, la que estaba renga")? ¿Le sirve que todos los que no se vacunaron queden con aviso hasta resolverlos, y elegir la caravana después entre las vacas de ese pelaje? *(RN-027)*
+- [ ] Si adelanta o atrasa una vacuna, ¿esa aplicación reemplaza a la del año, o hay casos en que tendría que volver a darla? *(RN-031)*
+- [ ] Para Rotatec y mancha, ¿entre cuántos días después de la 1.ª da la 2.ª? Si pasa mucho tiempo, ¿la cuenta como 2.ª o vuelve a empezar? *(RN-032)*
 
 ## Nombres que usa el productor *(pregunta 44)*
 
@@ -190,3 +194,7 @@
 | 0.9 | 2026-11-07 | Francisco Garcia Martinez | F25: tratamiento dentro del animal enfermo; consulta por lo que no es una enfermedad |
 | 0.10 | 2026-11-07 | Francisco Garcia Martinez | F03, F25 y F26: tratar y finalizar en Sanidad |
 | 0.11 | 2026-11-07 | Francisco Garcia Martinez | F26: grilla única de enfermos y filtros |
+| 0.12 | 2026-11-28 | Francisco Garcia Martinez | Duda sobre la carga en el campo (v2.0) |
+| 0.13 | 2026-11-28 | Francisco Garcia Martinez | Dudas sobre aplicaciones fuera de la ventana y 2.ª dosis (RN-031, RN-032); F29 |
+| 0.14 | 2026-11-28 | Francisco Garcia Martinez | F10: fecha general y categoría vacunada a medias |
+| 0.15 | 2026-11-28 | Francisco Garcia Martinez | F10: aviso de serie vencida |

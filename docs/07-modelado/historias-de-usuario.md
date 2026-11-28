@@ -227,14 +227,19 @@
 - RF-016 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
   - Elijo la vacuna con su **marca**, la **serie** y el **vencimiento** de la serie, y una, varias o **todas las categorías**, con la **fecha de cada categoría** (por ejemplo, vacas el 08/10 y vaquillonas el 09/10).
+  - Cargo una sola **fecha de vacunación** y se copia a todas las categorías que marco; si alguna fue otro día, la cambio en su fila.
   - La vacuna queda registrada para todos los animales de esas categorías (RN-023): no tengo que cargar caravanas.
+  - Si en una categoría ya vacuné a una parte, veo cuántos faltan ("3 pendientes de 92") y cuáles son, y la vacuna se registra solo a esos (RN-023).
   - Si sé cuáles no pasaron por la manga, cargo sus **caravanas**, sin más datos: cada una va en su propio campo y agrego otro cuando lo necesito, tantos como quiera. Si hay más de un campo, puedo quitar el que no corresponda.
   - Al cargar cada caravana, el sistema me avisa si no existe, si no es de las categorías elegidas o si ya la cargué.
   - Si no me acuerdo de la caravana, cargo el animal por **categoría** y, si quiero, con **pelaje**, **observación** y **cantidad** (1 por defecto), para reconocerlo después; por ejemplo, "vaca, colorada, la que estaba renga" (RN-027). No puedo poner más de los que hay en esa categoría.
   - Si faltaron varios sin ningún dato, cargo una sola fila (por ejemplo, "3 vacas") y más adelante le agrego el detalle a cada una.
   - Todo animal que no se vacunó me queda con un **aviso**, esté identificado o no, hasta que lo resuelvo (HU-47).
   - No se carga la dosis. A un animal suelto lo puedo vacunar desde su ficha.
-  - Si el producto tiene un intervalo de refuerzo, se calcula la fecha de la próxima dosis.
+  - No elijo la dosis: el sistema sabe si a cada animal le toca la 1.ª o la 2.ª y me muestra cuántos de cada una (RN-015).
+  - Si la fecha está fuera de la ventana del plan, la vacuna igual cuenta para esa campaña y queda marcada como adelantada o fuera de término (RN-031). Si es una aplicación extra (por ejemplo, por un brote), marco "No cuenta para el plan".
+  - Si la serie ya estaba vencida a la fecha de vacunación, el sistema me avisa; si guardo igual, queda marcada como "serie vencida" en el historial (RN-033).
+  - Si cargo una 2.ª dosis antes de lo que pide el plan, el sistema me avisa y puedo guardarla igual (RN-032).
 
 ### HU-17 — Registrar tratamientos y desparasitaciones
 **Como** productor, **quiero** registrar el tratamiento de cada animal enfermo con su período de retiro, y desparasitar al rodeo por categoría, **para** saber qué animales no se pueden vender todavía.
@@ -242,7 +247,7 @@
 - **Criterios de aceptación:**
   - El tratamiento es **individual** y pertenece a un animal enfermo (HU-38, RN-030): lo cargo junto con el caso o después, en Sanidad, con el botón "Tratar", con producto, dosis, duración y fecha de inicio. Puedo agregar más de uno.
   - Al guardar puedo pedir que me avise para revisarlo en una cantidad de días (HU-44).
-  - La desparasitación es **masiva**: elijo una, varias o todas las categorías, con la fecha de cada una (RN-023). Los que no pasaron por la manga los cargo igual que en la vacunación: por una o varias caravanas, o por categoría con pelaje, observación y cantidad si no me acuerdo de cuáles son. Todos me quedan con aviso hasta que los resuelvo (RN-027, HU-47).
+  - La desparasitación es **masiva**: elijo una, varias o todas las categorías, con una fecha general que puedo cambiar en cada una (RN-023). Los que no pasaron por la manga los cargo igual que en la vacunación: por una o varias caravanas, o por categoría con pelaje, observación y cantidad si no me acuerdo de cuáles son. Todos me quedan con aviso hasta que los resuelvo (RN-027, HU-47).
   - El período de retiro se completa desde el producto y puede modificarse.
   - El animal queda marcado como "no apto para venta o faena" hasta que termina el retiro (RN-009). Si no está identificado, el sistema me avisa que no puede controlarlo.
   - En una desparasitación indico contra qué es (internos, mosca, piojo, sarna) y el producto con su forma de aplicación (inyectable, pour-on, baño).
@@ -253,9 +258,9 @@
 - RF-018 · Prioridad **M** · 8 pts
 - Sube a Must: las fechas del plan sanitario son lo que más le cuesta encontrar hoy al productor (entrevista, pregunta 11).
 - **Criterios de aceptación:**
-  - Para cada vacuna indico la dosis, la ventana de meses (puede cruzar el año, por ejemplo diciembre – enero) y una o más categorías.
+  - Para cada vacuna, desparasitación o análisis indico la dosis, la ventana de meses (puede cruzar el año, por ejemplo diciembre – enero) y una o más categorías.
   - Puedo agregar condiciones opcionales: edad mínima y máxima en meses, sexo y "solo preñadas".
-  - Una segunda dosis se pide solo a los animales que recibieron la primera (RN-015).
+  - Una segunda dosis se pide solo a los animales que recibieron la primera (RN-015). Para la 2.ª indico entre cuántos días después de la 1.ª se da (por ejemplo, entre 21 y 45), y el plazo se cuenta desde la fecha en que cada animal recibió la 1.ª (RN-032).
   - Puedo dejar un ítem inactivo (por ejemplo, neumonía o la aftosa estratégica de junio) para que no genere alertas, y activarlo cuando hace falta.
   - Puedo indicar la frecuencia en años (por ejemplo, el sangrado año por medio) y una ventana de todo el año.
   - Puedo indicar cuántas aplicaciones mínimas lleva en la ventana (por ejemplo, 3 contra la mosca en verano); el pendiente muestra cuántas van (RN-022).
@@ -270,6 +275,8 @@
   - Muestran: próximas dosis (con 30 días de anticipación por defecto, RN-010), dosis atrasadas, fin de retiro y los animales que no se vacunaron o desparasitaron (RN-027), con un botón para resolverlos.
   - Si el animal está identificado, el aviso muestra su caravana ("Piojo: AB123 B081 sin desparasitar"). Si no, muestra lo que anoté ("Carbunclo: 1 vaca colorada, sin identificar · la que estaba renga").
   - Un mismo animal no aparece dos veces: si tiene este aviso, no se suma a los que faltan del plan.
+  - Lo que ya apliqué, aunque haya sido antes o después de la ventana, no me aparece como pendiente (RN-031).
+  - La 2.ª dosis me aparece según la fecha en que cada animal recibió la 1.ª, no por los meses del plan (RN-032).
   - Las vacunas y análisis obligatorios (aftosa, carbunclo, brucelosis, raspaje de toros) se destacan.
   - Desde una alerta puedo iniciar directamente la jornada de vacunación con esos animales ya seleccionados.
 
@@ -527,3 +534,6 @@
 | 0.21 | 2026-11-07 | Francisco Garcia Martinez | HU-15, HU-17 y HU-38: una sola carga del animal enfermo con su tratamiento (RN-030) |
 | 0.22 | 2026-11-07 | Francisco Garcia Martinez | HU-17, HU-38 y HU-48: tratar y finalizar en Sanidad; Pendientes solo avisa |
 | 0.23 | 2026-11-07 | Francisco Garcia Martinez | HU-38: una sola grilla de animales enfermos, con filtros |
+| 0.24 | 2026-11-28 | Francisco Garcia Martinez | HU-16, HU-18 y HU-19: dosis asignada por el sistema, aplicaciones fuera de la ventana (RN-031) y plazo de la 2.ª dosis (RN-032) |
+| 0.25 | 2026-11-28 | Francisco Garcia Martinez | HU-16 y HU-17: fecha general de la jornada; HU-16: categorías vacunadas a medias |
+| 0.26 | 2026-11-28 | Francisco Garcia Martinez | HU-16: serie vencida (RN-033); HU-18: el plan incluye desparasitaciones y análisis |

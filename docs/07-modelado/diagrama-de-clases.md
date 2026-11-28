@@ -9,7 +9,7 @@ classDiagram
     direction LR
 
     class Usuario {
-        +int id
+        +string id
         +string nombre
         +string email
         -string passwordHash
@@ -36,7 +36,7 @@ classDiagram
     }
 
     class Animal {
-        +int id
+        +string id
         +string caravana
         +string caravanaElectronica
         +bool madreVerificada
@@ -93,7 +93,7 @@ classDiagram
 
     class Evento {
         <<abstract>>
-        +int id
+        +string id
         +Date fecha
         +Animal animal
         +Jornada jornada
@@ -130,6 +130,7 @@ classDiagram
         +Date finRetiro
         +Date proximaDosis
         +bool aplicado
+        +bool cuentaParaPlan
         +finalizar(evolucion, fecha)
         +calcularFinRetiro()
         +calcularProximaDosis()
@@ -195,6 +196,8 @@ classDiagram
         +bool soloPrenadas
         +int cadaAnios
         +int aplicacionesMinimas
+        +int diasMinDosisAnterior
+        +int diasMaxDosisAnterior
         +bool activo
         +aplicaA(animal, fecha) bool
     }
@@ -226,7 +229,7 @@ classDiagram
     EventoReproductivo --> TemporadaServicio
 
     class Jornada {
-        +int id
+        +string id
         +Date fecha
         +TipoJornada tipo
         +string descripcion
@@ -353,6 +356,7 @@ classDiagram
 - `Evento.anular()` implementa la RNF-014 y la RN-011 (solo el administrador, con auditoría).
 - Un `EventoSanitario` de tratamiento pertenece a su `caso` de enfermedad y toma de él el animal; la evolución es del caso (RN-030). En un caso sin identificar, `animal` queda vacío (RN-021). Si muere, `animalBaja` es el animal descontado del stock, sin atribuirle el caso (RN-028).
 - `EventoSanitario.finalizar()` implementa la RN-029: saca el caso en curso de Pendientes como recuperado o muerto.
+- `ServicioAlertas` asigna cada aplicación del plan a la campaña cuya ventana está más cerca de su fecha (RN-031), numera las dosis de cada animal (RN-015) y cuenta el plazo de la 2.ª desde la 1.ª (RN-032). Ni la campaña ni el número de dosis se guardan en el evento.
 - `FaltanteJornada` implementa la RN-027: cada animal que no se vacunó o desparasitó, identificado o no. `identificar()` completa `animal` y marca `aplicado = false` en su `EventoSanitario` de la jornada (no es una anulación: lo puede hacer quien carga vacunas, con auditoría), pero no cierra el aviso. `marcarAplicado()` y `cerrar()` lo cierran. `pendiente()` alimenta el aviso de `ServicioAlertas` y la cobertura.
 
 ## Historial de versiones
@@ -377,3 +381,5 @@ classDiagram
 | 0.16 | 2026-11-07 | Francisco Garcia Martinez | `EventoSanitario`: sin identificar y `animalBaja` (RN-021, RN-028) |
 | 0.17 | 2026-11-07 | Francisco Garcia Martinez | `EventoSanitario.finalizar()` y `fechaFinEvolucion` (RN-029) |
 | 0.18 | 2026-11-07 | Francisco Garcia Martinez | `EventoSanitario.caso`: tratamientos dentro del caso; sin `diagnostico` (RN-030) |
+| 0.19 | 2026-11-28 | Francisco Garcia Martinez | Identificadores como UUID (RNF-015) |
+| 0.20 | 2026-11-28 | Francisco Garcia Martinez | `cuentaParaPlan` y plazo de la 2.ª dosis (RN-031, RN-032) |

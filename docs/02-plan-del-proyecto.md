@@ -195,12 +195,26 @@ Aplicación **web**, pensada para usarse **en la computadora** del productor y *
 
 ### Versión 2.0 — Futura (fuera del alcance de la PS)
 
-- **PWA instalable con carga offline** en la manga y sincronización al volver a tener señal.
+- **PWA instalable con carga offline** y sincronización al volver a tener señal, para cargar en el campo desde un celular más nuevo o desde una notebook.
 - Lectura de caravanas electrónicas con bastón RFID. Sube de prioridad: el productor ya compra y vende con caravana electrónica.
 - Integración con balanza electrónica.
 - Notificaciones por email o WhatsApp de alertas.
 - Integración o exportación hacia SIGSA / SENASA.
 - Módulo económico (compras, ventas, costos).
+
+#### Preparación en la v1.0 para la PWA
+
+La PWA es probable, así que la v1.0 deja resuelto lo que sería caro cambiar después (RNF-013 y RNF-015):
+
+| En la v1.0 | Para qué sirve en la v2.0 |
+|---|---|
+| API REST separada del frontend | La PWA usa la misma lógica de negocio |
+| Identificadores UUID, que también puede generar el dispositivo | Crear registros sin conexión y relacionarlos entre sí sin esperar al servidor |
+| Altas que se pueden reenviar sin duplicar datos | Reintentar la sincronización si se corta la señal |
+| Fecha del hecho separada de la fecha de carga | Saber cuándo pasó algo aunque se sincronice días después |
+| Diseño responsive (RNF-002) | Usar las mismas pantallas en celular y notebook |
+
+Quedan para la v2.0: la instalación, la base local en el dispositivo, la cola de cambios pendientes, la resolución de conflictos y la sesión sin conexión.
 
 ## 8. Especificación del producto
 
@@ -293,3 +307,4 @@ flowchart LR
 | 0.5 | 2026-10-10 | Francisco Garcia Martinez | Lector RFID con más prioridad en la v2.0 (caravana electrónica en uso) |
 | 0.6 | 2026-11-03 | Francisco Garcia Martinez | Datos del productor reemplazados por datos ficticios (nombre, establecimiento, ubicación, códigos SENASA y montos) para publicar el repositorio |
 | 0.7 | 2026-11-06 | Francisco Garcia Martinez | Stack elegido (React, Node.js con NestJS y PostgreSQL), hosting en Render y Neon con sus límites, y estrategia de respaldos; repositorio público en los recursos técnicos; experiencia del alumno en JS/TS registrada |
+| 0.8 | 2026-11-28 | Francisco Garcia Martinez | Preparación en la v1.0 para la PWA de la v2.0 (celular o notebook en el campo) |

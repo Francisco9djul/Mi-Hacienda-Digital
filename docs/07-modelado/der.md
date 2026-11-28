@@ -18,6 +18,7 @@
 - **Reingresos:** un animal trasladado que vuelve se reactiva (mismo registro) y el reingreso queda en `REINGRESO` (RN-019).
 - **Plan sanitario con condiciones:** cada ítem tiene ventana de meses, una o más categorías (`PLAN_ITEM_CATEGORIA`) y condiciones opcionales de sexo, edad y preñez, para representar el [plan real de Los Álamos](../relevamiento/plan-sanitario-establecimiento.md).
 - **Una sola caravana:** el productor usa solo la oficial de SENASA, así que no hay campo de caravana interna. Es opcional porque los terneros se caravanean al destete.
+- **Preparado para offline (RNF-015):** las claves son UUID, así el cliente puede generarlas. Las tablas de datos que carga el usuario tienen además `creado_en` (fecha de carga), distinta de la fecha del hecho; no se repite en el diagrama.
 - **Un establecimiento:** la tabla `ESTABLECIMIENTO` existe para guardar datos y configuración. Las demás tablas no llevan clave de establecimiento, porque el sistema no es multi-empresa en la v1.0.
 
 ## Diagrama
@@ -68,7 +69,7 @@ erDiagram
     USUARIO |o--o{ FALTANTE_JORNADA : resuelve
 
     ESTABLECIMIENTO {
-        int id PK
+        uuid id PK
         string nombre
         string renspa
         string codigo_caravana
@@ -77,7 +78,7 @@ erDiagram
         int edad_destete_dias
     }
     USUARIO {
-        int id PK
+        uuid id PK
         string nombre
         string email UK
         string password_hash
@@ -86,42 +87,42 @@ erDiagram
         datetime ultimo_acceso
     }
     AUDITORIA {
-        bigint id PK
-        int usuario_id FK
+        uuid id PK
+        uuid usuario_id FK
         datetime fecha_hora
         string accion
         string entidad
-        int entidad_id
+        uuid entidad_id
         string detalle
     }
     RAZA {
-        int id PK
+        uuid id PK
         string nombre UK
         bool activo
     }
     CATEGORIA {
-        int id PK
+        uuid id PK
         string nombre UK
         string sexo
         int orden
         bool activo
     }
     ANIMAL {
-        int id PK
+        uuid id PK
         string caravana
         string caravana_electronica
         string sexo
         date fecha_nacimiento
         bool fecha_estimada
-        int raza_id FK
-        int categoria_id FK
+        uuid raza_id FK
+        uuid categoria_id FK
         string pelaje
         string origen
-        int madre_id FK
+        uuid madre_id FK
         bool madre_verificada
         string apartado
         date fecha_apartado
-        int padre_id FK
+        uuid padre_id FK
         bool castrado
         string estado
         date fecha_baja
@@ -130,22 +131,22 @@ erDiagram
         string observaciones
     }
     PESADA {
-        int id PK
-        int animal_id FK
+        uuid id PK
+        uuid animal_id FK
         date fecha
         decimal peso_kg
-        int jornada_id FK
+        uuid jornada_id FK
     }
     CAMBIO_CATEGORIA {
-        int id PK
-        int animal_id FK
-        int categoria_anterior_id FK
-        int categoria_nueva_id FK
+        uuid id PK
+        uuid animal_id FK
+        uuid categoria_anterior_id FK
+        uuid categoria_nueva_id FK
         date fecha
         bool automatico
     }
     PRODUCTO_SANITARIO {
-        int id PK
+        uuid id PK
         string nombre
         string tipo
         string via_aplicacion
@@ -156,9 +157,9 @@ erDiagram
         bool activo
     }
     PLAN_SANITARIO_ITEM {
-        int id PK
+        uuid id PK
         int anio
-        int producto_id FK
+        uuid producto_id FK
         int dosis_numero
         int mes_desde
         int mes_hasta
@@ -168,36 +169,38 @@ erDiagram
         bool solo_prenadas
         int cada_anios
         int aplicaciones_minimas
+        int dias_min_dosis_anterior
+        int dias_max_dosis_anterior
         bool activo
     }
     PLAN_ITEM_CATEGORIA {
-        int plan_item_id FK
-        int categoria_id FK
+        uuid plan_item_id FK
+        uuid categoria_id FK
     }
     ENFERMEDAD {
-        int id PK
+        uuid id PK
         string nombre UK
         bool activo
     }
     EVENTO_SANITARIO {
-        int id PK
-        int animal_id FK
-        int producto_id FK
-        int jornada_id FK
+        uuid id PK
+        uuid animal_id FK
+        uuid producto_id FK
+        uuid jornada_id FK
         string tipo
         date fecha
         string dosis
         string serie
         date vencimiento_serie
-        int categoria_id FK
-        int caso_id FK
-        int enfermedad_id FK
+        uuid categoria_id FK
+        uuid caso_id FK
+        uuid enfermedad_id FK
         string causa_probable
         string evolucion
         date fecha_fin_evolucion
         string pelaje
         string observacion
-        int animal_baja_id FK
+        uuid animal_baja_id FK
         string resultado_analisis
         string objetivo
         int duracion_dias
@@ -205,25 +208,26 @@ erDiagram
         date proxima_dosis
         string responsable
         bool aplicado
+        bool cuenta_para_plan
         bool anulado
         string motivo_anulacion
     }
     TEMPORADA_SERVICIO {
-        int id PK
+        uuid id PK
         string nombre
         date fecha_inicio
         date fecha_fin
     }
     TEMPORADA_TORO {
-        int temporada_id FK
-        int toro_id FK
+        uuid temporada_id FK
+        uuid toro_id FK
     }
     EVENTO_REPRODUCTIVO {
-        int id PK
-        int hembra_id FK
-        int temporada_id FK
-        int toro_id FK
-        int jornada_id FK
+        uuid id PK
+        uuid hembra_id FK
+        uuid temporada_id FK
+        uuid toro_id FK
+        uuid jornada_id FK
         string tipo
         date fecha
         date fecha_hasta
@@ -232,16 +236,16 @@ erDiagram
         date fecha_probable_parto
         string tipo_parto
         string estado_cria
-        int cria_id FK
-        int cria2_id FK
+        uuid cria_id FK
+        uuid cria2_id FK
         decimal peso_destete
         string observaciones
         bool anulado
         string motivo_anulacion
     }
     VENTA {
-        int id PK
-        int jornada_id FK
+        uuid id PK
+        uuid jornada_id FK
         string comprador
         int cantidad
         decimal kilos_totales
@@ -253,8 +257,8 @@ erDiagram
         decimal neto
     }
     COBRO_CUOTA {
-        int id PK
-        int venta_id FK
+        uuid id PK
+        uuid venta_id FK
         int numero
         date fecha_prevista
         decimal monto
@@ -262,7 +266,7 @@ erDiagram
         date fecha_cobro
     }
     SUPLEMENTACION {
-        int id PK
+        uuid id PK
         date fecha
         string tipo
         decimal cantidad
@@ -270,14 +274,14 @@ erDiagram
         string observaciones
     }
     RESERVA {
-        int id PK
+        uuid id PK
         string tipo
         decimal stock
         string unidad
     }
     COMPRA {
-        int id PK
-        int jornada_id FK
+        uuid id PK
+        uuid jornada_id FK
         string vendedor
         int cantidad
         decimal kilos_totales
@@ -288,40 +292,40 @@ erDiagram
         date fecha_pago
     }
     RECORDATORIO {
-        int id PK
-        int animal_id FK
-        int evento_sanitario_id FK
+        uuid id PK
+        uuid animal_id FK
+        uuid evento_sanitario_id FK
         date fecha
         string motivo
         bool hecho
         date fecha_hecho
     }
     REINGRESO {
-        int id PK
-        int animal_id FK
+        uuid id PK
+        uuid animal_id FK
         date fecha
         date fecha_baja_anterior
         string observaciones
     }
     JORNADA {
-        int id PK
+        uuid id PK
         date fecha
         string tipo
         string descripcion
-        int usuario_id FK
+        uuid usuario_id FK
         datetime creada
     }
     FALTANTE_JORNADA {
-        int id PK
-        int jornada_id FK
-        int categoria_id FK
-        int animal_id FK
+        uuid id PK
+        uuid jornada_id FK
+        uuid categoria_id FK
+        uuid animal_id FK
         string pelaje
         string observacion
         string estado
         date fecha_resolucion
         string motivo
-        int usuario_id FK
+        uuid usuario_id FK
     }
 ```
 
@@ -355,11 +359,13 @@ erDiagram
 | `ANIMAL.apartado` | `VENTA`, `DESCARTE` o vacío | Animales apartados (RF-045) |
 | `SUPLEMENTACION.tipo` | `ROLLO`, `SILO`, `PARCELA`, `OTRO` | `ROLLO` y `SILO` descuentan de `RESERVA` (RF-046) |
 | `EVENTO_SANITARIO.serie` | Texto, opcional | Serie del producto (lo que antes se llamaba lote) |
-| `EVENTO_SANITARIO.vencimiento_serie` | Fecha, opcional | Vencimiento de la serie de la vacuna |
+| `EVENTO_SANITARIO.vencimiento_serie` | Fecha, opcional | Vencimiento de la serie de la vacuna. Si es anterior a `fecha`, la vacunación se muestra como "serie vencida" (RN-033); no se guarda aparte |
 | `PRODUCTO_SANITARIO.marca` | Texto | Marca o laboratorio. Con la serie, permite saber con qué se vacunó |
 | `RECORDATORIO.hecho` | Booleano | El recordatorio se muestra en Pendientes desde `fecha` hasta que `hecho` es verdadero (RN-024) |
 | `EVENTO_SANITARIO.categoria_id` | FK | Categoría por la que se vacunó al animal en una vacunación masiva (RN-023). La dosis no se usa en las vacunaciones |
 | `EVENTO_SANITARIO.aplicado` | Booleano | `true` por defecto. Pasa a `false` cuando un animal sin identificar se identifica como faltante de la jornada (RN-027): sigue en el historial como "no aplicado" y no cuenta en la cobertura |
+| `EVENTO_SANITARIO.cuenta_para_plan` | Booleano | `true` por defecto. En `false` (aplicación extra), el evento queda en el historial pero no cumple ningún ítem del plan (RN-031). La campaña a la que cuenta y el número de dosis no se guardan: se calculan, como las alertas (RN-015, RN-031) |
+| `PLAN_SANITARIO_ITEM.dias_min_dosis_anterior`, `dias_max_dosis_anterior` | Enteros, solo si `dosis_numero` = 2 | Plazo de la 2.ª dosis contado desde la 1.ª de cada animal (RN-032). Se completan con `PRODUCTO_SANITARIO.intervalo_refuerzo_dias`. En ese ítem, `mes_desde` y `mes_hasta` son solo de referencia |
 | `FALTANTE_JORNADA.animal_id` | Opcional | Nulo mientras esté sin identificar. Identificarlo no cierra el aviso. Las filas sin identificar de una categoría no pueden superar los animales de esa categoría en la jornada menos los excluidos por caravana (RN-027) |
 | `FALTANTE_JORNADA.pelaje`, `observacion` | Opcionales | Datos para reconocer a un animal sin identificar ("colorado", "la que estaba renga"). Quedan vacíos si se carga directamente por caravana. Se pueden corregir mientras `animal_id` sea nulo |
 | `FALTANTE_JORNADA.estado` | `PENDIENTE`, `VACUNADO_DESPUES`, `CERRADO` | El aviso sigue en Pendientes mientras sea `PENDIENTE`. `VACUNADO_DESPUES` (también para desparasitaciones) lleva `fecha_resolucion` y, si tiene `animal_id`, crea su evento individual. `CERRADO` requiere `motivo` |
@@ -413,3 +419,6 @@ erDiagram
 | 0.18 | 2026-11-07 | Francisco Garcia Martinez | `EVENTO_SANITARIO`: casos y tratamientos sin identificar, `animal_baja_id` (RN-021, RN-028); `RECORDATORIO.animal_id` opcional |
 | 0.19 | 2026-11-07 | Francisco Garcia Martinez | `EVENTO_SANITARIO.fecha_fin_evolucion`; casos en curso en Pendientes (RN-029) |
 | 0.20 | 2026-11-07 | Francisco Garcia Martinez | `TRATAMIENTO` vinculado a su caso por `caso_id`; sin `diagnostico` (RN-030) |
+| 0.21 | 2026-11-28 | Francisco Garcia Martinez | Claves UUID y `creado_en` para la futura carga offline (RNF-015) |
+| 0.22 | 2026-11-28 | Francisco Garcia Martinez | `PLAN_SANITARIO_ITEM`: plazo de la 2.ª dosis (RN-032); `EVENTO_SANITARIO.cuenta_para_plan` (RN-031) |
+| 0.23 | 2026-11-28 | Francisco Garcia Martinez | `vencimiento_serie`: serie vencida (RN-033) |

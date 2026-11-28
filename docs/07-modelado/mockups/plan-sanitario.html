@@ -56,18 +56,19 @@
     </table>
   </div>
 
-  <div class="aviso info mt"><i data-ico="info"></i><div>Cada vacuna tiene una <strong>ventana de meses</strong> (puede cruzar el año, como la brucelosis). Los pendientes aparecen <strong>30 días antes</strong> de que se abra la ventana. Una 2.ª dosis se pide solo a los animales que recibieron la 1.ª.</div></div>
+  <div class="aviso info mt"><i data-ico="info"></i><div>Cada vacuna tiene una <strong>ventana de meses</strong> (puede cruzar el año, como la brucelosis). Los pendientes aparecen <strong>30 días antes</strong> de que se abra la ventana. Una 2.ª dosis se pide solo a los animales que recibieron la 1.ª, según la fecha de su 1.ª. Una vacuna dada antes o después de la ventana igual cuenta para esa campaña.</div></div>
   <div class="aviso warn mt"><i data-ico="aviso"></i><div>La <strong>sarna</strong> no va en el plan: se carga cuando aparece.</div></div>
 
 </main>
 
 <div class="modal-fondo" id="modal-item">
   <div class="modal" role="dialog">
-    <div class="modal-cab"><h2>Vacuna o análisis del plan 2026</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cab"><h2>Vacuna, desparasitación o análisis del plan 2026</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
     <div class="modal-cuerpo">
       <div class="form-grid">
-        <div class="campo"><label>Vacuna <span class="req">*</span></label><select class="input"><option>Aftosa</option><option>Diarrea de los terneros (Rotatec)</option><option>Neumonía</option><option>Mancha-gangrena-enterotoxemia</option><option selected>Carbunclo</option><option>Brucelosis</option><option>Raspaje (análisis)</option><option>Sangrado (análisis)</option></select></div>
-        <div class="campo"><label>Dosis</label><select class="input"><option selected>Única</option><option>1.ª dosis</option><option>2.ª dosis</option></select><span class="ayuda">La 2.ª dosis se pide solo a los que recibieron la 1.ª.</span></div>
+        <div class="campo"><label>Qué se aplica <span class="req">*</span></label><select class="input"><optgroup label="Vacunas"><option>Aftosa</option><option>Diarrea de los terneros (Rotatec)</option><option>Neumonía</option><option>Mancha-gangrena-enterotoxemia</option><option selected>Carbunclo</option><option>Brucelosis</option></optgroup><optgroup label="Desparasitaciones"><option>Mosca de los cuernos</option><option>Piojo</option><option>Parásitos internos</option></optgroup><optgroup label="Análisis"><option>Raspaje</option><option>Sangrado</option></optgroup></select></div>
+        <div class="campo"><label>Dosis</label><select class="input"><option selected>Única</option><option>1.ª dosis</option><option>2.ª dosis</option></select><span class="ayuda">Al vacunar, el sistema sabe a qué animal le toca cada dosis. La 2.ª se pide solo a los que recibieron la 1.ª.</span></div>
+        <div class="campo"><span class="label">Si es 2.ª dosis</span><div class="fila-inputs"><span>entre</span><input class="input" value="21" aria-label="Días mínimos"><span>y</span><input class="input" value="45" aria-label="Días máximos"><span>días después de la 1.ª</span></div><span class="ayuda">Se cuenta desde la 1.ª de cada animal.</span></div>
         <div class="campo"><label>Desde el mes <span class="req">*</span></label><select class="input"><option selected>Septiembre</option><option>Octubre</option></select></div>
         <div class="campo"><label>Hasta el mes <span class="req">*</span></label><select class="input"><option selected>Noviembre</option><option>Diciembre</option><option>Enero (año siguiente)</option></select></div>
         <div class="campo completo"><span class="label">Categorías <span class="req">*</span></span>
