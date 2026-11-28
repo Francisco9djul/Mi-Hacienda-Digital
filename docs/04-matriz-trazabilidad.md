@@ -24,7 +24,7 @@
 | RF-014 | Importar desde planilla | OE-01 | M2 | HU-14 | CP-014 | M | 3 | Pendiente |
 | RF-015 | Jornada: evento para varios animales | OE-01, OE-06 | M2 | HU-15 | CP-015 | M | 3 | Pendiente |
 | RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d, CP-016e, CP-016f | M | 4 | Pendiente |
-| RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-016d, CP-038f | M | 4 | Pendiente |
+| RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-017d, CP-016d, CP-038f | M | 4 | Pendiente |
 | RF-018 | Plan sanitario anual | OE-02 | M3 | HU-18 | CP-018, CP-018d, CP-018e, CP-018f, CP-018g | M | 4 | Pendiente |
 | RF-019 | Alertas sanitarias | OE-02 | M3 | HU-19 | CP-019, CP-016b | M | 4 | Pendiente |
 | RF-020 | Historial sanitario | OE-02 | M3 | HU-20 | CP-020 | M | 4 | Pendiente |
@@ -115,7 +115,7 @@
 | RN-030 | RF-017, RF-038 | CP-038f |
 | RN-031 | RF-016, RF-017, RF-018, RF-019, RF-031 | CP-018d, CP-018e, CP-018f |
 | RN-032 | RF-018, RF-019 | CP-018g |
-| RN-033 | RF-016, RF-020 | CP-016f |
+| RN-033 | RF-016, RF-017, RF-020 | CP-016f, CP-017d |
 
 ## Cobertura
 
@@ -154,3 +154,4 @@
 | 0.20 | 2026-11-28 | Francisco Garcia Martinez | RN-031 y RN-032; CP-018d a CP-018g |
 | 0.21 | 2026-11-28 | Francisco Garcia Martinez | CP-016e |
 | 0.22 | 2026-11-28 | Francisco Garcia Martinez | RN-033; CP-016f |
+| 0.23 | 2026-11-28 | Francisco Garcia Martinez | CP-017d; RN-033 también en RF-017 |

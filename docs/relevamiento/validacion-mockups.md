@@ -65,7 +65,7 @@
   - Mostrar: una sola fecha para todas las categorías, que se cambia en la que fue otro día; las vacas vacunadas a medias ("3 pendientes de 92"); el aviso de serie vencida (poner un vencimiento anterior).
   - Mostrar: si faltaron animales, carga una o varias caravanas o, si no se acuerda, por categoría con pelaje y observación ("vaca colorada, la que estaba renga"). Queda con aviso en [Pendientes](../07-modelado/mockups/alertas.html) y con **Resolver** elige la caravana entre las vacas coloradas, marca que ya la vacunó o que no se va a vacunar.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F11 — Desparasitar** (por categoría, contra qué, aviso para rotar la droga) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=desparasitar)
+- [ ] **F11 — Desparasitar** (por categoría, contra qué, serie y vencimiento opcionales, aviso para rotar la droga) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=desparasitar)
   - Mostrar: los que faltaron, igual que en la vacunación; un animal identificado también queda con aviso y figura en su [ficha](../07-modelado/mockups/animal-ficha.html).
   - Fecha OK: ____ · Observaciones:
 - [ ] **F12 — Enfermos** (cada animal por caravana, por la madre o sin identificar) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=enfermos)
@@ -198,3 +198,4 @@
 | 0.13 | 2026-11-28 | Francisco Garcia Martinez | Dudas sobre aplicaciones fuera de la ventana y 2.ª dosis (RN-031, RN-032); F29 |
 | 0.14 | 2026-11-28 | Francisco Garcia Martinez | F10: fecha general y categoría vacunada a medias |
 | 0.15 | 2026-11-28 | Francisco Garcia Martinez | F10: aviso de serie vencida |
+| 0.16 | 2026-11-28 | Francisco Garcia Martinez | F11: serie y vencimiento |

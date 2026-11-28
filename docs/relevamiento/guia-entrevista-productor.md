@@ -111,6 +111,7 @@ Orden sugerido para lo que falta (unas 4 preguntas, sobre todo mostrar los mocku
 58. ✅ La caravana electrónica, ¿trae impreso el mismo código de SENASA (por ejemplo, AB123 B081) además del número electrónico? *(define RN-013)*
 59. ✅ Cuando un ternero al pie se enferma, ¿cómo lo identifica? ¿Por la madre, por el pelaje? *(valida RF-038 en terneros sin caravana)*
 60. ✅ Cuando compra vacas, ¿anota el precio de compra? *(hoy no se registra: solo las ventas, RF-041)*
+61. ✅ ¿Anota la serie y el vencimiento del antiparasitario, como en las vacunas? *(RF-017; consultada por mensaje el 2026-11-28)*
 
 ---
 
@@ -177,6 +178,7 @@ Orden sugerido para lo que falta (unas 4 preguntas, sobre todo mostrar los mocku
 | 58 | Código de la caravana | **AB123** es el código del **establecimiento** y **B081** el del **animal**: la caravana tiene el establecimiento y el número del animal. |
 | 59 | Terneros enfermos sin caravana | Los identifica **por el pelaje o por observaciones** (señas). |
 | 60 | Precio de compra | **Sí**, lo anota. |
+| 61 | Serie del antiparasitario | **Generalmente no**, pero sí anota **qué antiparasitario** da. Consultado si le serviría: **sí, hay que agregarlo**, para controlar cuándo vence y, si hay un problema con el medicamento, identificarlo por su serie. *(por mensaje, 2026-11-28)* |
 | 45 y 47 | Una sola cosa / algo más | **No se consideran.** |
 | 43 (en parte) | Jornada de vacunación | La vacunación es **masiva**: no se carga por caravana, sino **por categoría** (una, varias o todas), con la **fecha de cada categoría**. La **dosis no es relevante** y el lote del producto es la **serie**. |
 | 43 (en parte) | Tratamientos y vacunas | El **tratamiento es individual**, por caravana. Si lo pide, el sistema tiene que **avisarle para revisar** al animal (por ejemplo, a los 3 días). En la vacunación hay que anotar la **marca**, la **serie** y el **vencimiento** del producto: sirve para saber con qué vacunó si los animales se enferman igual o si un ente regulador lo pide. |
@@ -316,3 +318,5 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | 0.19 | 2026-11-06 | Francisco Garcia Martinez | Se quita el rol Veterinario; la respuesta de la entrevista queda como se dio |
 | 0.20 | 2026-11-07 | Francisco Garcia Martinez | Aclaración sobre animales sin identificar; la respuesta de la entrevista queda como se dio |
 | 0.21 | 2026-11-07 | Francisco Garcia Martinez | Decisión: tratamiento dentro del caso de enfermedad; la respuesta de la entrevista queda como se dio |
+| 0.22 | 2026-11-28 | Francisco Garcia Martinez | Pregunta 61 (serie del antiparasitario), respondida por mensaje |
+| 0.23 | 2026-11-28 | Francisco Garcia Martinez | Pregunta 61: el productor quiere registrar serie y vencimiento del antiparasitario |

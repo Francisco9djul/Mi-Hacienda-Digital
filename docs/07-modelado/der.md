@@ -358,8 +358,8 @@ erDiagram
 | `COBRO_CUOTA.cobrada` | Booleano | La venta está cobrada cuando todas sus cuotas lo están (RN-026) |
 | `ANIMAL.apartado` | `VENTA`, `DESCARTE` o vacío | Animales apartados (RF-045) |
 | `SUPLEMENTACION.tipo` | `ROLLO`, `SILO`, `PARCELA`, `OTRO` | `ROLLO` y `SILO` descuentan de `RESERVA` (RF-046) |
-| `EVENTO_SANITARIO.serie` | Texto, opcional | Serie del producto (lo que antes se llamaba lote) |
-| `EVENTO_SANITARIO.vencimiento_serie` | Fecha, opcional | Vencimiento de la serie de la vacuna. Si es anterior a `fecha`, la vacunación se muestra como "serie vencida" (RN-033); no se guarda aparte |
+| `EVENTO_SANITARIO.serie` | Texto, opcional | Serie del producto (lo que antes se llamaba lote), en vacunaciones y desparasitaciones |
+| `EVENTO_SANITARIO.vencimiento_serie` | Fecha, opcional | Vencimiento de la serie, en vacunaciones y desparasitaciones. Si es anterior a `fecha`, la vacunación se muestra como "serie vencida" (RN-033); no se guarda aparte |
 | `PRODUCTO_SANITARIO.marca` | Texto | Marca o laboratorio. Con la serie, permite saber con qué se vacunó |
 | `RECORDATORIO.hecho` | Booleano | El recordatorio se muestra en Pendientes desde `fecha` hasta que `hecho` es verdadero (RN-024) |
 | `EVENTO_SANITARIO.categoria_id` | FK | Categoría por la que se vacunó al animal en una vacunación masiva (RN-023). La dosis no se usa en las vacunaciones |
@@ -422,3 +422,4 @@ erDiagram
 | 0.21 | 2026-11-28 | Francisco Garcia Martinez | Claves UUID y `creado_en` para la futura carga offline (RNF-015) |
 | 0.22 | 2026-11-28 | Francisco Garcia Martinez | `PLAN_SANITARIO_ITEM`: plazo de la 2.ª dosis (RN-032); `EVENTO_SANITARIO.cuenta_para_plan` (RN-031) |
 | 0.23 | 2026-11-28 | Francisco Garcia Martinez | `vencimiento_serie`: serie vencida (RN-033) |
+| 0.24 | 2026-11-28 | Francisco Garcia Martinez | Serie y vencimiento también en desparasitaciones |

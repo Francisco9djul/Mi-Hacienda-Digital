@@ -252,6 +252,7 @@
   - El animal queda marcado como "no apto para venta o faena" hasta que termina el retiro (RN-009). Si no está identificado, el sistema me avisa que no puede controlarlo.
   - En una desparasitación indico contra qué es (internos, mosca, piojo, sarna) y el producto con su forma de aplicación (inyectable, pour-on, baño).
   - En la desparasitación interna veo qué droga usé la vez anterior, para rotarla.
+  - En la desparasitación cargo el producto y, si los tengo, la **serie** y el **vencimiento**, para controlar el vencimiento y rastrear un problema con el medicamento (pregunta 61). Si la serie estaba vencida, el sistema me avisa como en la vacunación (RN-033).
 
 ### HU-18 — Definir el plan sanitario anual
 **Como** productor, **quiero** cargar mi calendario de vacunación por categoría, **para** que el sistema me avise lo que falta.
@@ -537,3 +538,5 @@
 | 0.24 | 2026-11-28 | Francisco Garcia Martinez | HU-16, HU-18 y HU-19: dosis asignada por el sistema, aplicaciones fuera de la ventana (RN-031) y plazo de la 2.ª dosis (RN-032) |
 | 0.25 | 2026-11-28 | Francisco Garcia Martinez | HU-16 y HU-17: fecha general de la jornada; HU-16: categorías vacunadas a medias |
 | 0.26 | 2026-11-28 | Francisco Garcia Martinez | HU-16: serie vencida (RN-033); HU-18: el plan incluye desparasitaciones y análisis |
+| 0.27 | 2026-11-28 | Francisco Garcia Martinez | HU-17: la desparasitación no lleva serie ni vencimiento (pregunta 61) |
+| 0.28 | 2026-11-28 | Francisco Garcia Martinez | HU-17: serie y vencimiento opcionales en la desparasitación (pregunta 61) |

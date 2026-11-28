@@ -105,6 +105,9 @@
       <div class="form-grid campos-tipo oculto" data-para="desparasitar">
         <div class="campo"><label>Contra qué <span class="req">*</span></label><select class="input"><option selected>Parásitos internos</option><option>Mosca de los cuernos</option><option>Piojo</option><option>Sarna</option></select></div>
         <div class="campo"><label>Producto <span class="req">*</span></label><select class="input"><option>Ivermectina 1% (inyectable)</option><option selected>Doramectina (inyectable)</option><option>Levamisol (inyectable)</option><option>Cipermetrina (pour-on)</option><option>Cipermetrina (baño de aspersión)</option></select></div>
+        <div class="campo"><label>Serie</label><input class="input mono" placeholder="Si la tenés"></div>
+        <div class="campo"><label>Vencimiento de la serie</label><input class="input" type="month" data-venc-serie></div>
+        <div class="completo aviso warn oculto" data-serie-vencida><i data-ico="aviso"></i><div></div></div>
         <div class="completo aviso info"><i data-ico="info"></i><div>La última desparasitación interna fue con <strong>ivermectina</strong> (14/04/2026). Para rotar, conviene otra droga: elegiste <strong>doramectina</strong>.</div></div>
         <div class="campo"><label>Fecha de desparasitación <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"><span class="ayuda">Se copia a todas las categorías que marques. Si alguna fue otro día, cambiala en su fila.</span></div>
         <div class="completo">
@@ -674,9 +677,9 @@
   });
 </script>
 <script>
-  // Serie vencida: compara el vencimiento (mes) con la fecha más tardía de la vacunación
+  // Serie vencida: compara el vencimiento (mes) con la fecha más tardía de la jornada
   document.addEventListener("DOMContentLoaded", function () {
-    var sec = document.querySelector('[data-para="vacunar"]');
+    document.querySelectorAll('[data-para="vacunar"], [data-para="desparasitar"]').forEach(function (sec) {
     var venc = sec.querySelector("[data-venc-serie]"), aviso = sec.querySelector("[data-serie-vencida]");
     function revisar() {
       var fechas = [].map.call(sec.querySelectorAll('input[type="date"]'), function (i) { return i.value; }).filter(Boolean).sort();
@@ -685,10 +688,11 @@
       aviso.classList.toggle("oculto", !vencida);
       if (vencida) {
         var p = v.split("-"), f = ultima.split("-");
-        aviso.lastElementChild.innerHTML = "La serie <strong>venció en " + p[1] + "/" + p[0] + "</strong>, antes de la vacunación del " + f[2] + "/" + f[1] + "/" + f[0] + ". Podés guardar igual: queda marcada como <strong>serie vencida</strong> en el historial.";
+        aviso.lastElementChild.innerHTML = "La serie <strong>venció en " + p[1] + "/" + p[0] + "</strong>, antes de la aplicación del " + f[2] + "/" + f[1] + "/" + f[0] + ". Podés guardar igual: queda marcada como <strong>serie vencida</strong> en el historial.";
       }
     }
     sec.addEventListener("input", revisar); sec.addEventListener("change", revisar); revisar();
+    });
   });
 </script>
 

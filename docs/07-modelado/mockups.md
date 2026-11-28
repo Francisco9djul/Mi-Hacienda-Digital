@@ -298,3 +298,4 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.26 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): dosis asignada por el sistema y "No cuenta para el plan"; Plan sanitario (P14): plazo de la 2.ª dosis en días (RN-031, RN-032) |
 | 0.27 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): fecha general en vacunación y desparasitación; categoría vacunada a medias (RN-023) |
 | 0.28 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): aviso de serie vencida (RN-033); Plan sanitario (P14): el formulario incluye desparasitaciones y análisis |
+| 0.29 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): serie y vencimiento en la desparasitación, con aviso de serie vencida |
