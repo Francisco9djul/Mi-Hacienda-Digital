@@ -7,9 +7,11 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | Término | Definición |
 |---|---|
 | **Rodeo** | Conjunto de animales bovinos de un establecimiento. También se le dice **hacienda**. |
-| **Caravana** | Identificador plástico colocado en la oreja del animal. En Los Álamos se usa solo la oficial de SENASA, con el formato 2 letras, 3 números, 1 letra y 3 números (por ejemplo, AB123 B081). La primera parte (AB123) es el código del establecimiento y la segunda (B081), el número del animal. |
+| **Caravana** | Identificador plástico colocado en la oreja del animal. En Los Álamos se usa solo la oficial de SENASA, con el formato 2 letras, 3 números, 1 letra y 3 números (por ejemplo, AB123 B081). La primera parte (AB123) es el código del establecimiento (CUIG) y la segunda (B081), el número del animal. En el sistema se la llama **caravana de número**, para distinguirla de la electrónica. Un animal puede tener las dos. |
 | **Caravana oficial / botón** | Identificación individual obligatoria según la normativa de SENASA, con numeración única nacional. |
-| **Caravana electrónica** | Caravana de SENASA con un chip que se lee con un bastón (RFID). En Los Álamos ya llega así en las compras y se usa en las ventas. En la v1.0 el número se carga a mano. |
+| **Caravana electrónica** | Caravana de SENASA con un chip que se lee con un bastón (RFID). En Los Álamos ya llega así en las compras y se usa en las ventas. Su número tiene 15 dígitos ⚠️ (a validar con la normativa). En la v1.0 el número se carga a mano. |
+| **CUIG** | Clave Única de Identificación Ganadera: código que SENASA le asigna al establecimiento (por ejemplo, AB123). Es la primera parte de la caravana de número de los animales nacidos en el campo. |
+| **Binomio** | Par de caravanas que se le pone a un mismo animal: una de número (visual) y una electrónica. ⚠️ *Supuesto a validar con el productor: si las dos tienen el mismo número.* Mientras tanto se cargan las dos. |
 | **RENSPA** | Registro Nacional Sanitario de Productores Agropecuarios. Identifica al establecimiento ante SENASA. |
 | **SENASA** | Servicio Nacional de Sanidad y Calidad Agroalimentaria. Organismo que regula la sanidad animal. |
 | **SIGSA** | Sistema de Gestión Sanitaria de SENASA, donde se registran existencias y movimientos oficiales. |
@@ -33,7 +35,7 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Brete / Cepo** | Final de la manga, donde se inmoviliza al animal para vacunarlo, revisarlo o caravanearlo. |
 | **Yerra** | Jornada de trabajo en la manga con los terneros: marcar, señalar, vacunar y castrar. En Los Álamos los terneros **no** se caravanean en la yerra sino al destete, que muchas veces coincide con la venta. En la app, *jornada* es una carga de un mismo evento para muchos animales. |
 | **Celo** | Período en que la hembra acepta al macho. |
-| **Servicio** | Cubrir a la hembra, por **monta natural** (toro) o **inseminación artificial (IA)**. En Los Álamos es solo monta natural, con 4 toros juntos con las vacas: no se sabe qué toro sirvió a cada vaca. |
+| **Servicio** | Cubrir a la hembra, por **monta natural** (toro) o **inseminación artificial (IA)**. En Los Álamos es solo monta natural, con 4 toros juntos con las vacas: no se sabe qué toro sirvió a cada vaca. Solo hay animales comprados que nacieron por inseminación en la cabaña: se anota con una observación al darlos de alta. |
 | **Temporada de servicio** | Período del año en que se ponen los toros con las vacas o se insemina. En Los Álamos, de fines de agosto a principios de enero (por ejemplo, del 27/8 al 11/1); cambia cada año. |
 | **Pajuela** | Dosis de semen congelado que se usa en la inseminación artificial. No se usa en Los Álamos. |
 | **Tacto** | Diagnóstico de preñez por palpación rectal. También puede hacerse por **ecografía**. En Los Álamos lo hace el productor en marzo – abril, sin anotar los meses de preñez. |
@@ -46,10 +48,12 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Silo** | Forraje (por ejemplo, de maíz) conservado para darle al rodeo. |
 | **Desbaste** | Descuento porcentual del peso del lote en la venta, por lo que pierde el animal entre el campo y la balanza (por ejemplo, 3 %). |
 | **Comisión** | Porcentaje que cobra la consignataria sobre la venta (por ejemplo, 4 %). |
-| **Ternero al pie** | Ternero que todavía está con la madre, sin destetar. En Los Álamos no tiene caravana hasta el destete o la venta, salvo si se lo compró ya caravaneado. |
+| **Ternero al pie** | Ternero que todavía está con la madre, sin destetar. En Los Álamos no tiene caravana hasta el destete o la venta, salvo si se lo compró ya caravaneado. En el sistema no se registra uno por uno: cuenta en los **animales sin identificar** hasta que se lo da de alta con su caravana. |
+| **Animales sin identificar** | Cantidad de animales del campo que no tienen caravana (en general, terneros al pie). Es un único número, sin categoría: lo fija el productor y lo mueven la parición, la compra de vacas con ternero, las altas y las muertes sin identificar (RN-034). Lo que se les hace (vacunas, tratamientos) queda en la jornada, sin ficha. |
 | **Aborto** | Pérdida de la preñez antes del término. |
 | **Período de retiro / carencia** | Días después de un tratamiento en los que el animal no puede ir a faena ni su leche al consumo. |
-| **Serie** | Identificación de la tanda de fabricación de una vacuna (lo que en otros productos se llama lote). El productor la anota en cada vacunación, junto con la marca y el vencimiento, para saber con qué vacunó. |
+| **Serie** | Identificación de la tanda de fabricación de un producto (lo que en otros productos se llama lote), junto con su laboratorio y vencimiento. El productor la anota en cada vacunación y desparasitación, para saber con qué vacunó. La misma vacuna puede venir de laboratorios distintos: el laboratorio va con la serie. |
+| **Productos guardados** | Las series de vacunas y antiparasitarios que sobraron de una vacunación o desparasitación, con su vencimiento. El sistema avisa 2 meses, 1 mes y 1 semana antes de que venzan, y el día que vencen (RF-051, RN-010). |
 | **Plan sanitario** | Calendario anual de vacunaciones y tratamientos por categoría. |
 | **Aftosa** | Fiebre aftosa. Vacunación obligatoria según el calendario de SENASA. |
 | **Carbunclo** | Enfermedad bacteriana grave. Vacunación obligatoria. |
@@ -112,3 +116,10 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | 0.12 | 2026-11-03 | Francisco Garcia Martinez | Mellizos, apartar, rollo, silo, desbaste y comisión; fechas de servicio, parición y destete según el cuaderno |
 | 0.13 | 2026-11-03 | Francisco Garcia Martinez | Datos del productor reemplazados por datos ficticios (nombre, establecimiento, ubicación, códigos SENASA y montos) para publicar el repositorio |
 | 0.14 | 2026-11-07 | Francisco Garcia Martinez | Yerra y Ternero al pie: cuándo se caravanea |
+| 0.15 | 2026-12-02 | Francisco Garcia Martinez | Productos guardados |
+| 0.16 | 2026-12-02 | Francisco Garcia Martinez | Productos guardados: salen de la jornada |
+| 0.17 | 2026-12-02 | Francisco Garcia Martinez | Servicio: animales nacidos por inseminación en la cabaña |
+| 0.18 | 2026-12-02 | Francisco Garcia Martinez | Serie: incluye el laboratorio |
+| 0.19 | 2026-12-08 | Francisco Garcia Martinez | Ternero al pie: no se registra uno por uno; nueva entrada "Animales sin identificar" |
+| 0.20 | 2026-12-08 | Francisco Garcia Martinez | Caravana de número, caravana electrónica (15 dígitos), nuevas entradas CUIG y Binomio |
+| 0.21 | 2026-12-08 | Francisco Garcia Martinez | Caravana electrónica: se quita el reconocimiento automático del tipo |
