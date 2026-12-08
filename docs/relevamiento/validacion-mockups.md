@@ -6,157 +6,167 @@
 
 **En cada flujo preguntarle:** ¿se entiende? ¿Es así como lo hace? ¿Le falta o le sobra algo? ¿Usaría otras palabras? *(pregunta 44: anotar los nombres que use él)*
 
+**Alcance:** cada flujo está marcado como `MVP` (flujo principal), `Adicional` (suma valor, pero no es parte del alcance inicial) o `Mixto`. Son 32 de MVP, 12 adicionales y 1 mixto. Es una propuesta del alumno (2026-11-29), pendiente de acordar con el productor; el [alcance](../03-alcance-y-requisitos.md) y la [matriz](../04-matriz-trazabilidad.md) todavía no la reflejan.
+
 ## Avance
 
 | Módulo | Flujos | Aprobados |
 |---|---|---|
-| 1. Entrada y tablero | 3 | 0 |
+| 1. Entrada y tablero | 3 | 1 |
 | 2. Animales | 6 | 0 |
 | 3. Jornadas | 14 | 0 |
-| 4. Sanidad | 6 | 0 |
+| 4. Sanidad | 7 | 0 |
 | 5. Reproducción | 5 | 0 |
 | 6. Reportes | 6 | 0 |
 | 7. Alimentación | 1 | 0 |
 | 8. Configuración | 3 | 0 |
-| **Total** | **44** | **0** |
+| **Total** | **45** | **1** |
 
 ---
 
 ## 1. Entrada y tablero
 
-- [ ] **F01 — Iniciar sesión y recuperar la contraseña** · [login](../07-modelado/mockups/login.html) · [recuperar](../07-modelado/mockups/recuperar.html)
+- [x] **F01 — Iniciar sesión y recuperar la contraseña** · [login](../07-modelado/mockups/login.html) · [recuperar](../07-modelado/mockups/recuperar.html) — `MVP` (adicional: recuperar la contraseña)
   - Mostrar: entrar con email y contraseña; qué pasa si se la olvida.
-  - Fecha OK: ____ · Observaciones:
-- [ ] **F02 — Tablero de inicio** · [inicio](../07-modelado/mockups/inicio.html) *(pregunta 41)*
-  - Mostrar: accesos rápidos, rodeo por categoría, pendientes del día, preñez, enfermos y mortalidad de terneros, últimas jornadas.
+  - Fecha OK: 2026-11-29 · Observaciones:
+- [ ] **F02 — Tablero de inicio** · [inicio](../07-modelado/mockups/inicio.html) *(pregunta 41)* — `MVP`
+  - Mostrar: accesos rápidos, rodeo por categoría con la línea de **animales sin identificar** (y cómo corregirla), pendientes del día, preñez, enfermos y mortalidad de terneros, últimas jornadas.
   - Preguntar: ¿qué agregaría o sacaría?
   - Fecha OK: ____ · Observaciones:
-- [ ] **F03 — Pendientes** · [pendientes](../07-modelado/mockups/alertas.html)
+- [ ] **F03 — Pendientes** · [pendientes](../07-modelado/mockups/alertas.html) — `Adicional` (las alertas en sí son MVP; lo adicional es la pantalla única)
   - Mostrar: vacunas obligatorias, ventana del plan abierta, animales en tratamiento (llevan a Sanidad y se actualizan solos), revisiones de animales tratados, vacas que faltan parir, terneros sin castrar, cuotas por cobrar, apartados, rollos.
-  - Preguntar: ¿los 30 días de anticipación le sirven?
+  - Mostrar: los avisos agrupados por nivel (vencidos, última semana, este mes, próximos 2 meses), con los productos guardados por vencer.
+  - Preguntar: ¿los avisos a 2 meses, 1 mes y 1 semana se entienden así? (los pidió el 2026-12-02)
   - Fecha OK: ____ · Observaciones:
 
 ## 2. Animales
 
-- [ ] **F04 — Listado de animales** · [animales](../07-modelado/mockups/animales.html)
-  - Mostrar: buscar por caravana (o la de la madre), filtros, terneros al pie como "Cría de …", exportar a PDF y Excel.
+- [ ] **F04 — Listado de animales** · [animales](../07-modelado/mockups/animales.html) — `MVP` (adicional: exportar a PDF y Excel)
+  - Mostrar: buscar por caravana, filtros, solo animales con caravana (los terneros al pie suman a "sin identificar"), exportar a PDF y Excel.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F05 — Ficha del animal** · [ficha](../07-modelado/mockups/animal-ficha.html) *(pregunta 42)*
+- [ ] **F05 — Ficha del animal** · [ficha](../07-modelado/mockups/animal-ficha.html) *(pregunta 42)* — `MVP` (adicional: pesadas, genealogía, cambios de categoría y servicio individual)
   - Mostrar: datos, resumen, pestañas de reproducción, sanidad, pesadas, categorías, crías y genealogía; corregir la madre; servicio individual con toro conocido.
   - Preguntar: ¿es la información que busca de una vaca?
   - Fecha OK: ____ · Observaciones:
-- [ ] **F06 — Nuevo animal y reingreso** · [nuevo animal](../07-modelado/mockups/animal-nuevo.html)
-  - Mostrar: caravana SENASA con formato validado, caravana electrónica, raza preseleccionada, aviso de reingreso de un animal que vuelve de otro campo.
+- [ ] **F06 — Nuevo animal y reingreso** · [nuevo animal](../07-modelado/mockups/animal-nuevo.html) — `MVP` (adicional: reingreso)
+  - Mostrar: elegir qué caravana tiene (de número, electrónica o las dos) y escribir solo el número del animal, con el código del establecimiento de la configuración, raza preseleccionada, carga de a un animal (también los terneros caravaneados en el destete), aviso de que cada animal del campo resta 1 a los sin identificar, aviso de reingreso de un animal que vuelve de otro campo.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F07 — Dar de baja** · [ficha → Dar de baja](../07-modelado/mockups/animal-ficha.html)
+- [ ] **F07 — Dar de baja** · [ficha → Dar de baja](../07-modelado/mockups/animal-ficha.html) — `MVP`
   - Mostrar: venta, muerte (causa si la sabe), traslado a otro campo propio.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F08 — Apartar para vender o descartar** · [animales](../07-modelado/mockups/animales.html) · [ficha → Apartar](../07-modelado/mockups/animal-ficha.html)
+- [ ] **F08 — Apartar para vender o descartar** · [animales](../07-modelado/mockups/animales.html) · [ficha → Apartar](../07-modelado/mockups/animal-ficha.html) — `Adicional`
   - Mostrar: marcar animales apartados, verlos en el listado y cargarlos en la venta.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F09 — Importar el rodeo desde una planilla** · [importar](../07-modelado/mockups/importar.html)
+- [ ] **F09 — Importar el rodeo desde una planilla** · [importar](../07-modelado/mockups/importar.html) — `MVP`
   - Mostrar: planilla modelo, revisión de errores fila por fila.
   - Preguntar: ¿prefiere cargar el rodeo inicial a mano o con una planilla?
   - Fecha OK: ____ · Observaciones:
 
 ## 3. Jornadas (cargar muchos animales de una vez) *(pregunta 43)*
 
-- [ ] **F10 — Vacunar** (por categoría, con marca, serie y vencimiento) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=vacunar)
+- [ ] **F10 — Vacunar** (por categoría, con marca, serie y vencimiento) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=vacunar) — `MVP` (adicional: resolver los que faltaron)
+  - Mostrar: una sola fecha por jornada (lo hecho otro día va en otra jornada, con los mismos datos); las vacas vacunadas a medias ("3 pendientes de 92"); el aviso de serie vencida (poner un vencimiento anterior); agregar una segunda serie si se terminó el frasco, aunque sea de otro laboratorio; al confirmar, la pregunta "¿te quedó producto?" de cada serie.
   - Mostrar: si faltaron animales, carga una o varias caravanas o, si no se acuerda, por categoría con pelaje y observación ("vaca colorada, la que estaba renga"). Queda con aviso en [Pendientes](../07-modelado/mockups/alertas.html) y con **Resolver** elige la caravana entre las vacas coloradas, marca que ya la vacunó o que no se va a vacunar.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F11 — Desparasitar** (por categoría, contra qué, aviso para rotar la droga) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=desparasitar)
+- [ ] **F11 — Desparasitar** (por categoría, contra qué, serie y vencimiento obligatorios, estado del plan por categoría, aviso para rotar la droga) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=desparasitar) — `MVP` (adicional: resolver los que faltaron)
   - Mostrar: los que faltaron, igual que en la vacunación; un animal identificado también queda con aviso y figura en su [ficha](../07-modelado/mockups/animal-ficha.html).
   - Fecha OK: ____ · Observaciones:
-- [ ] **F12 — Enfermos** (cada animal por caravana, por la madre o sin identificar) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=enfermos)
+- [ ] **F12 — Enfermos** (cada animal por caravana o sin identificar) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=enfermos) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F13 — Análisis** (raspaje de toros, sangrado, resultado por animal) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=analisis)
+- [ ] **F13 — Análisis** (raspaje de toros, sangrado, resultado por animal) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=analisis) — `Adicional`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F14 — Tacto** (preñada o vacía, parición esperada) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=tacto)
+- [ ] **F14 — Tacto** (preñada o vacía, parición esperada) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=tacto) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F15 — Servicio** (entrada y salida de los 4 toros) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=servicio)
+- [ ] **F15 — Servicio** (entrada y salida de los 4 toros) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=servicio) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F16 — Castración** · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=castrar)
+- [ ] **F16 — Castración** (por cantidad, terneros sin identificar) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=castrar) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F17 — Destete** (por sexo y pelaje, caravanas con AB123 automático) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=destete)
+- [ ] **F17 — Destete** (terneros ya dados de alta, por caravana) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=destete) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F18 — Venta** (kilos del lote, desbaste, precio, comisión, neto, cuotas de cobro) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=venta)
+- [ ] **F18 — Venta** (kilos del lote, desbaste, precio, comisión, neto, cuotas de cobro, aviso de retiro) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=venta) — `Adicional` (la baja por venta es MVP; lo adicional son los datos comerciales y el cobro)
   - Preguntar: ¿los datos de la venta son los que anota en el cuaderno?
   - Fecha OK: ____ · Observaciones:
-- [ ] **F19 — Compra** (vacas con ternero al pie, forma de pago) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=compra)
+- [ ] **F19 — Compra** (vacas con caravana y cuántos terneros al pie vinieron, forma de pago) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=compra) — `Adicional`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F20 — Pesar** · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=pesar)
+- [ ] **F20 — Pesar** · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=pesar) — `Adicional`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F21 — Alimentación** (rollos, silo, parcela) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=alimentar)
+- [ ] **F21 — Alimentación** (rollos, silo, parcela) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=alimentar) — `Adicional`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F22 — Historial de jornadas** · [jornadas](../07-modelado/mockups/jornadas.html)
+- [ ] **F22 — Historial de jornadas** · [jornadas](../07-modelado/mockups/jornadas.html) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F23 — Detalle y anulación de una jornada** · [detalle](../07-modelado/mockups/jornada-detalle.html)
+- [ ] **F23 — Detalle y anulación de una jornada** · [detalle](../07-modelado/mockups/jornada-detalle.html) — `MVP`
   - Fecha OK: ____ · Observaciones:
 
 ## 4. Sanidad
 
-- [ ] **F24 — Vacunas pendientes según el plan** · [sanidad](../07-modelado/mockups/sanidad.html)
+- [ ] **F24 — Vacunas pendientes según el plan** · [sanidad](../07-modelado/mockups/sanidad.html) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F25 — Tratamiento del animal enfermo y aviso para revisarlo** · [sanidad → Animal enfermo](../07-modelado/mockups/sanidad.html) · [sanidad → enfermos → Tratar](../07-modelado/mockups/sanidad.html#enfermos)
+- [ ] **F25 — Tratamiento del animal enfermo y aviso para revisarlo** · [sanidad → Animal enfermo](../07-modelado/mockups/sanidad.html) · [sanidad → enfermos → Tratar](../07-modelado/mockups/sanidad.html#enfermos) — `MVP` (adicional: aviso para revisar)
   - Mostrar: el enfermo y su tratamiento en una sola carga, agregar otro después, retiro calculado, "avisarme en 3 días".
   - Preguntar: lo que no es una enfermedad (una herida, una vitamina), ¿lo cargaría con la enfermedad "Otra" o suma opciones al catálogo? ¿Algún tratamiento no tiene que quedar en seguimiento?
   - Fecha OK: ____ · Observaciones:
-- [ ] **F26 — Animales enfermos** · [sanidad → enfermos](../07-modelado/mockups/sanidad.html#enfermos)
+- [ ] **F26 — Animales enfermos** · [sanidad → enfermos](../07-modelado/mockups/sanidad.html#enfermos) — `MVP`
   - Mostrar: una sola grilla, con o sin tratamiento, y sus filtros; finalizar un animal (se recuperó o murió) y ver que el aviso desaparece de Pendientes; un caso sin identificar ("ternero colorado, estaba rengo") en el historial y sin ficha. Confirmar con el productor qué pasa si muere: cuenta en la mortalidad y el stock baja en 1 (RN-028).
   - Fecha OK: ____ · Observaciones:
-- [ ] **F27 — Análisis y período de retiro** · [análisis](../07-modelado/mockups/sanidad.html#analisis) · [retiro](../07-modelado/mockups/sanidad.html#retiro)
+- [ ] **F27 — Análisis y período de retiro** · [análisis](../07-modelado/mockups/sanidad.html#analisis) · [retiro](../07-modelado/mockups/sanidad.html#retiro) — `Mixto` (retiro: MVP; análisis: adicional)
   - Fecha OK: ____ · Observaciones:
-- [ ] **F28 — Historial y búsqueda por serie de vacuna** · [historial](../07-modelado/mockups/sanidad.html#historial)
+- [ ] **F28 — Historial y búsqueda por serie de vacuna** · [historial](../07-modelado/mockups/sanidad.html#historial) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F29 — Plan sanitario anual** · [plan sanitario](../07-modelado/mockups/plan-sanitario.html)
-  - Mostrar: vacunas, desparasitaciones y análisis con sus meses; ítems inactivos (neumonía, aftosa estratégica).
+- [ ] **F29 — Plan sanitario anual** · [plan sanitario](../07-modelado/mockups/plan-sanitario.html) — `MVP`
+  - Mostrar: vacunas, desparasitaciones y análisis con sus meses; ítems inactivos (neumonía, aftosa estratégica); plazo de la 2.ª dosis en días desde la 1.ª.
   - Preguntar: ¿está bien el plan? Confirmar que la mosca va de diciembre a marzo. Llevar también el [plan relevado](plan-sanitario-establecimiento.md).
+  - Fecha OK: ____ · Observaciones:
+- [ ] **F45 — Productos guardados y su vencimiento** · [sanidad → productos guardados](../07-modelado/mockups/sanidad.html#productos) — `MVP`
+  - Mostrar: la serie que sobró de una vacunación queda guardada; el aviso a 2 meses, 1 mes, 1 semana y vencido; "Se terminó" y "Lo descarté", y el filtro para ver las terminadas y descartadas; en el [detalle de la jornada](../07-modelado/mockups/jornada-detalle.html), las series usadas y su estado; en la próxima vacunación, elegir la serie guardada.
+  - Preguntar: ¿le sirve que le pregunte al final de cada jornada si le quedó producto? Como la serie del antiparasitario no la anotaba siempre (pregunta 61), confirmar que la puede cargar.
   - Fecha OK: ____ · Observaciones:
 
 ## 5. Reproducción
 
-- [ ] **F30 — Avance de la parición** · [reproducción](../07-modelado/mockups/reproduccion.html#paricion)
+- [ ] **F30 — Avance de la parición** · [reproducción](../07-modelado/mockups/reproduccion.html#paricion) — `MVP`
   - Mostrar: paridas, nacidos por pelaje y sexo, mellizos, vacas que faltan parir.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F31 — Registrar un parto (y mellizos)** · [parto](../07-modelado/mockups/paricion.html)
+- [ ] **F31 — Registrar un parto (y mellizos)** · [parto](../07-modelado/mockups/paricion.html) — `MVP`
+  - Mostrar: la cría no se da de alta; suma 1 a los animales sin identificar.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F32 — Temporada de servicio y servicio individual** · [temporada](../07-modelado/mockups/reproduccion.html#temporada)
+- [ ] **F32 — Temporada de servicio y servicio individual** · [temporada](../07-modelado/mockups/reproduccion.html#temporada) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F33 — Vacías** · [vacías](../07-modelado/mockups/reproduccion.html#vacias)
+- [ ] **F33 — Vacías** · [vacías](../07-modelado/mockups/reproduccion.html#vacias) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F34 — Terneros al pie** · [terneros](../07-modelado/mockups/reproduccion.html#terneros)
+- [ ] **F34 — Animales sin identificar** (cuántos hay y su historial) · [sin identificar](../07-modelado/mockups/reproduccion.html#sin-identificar) — `MVP`
+  - Preguntar: ¿le sirve un solo número de animales sin caravana? ¿Sabe siempre cuántas cabezas tiene para corregirlo? *(pregunta 63, RN-034)*
   - Fecha OK: ____ · Observaciones:
 
 ## 6. Reportes
 
-- [ ] **F35 — Stock y cómo varía en el año** · [stock](../07-modelado/mockups/reportes.html#stock)
+- [ ] **F35 — Stock y cómo varía en el año** · [stock](../07-modelado/mockups/reportes.html#stock) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F36 — Índices y conteo de la parición** · [índices](../07-modelado/mockups/reportes.html#indices)
+- [ ] **F36 — Índices y conteo de la parición** · [índices](../07-modelado/mockups/reportes.html#indices) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F37 — Mortalidad y enfermedades de terneros** · [terneros](../07-modelado/mockups/reportes.html#terneros)
+- [ ] **F37 — Mortalidad y enfermedades de terneros** · [terneros](../07-modelado/mockups/reportes.html#terneros) — `Adicional` (la mortalidad de terneros también está en Bajas, que es MVP)
   - Fecha OK: ____ · Observaciones:
-- [ ] **F38 — Ventas, compras y cobros** · [ventas](../07-modelado/mockups/reportes.html#ventas)
+- [ ] **F38 — Ventas, compras y cobros** · [ventas](../07-modelado/mockups/reportes.html#ventas) — `Adicional`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F39 — Bajas** · [bajas](../07-modelado/mockups/reportes.html#bajas)
+- [ ] **F39 — Bajas** · [bajas](../07-modelado/mockups/reportes.html#bajas) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F40 — Cobertura sanitaria** · [cobertura](../07-modelado/mockups/reportes.html#cobertura)
+- [ ] **F40 — Cobertura sanitaria** · [cobertura](../07-modelado/mockups/reportes.html#cobertura) — `Adicional`
   - Fecha OK: ____ · Observaciones:
 
 ## 7. Alimentación
 
-- [ ] **F41 — Alimentación y reservas** · [alimentación](../07-modelado/mockups/alimentacion.html)
+- [ ] **F41 — Alimentación y reservas** · [alimentación](../07-modelado/mockups/alimentacion.html) — `Adicional`
   - Mostrar: stock de rollos y silo, últimas entregas, entrada de rollos.
   - Fecha OK: ____ · Observaciones:
 
 ## 8. Configuración
 
-- [ ] **F42 — Establecimiento y copia de seguridad** · [establecimiento](../07-modelado/mockups/configuracion.html)
-  - Mostrar: código AB123, avisos a 30 días, temporada habitual, copia de seguridad.
+- [ ] **F42 — Establecimiento y copia de seguridad** · [establecimiento](../07-modelado/mockups/configuracion.html) — `Adicional`
+  - Mostrar: código AB123, días de aviso (60, 30 y 7), temporada habitual, copia de seguridad.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F43 — Catálogos** · [catálogos](../07-modelado/mockups/catalogos.html)
-  - Mostrar: productos con marca y forma de aplicación, enfermedades, toros, categorías, razas.
+- [ ] **F43 — Catálogos** · [catálogos](../07-modelado/mockups/catalogos.html) — `MVP`
+  - Mostrar: productos con su forma de aplicación, sin laboratorio (va con cada serie; vienen los del plan), enfermedades, toros, categorías, razas; en la vacunación, agregar un producto nuevo con "+ Nuevo producto".
   - Fecha OK: ____ · Observaciones:
-- [ ] **F44 — Usuarios y auditoría** · [usuarios](../07-modelado/mockups/usuarios.html)
+- [ ] **F44 — Usuarios y auditoría** · [usuarios](../07-modelado/mockups/usuarios.html) — `MVP` (adicional: auditoría)
   - Mostrar: él como administrador, la familia como consulta, qué hace cada rol.
   - Fecha OK: ____ · Observaciones:
 
@@ -164,10 +174,15 @@
 
 ## Dudas para aprovechar el encuentro
 
+- [ ] ¿Alguna vez usó la misma vacuna de dos laboratorios? ¿El retiro de un antiparasitario cambia según la marca, o alcanza con uno por producto?
 - [ ] ¿Qué significa "(Azul)" al lado de algunas vacas en el cuaderno?
-- [ ] En la vacunación, "la fecha de la categoría": ¿es la fecha en que se vacunó cada categoría?
+- [ ] Cuando vacuna o desparasita, ¿hace todo el mismo día o en varios días? (si es otro día, se carga como otra jornada)
 - [ ] ¿De qué tamaño es la pantalla de su PC?
+- [ ] Más adelante, ¿cargaría en el campo con un celular o llevando una notebook, o seguiría anotando en papel? ¿Hay señal donde está la manga? *(PWA, v2.0)*
 - [ ] Cuando falta un animal y no se acuerda de la caravana, ¿le sirve anotar la categoría, el pelaje y una observación ("vaca colorada, la que estaba renga")? ¿Le sirve que todos los que no se vacunaron queden con aviso hasta resolverlos, y elegir la caravana después entre las vacas de ese pelaje? *(RN-027)*
+- [ ] Si los terneros al pie no se registran uno por uno y quedan como un solo número de "sin identificar" hasta que los caravanea y da de alta, ¿le alcanza? ¿Le molesta no ver en la ficha del ternero las vacunas que recibió antes de tener caravana? *(RN-034, pregunta 63)*
+- [ ] Si adelanta o atrasa una vacuna, ¿esa aplicación reemplaza a la del año, o hay casos en que tendría que volver a darla? *(RN-031)*
+- [ ] Para Rotatec y mancha, ¿entre cuántos días después de la 1.ª da la 2.ª? Si pasa mucho tiempo, ¿la cuenta como 2.ª o vuelve a empezar? *(RN-032)*
 
 ## Nombres que usa el productor *(pregunta 44)*
 
@@ -190,3 +205,22 @@
 | 0.9 | 2026-11-07 | Francisco Garcia Martinez | F25: tratamiento dentro del animal enfermo; consulta por lo que no es una enfermedad |
 | 0.10 | 2026-11-07 | Francisco Garcia Martinez | F03, F25 y F26: tratar y finalizar en Sanidad |
 | 0.11 | 2026-11-07 | Francisco Garcia Martinez | F26: grilla única de enfermos y filtros |
+| 0.12 | 2026-11-28 | Francisco Garcia Martinez | Duda sobre la carga en el campo (v2.0) |
+| 0.13 | 2026-11-28 | Francisco Garcia Martinez | Dudas sobre aplicaciones fuera de la ventana y 2.ª dosis (RN-031, RN-032); F29 |
+| 0.14 | 2026-11-28 | Francisco Garcia Martinez | F10: fecha general y categoría vacunada a medias |
+| 0.15 | 2026-11-28 | Francisco Garcia Martinez | F10: aviso de serie vencida |
+| 0.16 | 2026-11-28 | Francisco Garcia Martinez | F11: serie y vencimiento |
+| 0.17 | 2026-11-28 | Francisco Garcia Martinez | F11: estado del plan |
+| 0.18 | 2026-11-28 | Francisco Garcia Martinez | F10 y duda de la fecha: una sola fecha por jornada |
+| 0.19 | 2026-11-29 | Francisco Garcia Martinez | F18: aviso de retiro |
+| 0.20 | 2026-11-29 | Francisco Garcia Martinez | F01 aprobado por el productor |
+| 0.21 | 2026-11-29 | Francisco Garcia Martinez | Cada flujo marcado como MVP, adicional o mixto |
+| 0.22 | 2026-12-02 | Francisco Garcia Martinez | F03 y F42: avisos a 2 meses, 1 mes y 1 semana (RN-010); nuevo F45 (productos guardados) |
+| 0.23 | 2026-12-02 | Francisco Garcia Martinez | F10, F11 y F45: varias series por jornada, serie obligatoria en la desparasitación y pregunta de si quedó producto |
+| 0.24 | 2026-12-02 | Francisco Garcia Martinez | F45: series terminadas y descartadas, y series usadas en el detalle de la jornada |
+| 0.25 | 2026-12-02 | Francisco Garcia Martinez | F43: productos precargados y alta desde la jornada |
+| 0.26 | 2026-12-02 | Francisco Garcia Martinez | F10 y F43: el laboratorio va con cada serie; duda sobre dos laboratorios y el retiro por marca |
+| 0.27 | 2026-12-08 | Francisco Garcia Martinez | Animales sin identificar (RN-034): F02, F04, F06, F12, F16, F17, F19 y F31; F34 pasa a "Animales sin identificar"; nueva duda para el encuentro |
+| 0.28 | 2026-12-08 | Francisco Garcia Martinez | P05: un solo campo de caravana que reconoce el tipo |
+| 0.29 | 2026-12-08 | Francisco Garcia Martinez | P05: elegir el tipo de caravana y escribir solo el número del animal |
+| 0.30 | 2026-12-08 | Francisco Garcia Martinez | P05: sin alta de varios animales a la vez |

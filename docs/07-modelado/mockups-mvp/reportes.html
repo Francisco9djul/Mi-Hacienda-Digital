@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes — Mi Hacienda Digital</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-layout="app" data-nav="reportes" data-codigo="P08">
+
+<main class="contenido" data-tabs-ambito>
+
+  <div class="encabezado">
+    <div>
+      <h1>Reportes</h1>
+      <p>Los números del rodeo, sin hacer cuentas a mano.</p>
+    </div>
+    <div class="acciones">
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button data-tab="stock" class="activo">Stock</button>
+    <button data-tab="indices">Índices y parición</button>
+    <button data-tab="bajas">Bajas</button>
+  </div>
+
+  <!-- ================= STOCK (RF-028) ================= -->
+  <div class="tab-panel activo" id="stock">
+    <div class="filtros">
+      <div class="campo"><label>Stock al día</label><input class="input" type="date" value="2026-10-10"></div>
+      <div class="campo"><label>Categoría</label><select class="input"><option>Todas</option></select></div>
+    </div>
+
+    <div class="grilla g-5-7">
+      <section class="card">
+        <h2>Por categoría</h2>
+        <div class="barras-h" style="margin-top:1rem">
+          <div class="fila"><span>Vacas</span><div class="pista"><div class="relleno" style="width:100%"></div></div><span class="num">92</span></div>
+          <div class="fila"><span>Vaquillonas</span><div class="pista"><div class="relleno" style="width:5%"></div></div><span class="num">5</span></div>
+          <div class="fila"><span>Terneros</span><div class="pista"><div class="relleno tierra" style="width:41%"></div></div><span class="num">38</span></div>
+          <div class="fila"><span>Terneras</span><div class="pista"><div class="relleno tierra" style="width:37%"></div></div><span class="num">34</span></div>
+          <div class="fila"><span>Novillitos</span><div class="pista"><div class="relleno amarillo" style="width:1%"></div></div><span class="num">1</span></div>
+          <div class="fila"><span>Toros</span><div class="pista"><div class="relleno amarillo" style="width:4%"></div></div><span class="num">4</span></div>
+          <div class="fila"><span><a href="reproduccion.html#sin-identificar">Sin identificar</a></span><div class="pista"><div class="relleno tierra" style="width:16%"></div></div><span class="num">15</span></div>
+        </div>
+        <p style="margin-top:1rem"><strong>Total: 189 cabezas</strong> <small>(174 con caravana y 15 sin identificar, que no tienen categoría)</small></p>
+      </section>
+
+      <section class="card">
+        <h2>Cómo varió en el año</h2>
+        <div class="tabla-wrap" style="margin-top:1rem">
+          <table class="tabla">
+            <thead><tr><th>Fecha</th><th class="num">Cabezas</th><th>Qué pasó</th></tr></thead>
+            <tbody>
+              <tr><td>01/01/2026</td><td class="num">192</td><td>Con los terneros de 2025 sin identificar</td></tr>
+              <tr><td>28/02/2026</td><td class="num">142</td><td>Primera venta de terneros (21/02)</td></tr>
+              <tr><td>30/04/2026</td><td class="num">117</td><td>Compra de 4 vacas con ternero (18/03) y segunda venta (25/04)</td></tr>
+              <tr><td>31/05/2026</td><td class="num">110</td><td>Venta de las vacas vacías (20/05); primer parto (28/05)</td></tr>
+              <tr><td>31/07/2026</td><td class="num">160</td><td>Pariciones</td></tr>
+              <tr><td>10/10/2026</td><td class="num"><strong>189</strong></td><td>Parición casi terminada</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= ÍNDICES Y PARICIÓN (RF-029) ================= -->
+  <div class="tab-panel" id="indices">
+    <div class="filtros">
+      <div class="campo"><label>Temporada de servicio</label><select class="input"><option>2025-2026 (27/08/2025 – 11/01/2026)</option><option>2024-2025</option><option>2023-2024</option></select></div>
+      <div class="campo"><label>Categoría</label><select class="input"><option>Vacas y vaquillonas</option><option>Solo vacas</option><option>Solo vaquillonas</option></select></div>
+    </div>
+
+    <div class="grilla g-4">
+      <div class="card kpi"><div class="etiqueta">Preñez</div><div class="valor">93 %</div><div class="detalle">90 / 97</div><div class="tendencia sube">▲ 2 pts vs 24-25</div></div>
+      <div class="card kpi"><div class="etiqueta">Parición</div><div class="valor">91 %</div><div class="detalle">88 / 97 · faltan parir 2</div></div>
+      <div class="card kpi"><div class="etiqueta">Destete 24-25</div><div class="valor">86 %</div><div class="detalle">83 / 96</div><div class="tendencia baja">▼ 1 pt</div></div>
+      <div class="card kpi"><div class="etiqueta">Intervalo entre partos</div><div class="valor">368</div><div class="detalle">días promedio</div><div class="tendencia sube">▼ 5 días</div></div>
+    </div>
+
+    <section class="card mt">
+      <h2>Conteo de la parición 2026</h2>
+      <p class="chico">Igual que en el cuaderno: cuántos nacieron, de qué pelaje y sexo, y cuántas vacas faltan.</p>
+      <div class="tabla-wrap responsive" style="margin-top:1rem">
+        <table class="tabla">
+          <thead><tr><th>Pelaje</th><th class="num">Machos</th><th class="num">Hembras</th><th class="num">Total</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Pelaje">Negros</td><td data-label="Machos" class="num">28</td><td data-label="Hembras" class="num">24</td><td data-label="Total" class="num">52</td></tr>
+            <tr><td data-label="Pelaje">Colorados</td><td data-label="Machos" class="num">19</td><td data-label="Hembras" class="num">19</td><td data-label="Total" class="num">38</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total nacidos</td><td class="num">47</td><td class="num">43</td><td class="num">90</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="chico mt">88 vacas paridas (2 partos de mellizos) · faltan parir 2 · 2 nacieron muertos · primer parto 28/05/2026.</p>
+    </section>
+
+    <section class="card mt">
+      <div class="card-titulo">
+        <h2>Comparación con temporadas anteriores</h2>
+        <div class="leyenda">
+          <span><i style="background:var(--verde)"></i> Preñez</span>
+          <span><i style="background:var(--tierra)"></i> Parición</span>
+          <span><i style="background:#d99a00"></i> Destete</span>
+        </div>
+      </div>
+      <div class="grafico-v" style="margin-top:1.5rem" role="img" aria-label="Índices por temporada">
+        <div class="grupo-v"><div class="col c1" style="height:88%"><span>88</span></div><div class="col c2" style="height:85%"><span>85</span></div><div class="col c3" style="height:82%"><span>82</span></div></div>
+        <div class="grupo-v"><div class="col c1" style="height:90%"><span>90</span></div><div class="col c2" style="height:88%"><span>88</span></div><div class="col c3" style="height:86%"><span>86</span></div></div>
+        <div class="grupo-v"><div class="col c1" style="height:91%"><span>91</span></div><div class="col c2" style="height:89%"><span>89</span></div><div class="col c3" style="height:86%"><span>86</span></div></div>
+        <div class="grupo-v"><div class="col c1" style="height:93%"><span>93</span></div><div class="col c2" style="height:91%"><span>en curso</span></div><div class="col c3" style="height:0"></div></div>
+      </div>
+      <div class="etiquetas-v"><div>22-23</div><div>23-24</div><div>24-25</div><div>25-26</div></div>
+      <p class="chico mt">La parición de 25-26 se completa el 21/10/2026 y el destete con las ventas de febrero a mayo de 2027.</p>
+    </section>
+  </div>
+
+  <!-- ================= BAJAS (RF-030) ================= -->
+  <div class="tab-panel" id="bajas">
+    <div class="filtros">
+      <div class="campo"><label>Desde</label><input class="input" type="date" value="2026-01-01"></div>
+      <div class="campo"><label>Hasta</label><input class="input" type="date" value="2026-10-10"></div>
+      <div class="campo"><label>Categoría</label><select class="input"><option>Todas</option></select></div>
+    </div>
+    <div class="grilla g-4">
+      <div class="card kpi"><div class="etiqueta">Bajas</div><div class="valor">97</div></div>
+      <div class="card kpi"><div class="etiqueta">Ventas</div><div class="valor">94</div><div class="detalle">83 terneros · 7 vacas vacías · 4 vacas viejas</div></div>
+      <div class="card kpi"><div class="etiqueta">Muertes</div><div class="valor" style="color:var(--rojo)">2</div><div class="detalle">1 ternero · 1 vaca</div></div>
+      <div class="card kpi"><div class="etiqueta">Traslados a otro campo</div><div class="valor">1</div></div>
+    </div>
+    <section class="card mt">
+      <h2>Detalle</h2>
+      <div class="tabla-wrap responsive" style="margin-top:1rem">
+        <table class="tabla">
+          <thead><tr><th>Fecha</th><th>Caravana</th><th>Categoría</th><th>Motivo</th><th class="num">Peso</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Fecha">05/10/2026</td><td data-label="Caravana" class="mono">EF789 A044</td><td data-label="Categoría">Vaca</td><td data-label="Motivo"><span class="badge">Venta</span></td><td data-label="Peso" class="num">410 kg <small>(prom.)</small></td></tr>
+            <tr><td data-label="Fecha">02/09/2026</td><td data-label="Caravana">Sin identificar</td><td data-label="Categoría">Ternero (dato del caso)</td><td data-label="Motivo"><span class="badge danger">Muerte — Diarrea</span></td><td data-label="Peso" class="num">—</td></tr>
+            <tr><td data-label="Fecha">10/07/2026</td><td data-label="Caravana" class="mono">AB123 A120</td><td data-label="Categoría">Novillito</td><td data-label="Motivo"><span class="badge info">Traslado a otro campo</span></td><td data-label="Peso" class="num">—</td></tr>
+            <tr><td data-label="Fecha">25/04/2026</td><td data-label="Caravana" class="mono">AB123 C033</td><td data-label="Categoría">Ternero</td><td data-label="Motivo"><span class="badge">Venta</span></td><td data-label="Peso" class="num">189 kg <small>(prom.)</small></td></tr>
+            <tr><td data-label="Fecha">04/04/2026</td><td data-label="Caravana" class="mono">EF789 A050</td><td data-label="Categoría">Vaca</td><td data-label="Motivo"><span class="badge danger">Muerte — No se sabe</span></td><td data-label="Peso" class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+
+</main>
+
+</body>
+</html>

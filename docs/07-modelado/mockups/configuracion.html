@@ -24,7 +24,7 @@
     <div class="form-grid mt">
       <div class="campo"><label>Nombre <span class="req">*</span></label><input class="input" value="Los Álamos"></div>
       <div class="campo"><label>RENSPA</label><input class="input mono" value="01.123.0.00456/00"></div>
-      <div class="campo"><label>Código de caravana del establecimiento</label><input class="input mono" value="AB123"><span class="ayuda">Es la primera parte de las caravanas SENASA de los animales nacidos acá. Al caravanear terneros se completa solo.</span></div>
+      <div class="campo"><label>Código del establecimiento (CUIG)</label><input class="input mono" value="AB123"><span class="ayuda">Es la primera parte de las caravanas de número de los animales nacidos acá. Al dar de alta un animal se completa solo: escribís solo su número (B081). Si lo cambiás, las caravanas ya cargadas no cambian.</span></div>
       <div class="campo"><label>Localidad</label><input class="input" value="Localidad de ejemplo"></div>
       <div class="campo"><label>Provincia</label><input class="input" value="Buenos Aires"></div>
       <div class="campo completo"><label>Sistema productivo</label><select class="input"><option selected>Cría</option><option>Cría y recría</option><option>Ciclo completo</option></select><span class="ayuda">Solo cambia lo que se muestra primero: el sistema permite cargar todas las categorías (novillitos, novillos) aunque hoy se haga solo cría.</span></div>
@@ -33,8 +33,9 @@
     <h2 class="mt-2">Avisos</h2>
     <div class="form-grid mt">
       <div class="campo">
-        <label>Avisar los pendientes con</label>
-        <div class="fila-inputs"><input class="input" value="30" style="max-width:110px"> <span>días de anticipación</span></div>
+        <label>Avisar los vencimientos</label>
+        <div class="fila-inputs"><input class="input" value="60" style="max-width:80px" aria-label="Primer aviso"> <input class="input" value="30" style="max-width:80px" aria-label="Segundo aviso"> <input class="input" value="7" style="max-width:80px" aria-label="Tercer aviso"> <span>días antes</span></div>
+        <span class="ayuda">Y el día que vence. Vale para las vacunas del plan y los productos guardados.</span>
       </div>
       <div class="campo">
         <label>Edad de destete</label>

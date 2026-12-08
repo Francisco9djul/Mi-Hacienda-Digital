@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio — Mi Hacienda Digital</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-layout="app" data-nav="inicio" data-codigo="P02">
+
+<main class="contenido">
+
+  <div class="encabezado">
+    <div>
+      <h1>Buen día, Juan</h1>
+      <p>Sábado 10/10/2026 · Servicio 2026-2027 en curso (toros desde el 27/08) · Parición 2026 terminando</p>
+    </div>
+  </div>
+
+  <!-- Accesos rápidos: las cargas frecuentes a 1 clic (RNF-003) -->
+  <div class="grilla g-3">
+    <a class="acceso destacado" href="jornada-nueva.html">
+      <span class="acceso-ico">📋</span>
+      <span>Nueva jornada<small>Vacunar, castrar, tacto, venta…</small></span>
+    </a>
+    <a class="acceso" href="paricion.html">
+      <span class="acceso-ico">🐮</span>
+      <span>Registrar parto<small>El ternero suma a los sin identificar</small></span>
+    </a>
+    <a class="acceso" href="animales.html">
+      <span class="acceso-ico">🔍</span>
+      <span>Buscar animal<small>Por caravana</small></span>
+    </a>
+  </div>
+
+  <div class="grilla g-5-7 mt">
+    <!-- Stock -->
+    <section class="card">
+      <div class="card-titulo">
+        <h2>Rodeo: 189 animales</h2>
+        <a href="reportes.html#stock" class="chico">Ver stock completo</a>
+      </div>
+      <div class="tabla-wrap" style="border:0">
+        <table class="tabla">
+          <thead><tr><th>Categoría</th><th class="num">Cabezas</th><th style="width:40%"></th></tr></thead>
+          <tbody>
+            <tr><td>Vacas</td><td class="num">92</td><td><div class="progreso"><div style="width:100%"></div></div></td></tr>
+            <tr><td>Vaquillonas</td><td class="num">5</td><td><div class="progreso"><div style="width:5%"></div></div></td></tr>
+            <tr><td>Terneros</td><td class="num">38</td><td><div class="progreso"><div style="width:41%"></div></div></td></tr>
+            <tr><td>Terneras</td><td class="num">34</td><td><div class="progreso"><div style="width:37%"></div></div></td></tr>
+            <tr><td>Novillitos</td><td class="num">1</td><td><div class="progreso"><div style="width:1%"></div></div></td></tr>
+            <tr><td>Toros</td><td class="num">4</td><td><div class="progreso"><div style="width:4%"></div></div></td></tr>
+            <tr><td><a href="reproduccion.html#sin-identificar">Sin identificar</a> <small>(terneros al pie)</small></td><td class="num">15</td><td><div class="progreso"><div style="width:16%"></div></div></td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td class="num">189</td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <p class="chico mt">Los 15 animales sin identificar no tienen caravana (son terneros al pie): cuando los caravanees, dalos de alta en <a href="animal-nuevo.html">Nuevo animal</a>.</p>
+    </section>
+
+    <!-- Pendientes -->
+    <section class="card" id="pendientes">
+      <div class="card-titulo">
+        <h2>⚠ Pendientes</h2>
+      </div>
+      <ul class="alertas">
+        <li>
+          <span class="semaforo rojo"></span>
+          <div class="texto"><strong>Rotatec serie RT-0921: vencida</strong><small>Venció el 30/09/2026 · te queda 1 frasco guardado</small></div>
+          <a class="btn btn-chico" href="sanidad.html#productos">Ver</a>
+        </li>
+        <li>
+          <span class="semaforo amarillo"></span>
+          <div class="texto"><strong>Ivermectina 1% serie IV-2207: vence en 1 mes</strong><small>Vence el 31/10/2026 (en 21 días)</small></div>
+          <a class="btn btn-chico" href="sanidad.html#productos">Ver</a>
+        </li>
+        <li>
+          <span class="semaforo azul"></span>
+          <div class="texto"><strong>Carbunclo (obligatoria): faltan 6 animales</strong><small>Vence en 2 meses: el 30/11/2026 (ventana sep – nov) · vaquillonas (5) y novillitos (1)</small></div>
+          <a class="btn btn-primario btn-chico" href="jornada-nueva.html?tipo=vacunar">Vacunar ahora</a>
+        </li>
+        <li data-inicio-tratamiento-fila>
+          <span class="semaforo amarillo"></span>
+          <div class="texto"><strong data-inicio-tratamiento>4 animales en tratamiento</strong><small>Hay que indicar si se recuperaron o murieron</small></div>
+          <a class="btn btn-chico" href="sanidad.html#enfermos">Ver en Sanidad</a>
+        </li>
+        <li>
+          <span class="semaforo azul"></span>
+          <div class="texto"><strong>Mancha-gangrena-enterotoxemia 1.ª dosis: 87 terneros</strong><small>Vence en 2 meses: el 30/11/2026 (ventana oct – nov) · se da en la yerra</small></div>
+          <a class="btn btn-chico" href="sanidad.html">Ver</a>
+        </li>
+        <li>
+          <span class="semaforo amarillo"></span>
+          <div class="texto"><strong>Faltan parir 2 vacas</strong><small>88 paridas de 90 preñadas · la parición esperada termina el 21/10/2026</small></div>
+          <a class="btn btn-chico" href="reproduccion.html#paricion">Ver</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="grilla g-2 mt">
+    <div class="card kpi">
+      <div class="etiqueta">Preñez 2025-26</div>
+      <div class="valor">93 %</div>
+      <div class="detalle">90 de 97 servidas · <span class="tendencia sube">▲ 2 pts</span></div>
+    </div>
+    <div class="card kpi">
+      <div class="etiqueta">Mortalidad de terneros 2026</div>
+      <div class="valor">3 %</div>
+      <div class="detalle">3 de 90 · 2 al nacer y 1 por diarrea</div>
+    </div>
+  </div>
+
+  <section class="card mt">
+    <div class="card-titulo">
+      <h2>Últimas jornadas</h2>
+      <a href="jornadas.html" class="chico">Ver todas</a>
+    </div>
+    <div class="tabla-wrap responsive" style="border:0">
+      <table class="tabla">
+        <thead><tr><th>Fecha</th><th>Jornada</th><th class="num">Animales</th><th>Cargó</th><th></th></tr></thead>
+        <tbody>
+          <tr><td data-label="Fecha">08/10/2026</td><td data-label="Jornada">💉 Vacunación — Carbunclo (vacas y toros)</td><td data-label="Animales" class="num">96</td><td data-label="Cargó">Juan</td><td class="sin-label"><a href="jornada-detalle.html">Ver</a></td></tr>
+          <tr><td data-label="Fecha">05/10/2026</td><td data-label="Jornada">🚛 Venta — 4 vacas viejas</td><td data-label="Animales" class="num">4</td><td data-label="Cargó">Juan</td><td class="sin-label"><a href="jornada-detalle.html">Ver</a></td></tr>
+          <tr><td data-label="Fecha">25/09/2026</td><td data-label="Jornada">✂️ Castración — 15 terneros</td><td data-label="Animales" class="num">15</td><td data-label="Cargó">Juan</td><td class="sin-label"><a href="jornada-detalle.html">Ver</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

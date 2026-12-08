@@ -92,3 +92,5 @@ flowchart TD
 | 0.1 | 2026-10-10 | Francisco Garcia Martinez | Versión inicial |
 | 0.2 | 2026-10-10 | Francisco Garcia Martinez | Sin movimientos entre potreros (excluidos de la v1.0) |
 | 0.3 | 2026-11-03 | Francisco Garcia Martinez | Nombre del proyecto: Mi Hacienda Digital (antes Mi Yerra Digital) |
+| 0.4 | 2026-12-08 | Francisco Garcia Martinez | RF-053 (caravanas electrónicas a varios animales) en el paquete 3.3 |
+| 0.5 | 2026-12-08 | Francisco Garcia Martinez | Se quita RF-053 |

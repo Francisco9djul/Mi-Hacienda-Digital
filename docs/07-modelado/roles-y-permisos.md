@@ -23,6 +23,8 @@
 | Ver auditoría | RF-004 | L | — | — |
 | Animales: alta y modificación | RF-005, RF-006 | CLM | CLM | L |
 | Animales: baja y reingreso | RF-007, RF-042 | B | — | — |
+| Animales sin identificar: ver | RF-052 | L | L | L |
+| Animales sin identificar: corregir la cantidad (con motivo) | RF-052 | M | — (lo mueven solos la parición y las altas que carga) | — |
 | Datos comerciales de ventas y compras | RF-041, RF-043 | CLMB | — | L |
 | Buscar animales / ver ficha | RF-008, RF-009 | L | L | L |
 | Cambio de categoría | RF-010 | CLM | CLM | L |
@@ -33,6 +35,7 @@
 | Vacunaciones, tratamientos, casos de enfermedad y análisis | RF-016, RF-017, RF-038, RF-040 | CLMB | CLM | L |
 | Plan sanitario | RF-018 | CLMB | L | L |
 | Alertas sanitarias | RF-019 | L | L | L |
+| Productos guardados (series y vencimiento) | RF-051 | CLMB | CLM | L |
 | Resolver animales que no se vacunaron o desparasitaron | RF-047 | CLMB | CLM | L |
 | Pendientes | RF-048 | L | L | L |
 | Finalizar un animal en tratamiento | RF-038, RN-029 | M | M, solo "se recuperó" | — |
@@ -74,3 +77,7 @@
 | 0.11 | 2026-11-06 | Francisco Garcia Martinez | Permisos de RF-047, RF-048 y RF-049; control de permisos vinculado a RF-050 |
 | 0.12 | 2026-11-06 | Francisco Garcia Martinez | Se quita el rol Veterinario y su columna en la matriz |
 | 0.13 | 2026-11-07 | Francisco Garcia Martinez | Permiso para finalizar un animal en tratamiento (RN-029) |
+| 0.14 | 2026-12-02 | Francisco Garcia Martinez | Productos guardados (RF-051) |
+| 0.15 | 2026-12-08 | Francisco Garcia Martinez | Animales sin identificar (RF-052): todos los ven; solo el administrador corrige la cantidad |
+| 0.16 | 2026-12-08 | Francisco Garcia Martinez | Agregar caravanas electrónicas a varios animales (RF-053): administrador y peón |
+| 0.17 | 2026-12-08 | Francisco Garcia Martinez | Se quita RF-053 |

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevo animal — Mi Hacienda Digital</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-layout="app" data-nav="animales" data-codigo="P05">
+
+<main class="contenido" style="max-width:980px">
+
+  <a class="volver" href="animales.html"><i data-ico="volver"></i> Volver a Animales</a>
+  <div class="encabezado">
+    <div>
+      <h1>Nuevo animal</h1>
+      <p>Solo se cargan animales con caravana: una vaca comprada, o los terneros que caravaneaste en el destete o antes de venderlos. Los campos con <span style="color:var(--rojo)">*</span> son obligatorios. El resto se puede completar después.</p>
+    </div>
+  </div>
+
+  <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Nació un ternero? No lo cargues acá: registrá el <a href="paricion.html">parto</a> desde la madre y el ternero suma a los <strong>animales sin identificar</strong> (hoy 15). Cuando lo caravanees, lo das de alta acá, de a uno.</div></div>
+
+  <form class="card">
+    <div class="form-grid">
+      <p class="seccion-form completo">Identificación</p>
+
+      <div class="campo completo" id="c-tipo">
+        <span class="label">¿Qué caravana tiene? <span class="req">*</span></span>
+        <div class="opciones">
+          <label><input type="radio" name="tipocar" value="numero" checked onchange="tipoCar(this.value)"> De número (la tradicional)</label>
+          <label><input type="radio" name="tipocar" value="chip" onchange="tipoCar(this.value)"> Electrónica (chip)</label>
+          <label><input type="radio" name="tipocar" value="ambas" onchange="tipoCar(this.value)"> Las dos</label>
+        </div>
+      </div>
+      <div class="campo" id="c-car">
+        <label for="car">Caravana de número <span class="req">*</span></label>
+        <div class="fila-inputs">
+          <strong class="mono" id="pref" title="Código del establecimiento (Configuración)">AB123</strong>
+          <input class="input mono oculto" id="pref-otro" placeholder="JK567" style="max-width:7rem" aria-label="Código del campo de origen" oninput="validar()">
+          <input class="input mono" id="car" value="B092" placeholder="B081" aria-label="Número del animal" oninput="validar()">
+        </div>
+        <span class="ayuda" id="ayuda-propio">AB123 es el código de tu establecimiento (se configura en <a href="configuracion.html">Configuración</a>): escribí solo el número del animal. <a href="#" onclick="otroCampo(true); return false">¿Viene de otro campo?</a></span>
+        <span class="ayuda oculto" id="ayuda-otro">Escribí el código del campo de origen y el número del animal, como dice su caravana. <a href="#" onclick="otroCampo(false); return false">Es de mi campo</a></span>
+        <span class="error-txt oculto" id="err-car"></span>
+      </div>
+      <div class="campo oculto" id="c-care">
+        <label for="care">Caravana electrónica <span class="req">*</span></label>
+        <input class="input mono" id="care" inputmode="numeric" placeholder="15 números, por ejemplo 032000012345678" oninput="validar()">
+        <span class="ayuda">Por ahora el número del chip se escribe a mano.</span>
+        <span class="error-txt oculto" id="err-care"></span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Sexo <span class="req">*</span></span>
+        <div class="opciones">
+          <label><input type="radio" name="sexo" checked> Hembra</label>
+          <label><input type="radio" name="sexo"> Macho</label>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="cat">Categoría <span class="req">*</span> <span class="sugerido">· sugerida: Vaca</span></label>
+        <select class="input" id="cat"><option>Vaquillona</option><option selected>Vaca</option><option>Novillito</option><option>Toro</option></select>
+        <span class="ayuda">Se sugiere según el sexo y la edad. Decidís vos.</span>
+      </div>
+      <div class="campo">
+        <span class="label">Castrado</span>
+        <div class="opciones">
+          <label><input type="radio" name="cas" checked disabled> Sí</label>
+          <label><input type="radio" name="cas" disabled> No (queda para toro)</label>
+        </div>
+        <span class="ayuda">Solo para machos.</span>
+      </div>
+
+      <p class="seccion-form completo">Edad y raza</p>
+
+      <div class="campo">
+        <label for="nac">Fecha de nacimiento</label>
+        <input class="input" id="nac" type="date">
+      </div>
+      <div class="campo">
+        <span class="label">o edad aproximada</span>
+        <div class="fila-inputs">
+          <input class="input" value="4" aria-label="Años"> <span>años</span>
+          <input class="input" placeholder="—" aria-label="Meses"> <span>meses</span>
+        </div>
+        <span class="ayuda">Si no sabés la fecha exacta (común en las vacas compradas).</span>
+      </div>
+
+      <div class="campo">
+        <label for="raza">Raza</label>
+        <select class="input" id="raza"><option selected>Aberdeen Angus</option><option>Otra</option></select>
+        <span class="ayuda">Viene elegida la raza del establecimiento.</span>
+      </div>
+      <div class="campo">
+        <label for="pel">Pelaje</label>
+        <select class="input" id="pel"><option>Negro</option><option>Colorado</option></select>
+      </div>
+
+      <p class="seccion-form completo">Origen y padres</p>
+
+      <div class="campo completo">
+        <span class="label">Origen</span>
+        <div class="opciones">
+          <label><input type="radio" name="ori" onchange="origen(true)"> Del campo (estaba sin identificar)</label>
+          <label><input type="radio" name="ori" checked onchange="origen(false)"> Comprado</label>
+          <label><input type="radio" name="ori" onchange="origen(false)"> Viene de otro campo propio</label>
+          <label><input type="radio" name="ori" onchange="origen(false)"> Otro</label>
+        </div>
+      </div>
+      <div class="aviso info completo oculto" id="aviso-sin-id"><i data-ico="info"></i><div>Resta de los <strong>animales sin identificar</strong>: hoy hay 15 y quedan <strong id="quedan">14</strong>. El animal empieza su historial hoy: no se le pasan las vacunas que recibió cuando no tenía caravana.</div></div>
+
+      <div class="campo">
+        <label for="madre">Madre (caravana)</label>
+        <input class="input" id="madre" placeholder="Opcional">
+        <span class="ayuda">Solo si la sabés. A un ternero caravaneado en el destete normalmente no se le sabe la madre.</span>
+      </div>
+      <div class="campo">
+        <label for="padre">Padre</label>
+        <select class="input" id="padre">
+          <option selected>No se sabe</option>
+          <optgroup label="Toros del campo"><option>GH234 A007</option><option>GH234 A011</option><option>AB123 A102</option><option>AB123 A115</option></optgroup>
+        </select>
+        <span class="ayuda">Con los toros en grupo, normalmente no se sabe.</span>
+      </div>
+
+      <div class="campo completo">
+        <label for="obs">Observaciones</label>
+        <textarea class="input" id="obs" placeholder="Algo para recordar de este animal">Comprada en el remate de marzo.</textarea>
+      </div>
+    </div>
+
+    <div class="form-pie">
+      <a class="btn" href="animales.html">Cancelar</a>
+      <button class="btn" type="button" data-guardar="Guardado. Podés cargar el siguiente.">Guardar y cargar otro</button>
+      <button class="btn btn-primario btn-grande" type="button" data-guardar="Guardado" data-ir="animal-ficha.html">GUARDAR</button>
+    </div>
+  </form>
+
+</main>
+
+<script>
+  var delCampo = false;
+  var tipo = "numero", deOtroCampo = false;
+  function mostrar() {
+        document.getElementById("c-car").classList.toggle("oculto", tipo === "chip");
+    document.getElementById("c-care").classList.toggle("oculto", tipo === "numero");
+  }
+  function tipoCar(t) { tipo = t; mostrar(); validar(); }
+  function otroCampo(si) {
+    deOtroCampo = si;
+    document.getElementById("pref").classList.toggle("oculto", si);
+    document.getElementById("pref-otro").classList.toggle("oculto", !si);
+    document.getElementById("ayuda-propio").classList.toggle("oculto", si);
+    document.getElementById("ayuda-otro").classList.toggle("oculto", !si);
+    validar();
+  }
+  function error(campo, input, msg) {
+    input.classList.toggle("con-error", msg !== "");
+    var e = document.getElementById("err-" + campo);
+    e.textContent = msg; e.classList.toggle("oculto", msg === "");
+  }
+  function validar() {
+    var car = document.getElementById("car"), pref = document.getElementById("pref-otro"), care = document.getElementById("care");
+    var n = car.value.toUpperCase().replace(/\s/g, ""), p = pref.value.toUpperCase().replace(/\s/g, ""), c = care.value.replace(/\s/g, "");
+    var malNumero = n !== "" && !/^[A-Z]\d{3}$/.test(n);
+    var malCodigo = deOtroCampo && p !== "" && !/^[A-Z]{2}\d{3}$/.test(p);
+    car.classList.toggle("con-error", malNumero);
+    error("car", pref, malNumero ? "⚠ El número del animal es 1 letra y 3 números, por ejemplo B081."
+      : malCodigo ? "⚠ El código del campo es 2 letras y 3 números, por ejemplo JK567." : "");
+    pref.classList.toggle("con-error", malCodigo);
+    error("care", care, c !== "" && !/^\d{15}$/.test(c) ? "⚠ El número del chip tiene 15 números, por ejemplo 032000012345678." : "");
+  }
+  function origen(campo) { delCampo = campo; actualizar(); }
+  function actualizar() {
+    document.getElementById("aviso-sin-id").classList.toggle("oculto", !delCampo);
+    document.getElementById("quedan").textContent = 15 - 1;
+  }
+</script>
+
+</body>
+</html>
