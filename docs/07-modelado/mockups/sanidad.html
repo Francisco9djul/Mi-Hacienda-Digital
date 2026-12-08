@@ -27,7 +27,7 @@
 
   <div class="grilla g-4">
     <div class="card kpi"><div class="etiqueta">Carbunclo (obligatoria)</div><div class="valor" style="color:var(--amarillo)">93 %</div><div class="detalle">95 de 102 · 1 sin identificar · vence 30/11</div></div>
-    <div class="card kpi"><div class="etiqueta">Ventana abierta</div><div class="valor" style="color:var(--amarillo)">87</div><div class="detalle">terneros · mancha 1.ª dosis</div></div>
+    <div class="card kpi"><div class="etiqueta">Ventana abierta</div><div class="valor" style="color:var(--amarillo)">72</div><div class="detalle">terneros y terneras · mancha 1.ª dosis</div></div>
     <div class="card kpi"><div class="etiqueta">Enfermos en curso</div><div class="valor" style="color:var(--rojo)" data-kpi-enfermos>4</div><div class="detalle" data-kpi-enfermos-detalle>3 terneros con diarrea y 1 vaca con pietín</div></div>
     <div class="card kpi"><div class="etiqueta">En retiro</div><div class="valor" style="color:var(--amarillo)">2</div><div class="detalle">no apto venta/faena</div></div>
   </div>
@@ -48,7 +48,7 @@
           <thead><tr><th>Estado</th><th>Vacuna</th><th>Dosis</th><th>A quién</th><th class="num">Animales</th><th>Vence</th><th></th></tr></thead>
           <tbody>
             <tr><td data-label="Estado"><span class="badge info">Vence en 2 meses</span> <span class="badge danger">Obligatoria</span></td><td data-label="Vacuna">Carbunclo</td><td data-label="Dosis">Única</td><td data-label="A quién">Faltan: vaquillonas y novillitos ≥ 8 m, y 1 vaca colorada sin identificar</td><td data-label="Animales" class="num">7</td><td data-label="Vence">30/11 · en 51 días <small>(sep – nov)</small></td><td class="sin-label"><a class="btn btn-primario btn-chico" href="jornada-nueva.html?tipo=vacunar">Vacunar</a></td></tr>
-            <tr><td data-label="Estado"><span class="badge info">Vence en 2 meses</span></td><td data-label="Vacuna">Mancha-gangrena-enterotoxemia</td><td data-label="Dosis">1.ª</td><td data-label="A quién">Terneros (72 con caravana y 15 sin identificar)</td><td data-label="Animales" class="num">87</td><td data-label="Vence">30/11 · en 51 días <small>(oct – nov, en la yerra)</small></td><td class="sin-label"><a class="btn btn-chico" href="jornada-nueva.html?tipo=vacunar">Vacunar</a></td></tr>
+            <tr><td data-label="Estado"><span class="badge info">Vence en 2 meses</span></td><td data-label="Vacuna">Mancha-gangrena-enterotoxemia</td><td data-label="Dosis">1.ª</td><td data-label="A quién">Terneros y terneras <small>(+ los sin identificar que vacunes)</small></td><td data-label="Animales" class="num">72</td><td data-label="Vence">30/11 · en 51 días <small>(oct – nov, en la yerra)</small></td><td class="sin-label"><a class="btn btn-chico" href="jornada-nueva.html?tipo=vacunar">Vacunar</a></td></tr>
             <tr><td data-label="Estado"><span class="badge">Abre el 01/12</span></td><td data-label="Vacuna">Mancha-gangrena-enterotoxemia</td><td data-label="Dosis">2.ª</td><td data-label="A quién">Terneros con la 1.ª dosis</td><td data-label="Animales" class="num">—</td><td data-label="Vence">31/12 <small>(dic)</small></td><td class="sin-label"></td></tr>
             <tr><td data-label="Estado"><span class="badge">Abre el 01/12</span></td><td data-label="Vacuna">Brucelosis · obligatoria</td><td data-label="Dosis">Única</td><td data-label="A quién">Terneras de 3 a 8 meses</td><td data-label="Animales" class="num">38</td><td data-label="Vence">31/01/2027 <small>(dic – ene)</small></td><td class="sin-label"></td></tr>
           </tbody>
@@ -166,7 +166,7 @@
           <div class="opciones" role="radiogroup" aria-label="Cómo lo identificás"><label><input type="radio" name="ide-enfermo" value="caravana" data-modo> Por caravana</label><label><input type="radio" name="ide-enfermo" value="sin" data-modo checked> Sin identificar</label></div>
           <div class="form-grid mt">
             <div class="campo completo oculto" data-modo-campos="caravana"><label>Caravana <span class="req">*</span></label><input class="input mono" placeholder="Ej: AB123 B081"></div>
-            <div class="campo" data-modo-campos="sin"><label>Categoría <span class="req">*</span></label><select class="input"><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option selected>Terneros al pie</option></select></div>
+            <div class="campo" data-modo-campos="sin"><label>Categoría <span class="req">*</span></label><select class="input"><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option selected>Terneros</option><option>Terneras</option></select></div>
             <div class="campo" data-modo-campos="sin"><label>Pelaje</label><select class="input"><option>No sé</option><option selected>Negro</option><option>Colorado</option></select></div>
             <div class="campo completo" data-modo-campos="sin"><label>Observación (opcional)</label><input class="input" value="Mancha blanca en la frente"></div>
             <div class="completo aviso info" data-modo-campos="sin"><i data-ico="info"></i><div>Queda en el historial de enfermedades, pero no en la ficha de ningún animal, y no se puede identificar después. Si le das un producto con retiro, no podemos controlarlo.</div></div>

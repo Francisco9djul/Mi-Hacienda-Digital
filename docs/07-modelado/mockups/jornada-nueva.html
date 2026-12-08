@@ -85,7 +85,7 @@
         <div class="campo">
           <label>Además, animales sin identificar</label>
           <input class="input" type="number" min="0" max="15" value="0">
-          <span class="ayuda">Terneros al pie u otros sin caravana que también pasaron por la manga (hay 15). Quedan en la jornada, no en una ficha, y cuentan aparte en la cobertura.</span>
+          <span class="ayuda">Animales sin caravana que también pasaron por la manga (hay 15). Quedan en la jornada, no en una ficha, y cuentan aparte en la cobertura.</span>
         </div>
         <div class="campo completo">
           <label><input type="checkbox"> No cuenta para el plan</label>
@@ -145,7 +145,7 @@
         <div class="campo">
           <label>Además, animales sin identificar</label>
           <input class="input" type="number" min="0" max="15" value="15">
-          <span class="ayuda">Terneros al pie u otros sin caravana que también desparasitaste (hay 15). Quedan en la jornada, no en una ficha.</span>
+          <span class="ayuda">Animales sin caravana que también desparasitaste (hay 15). Quedan en la jornada, no en una ficha.</span>
         </div>
         <div class="completo aviso warn"><i data-ico="aviso"></i><div>Este producto tiene <strong>35 días de retiro</strong>. Los animales quedan <strong>no aptos para venta ni faena hasta el 14/11/2026</strong>.</div></div>
         <div class="completo aviso info"><i data-ico="info"></i><div>¿Querés tratar a un animal enfermo? Cargalo desde su ficha o desde <a href="sanidad.html">Sanidad → Animal enfermo</a>, con su tratamiento.</div></div>
@@ -180,8 +180,8 @@
       <!-- Castración -->
       <div class="form-grid campos-tipo oculto" data-para="castrar">
         <div class="campo"><label>Fecha <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"></div>
-        <div class="campo"><label>Terneros castrados <span class="req">*</span></label><input class="input" value="2"><span class="ayuda">Terneros al pie, sin identificar.</span></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>Los terneros al pie no tienen caravana: la castración queda en la jornada como cantidad ("2 terneros sin identificar") y no cambia ninguna ficha. Cuando los des de alta, marcás si están castrados.</div></div>
+        <div class="campo"><label>Terneros castrados <span class="req">*</span></label><input class="input" value="2"><span class="ayuda">Los que todavía no tienen caravana.</span></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>Sin caravana no hay ficha: la castración queda en la jornada como cantidad ("2 terneros sin identificar") y no cambia ninguna ficha. Cuando los des de alta, marcás si están castrados.</div></div>
       </div>
 
       <!-- Alimentación -->
@@ -393,7 +393,7 @@
           </div>
           <div class="form-grid mt">
             <div class="campo" data-modo-campos="caravana"><label>Caravana <span class="req">*</span></label><input class="input mono" placeholder="Ej: AB123 B081" aria-label="Caravana" data-enfermo-caravana><span class="ayuda oculto" data-enfermo-aviso></span></div>
-            <div class="campo oculto" data-modo-campos="sin"><label>Categoría <span class="req">*</span></label><select class="input" aria-label="Categoría" data-enfermo-categoria><option value="">Elegí</option><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option>Terneros al pie</option></select></div>
+            <div class="campo oculto" data-modo-campos="sin"><label>Categoría <span class="req">*</span></label><select class="input" aria-label="Categoría" data-enfermo-categoria><option value="">Elegí</option><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option>Terneros</option><option>Terneras</option></select></div>
             <div class="campo oculto" data-modo-campos="sin"><label>Pelaje</label><select class="input" aria-label="Pelaje"><option>No sé</option><option>Negro</option><option>Colorado</option></select></div>
             <div class="campo completo oculto" data-modo-campos="sin"><label>Observación (opcional)</label><input class="input" placeholder="Ej: Estaba rengo" aria-label="Observación"></div>
             <div class="completo aviso info oculto" data-modo-campos="sin"><i data-ico="info"></i><div>Queda en el historial de enfermedades, pero no en la ficha de ningún animal, y no se puede identificar después. Si le das un producto con retiro, no podemos controlarlo.</div></div>

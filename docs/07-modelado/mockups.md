@@ -309,3 +309,5 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.37 | 2026-12-08 | Francisco Garcia Martinez | P05: elegir qué caravana tiene y escribir solo el número del animal (el código del establecimiento viene de Configuración); P18 (Configuración): cambiar el código no modifica las caravanas cargadas |
 | 0.38 | 2026-12-08 | Francisco Garcia Martinez | P05 sin alta de varios animales; P03 sin agregar caravanas electrónicas a varios; textos de destete y venta (P06) actualizados |
 | 0.39 | 2026-12-08 | Francisco Garcia Martinez | Ficha (P04): motivo de baja "Perdió la caravana" |
+| 0.40 | 2026-12-08 | Francisco Garcia Martinez | Los sin identificar ya no se presentan como terneros al pie (no se sabe qué son): sin categoría en el stock; la mancha del plan cuenta solo los terneros con caravana (72) |
+| 0.41 | 2026-12-08 | Francisco Garcia Martinez | P15: el historial de los sin identificar muestra las altas de a una (−1 cada una), sin altas en grupo; botón "Dar de alta un animal" |
