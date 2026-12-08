@@ -112,6 +112,9 @@ Orden sugerido para lo que falta (unas 4 preguntas, sobre todo mostrar los mocku
 59. ✅ Cuando un ternero al pie se enferma, ¿cómo lo identifica? ¿Por la madre, por el pelaje? *(valida RF-038 en terneros sin caravana)*
 60. ✅ Cuando compra vacas, ¿anota el precio de compra? *(hoy no se registra: solo las ventas, RF-041)*
 61. ✅ ¿Anota la serie y el vencimiento del antiparasitario, como en las vacunas? *(RF-017; consultada por mensaje el 2026-11-28)*
+62. ✅ ¿Te serviría ver cuántos días de retiro le quedan a cada animal después de un tratamiento, una desparasitación o una vacuna, y que te avise si lo querés vender antes de que termine? *(RN-009; consultada por mensaje el 2026-11-29)*
+63. ⏳ Si en el sistema llevás un **solo número de animales sin caravana** (que sube con cada parto y baja cada vez que das de alta a un animal caravaneado), ¿te sirve? ¿Sabés siempre cuántas cabezas tenés en total para corregirlo? *(valida RN-034 y RF-052, decisión del alumno del 2026-12-08)*
+64. ⏳ Cuando le ponés a un animal la caravana de número y el chip juntos (el binomio), ¿tienen el mismo número o son distintos? ¿El chip trae impresos sus 15 números? *(valida RN-013 y el formato electrónico; decisión del alumno del 2026-12-08)*
 
 ---
 
@@ -150,7 +153,7 @@ Orden sugerido para lo que falta (unas 4 preguntas, sobre todo mostrar los mocku
 | 23 | Quién aplica | Las vacunas las **aplica él**. |
 | 24 | Lote del producto | **Registra el lote** de la vacuna. |
 | 25 | Período de retiro | **Sí, siempre** lo tiene en cuenta antes de vender. |
-| 26 | Anticipación de los avisos | Prefiere que el sistema le avise **30 días antes**. |
+| 26 | Anticipación de los avisos | Prefiere que el sistema le avise **30 días antes**. *Cambio del 2026-12-02: pidió avisos 2 meses, 1 mes y 1 semana antes del vencimiento y el día que vence, también para los productos guardados.* |
 | 27 | Tipo de servicio | **Servicio natural.** |
 | 28 | Temporada de servicio | **De septiembre a enero:** el 1 de enero saca los toros. |
 | 29 | Qué toro sirvió a cada vaca | **No lo sabe:** los toros están juntos con un grupo de vacas. Tiene **4 toros**. |
@@ -179,6 +182,7 @@ Orden sugerido para lo que falta (unas 4 preguntas, sobre todo mostrar los mocku
 | 59 | Terneros enfermos sin caravana | Los identifica **por el pelaje o por observaciones** (señas). |
 | 60 | Precio de compra | **Sí**, lo anota. |
 | 61 | Serie del antiparasitario | **Generalmente no**, pero sí anota **qué antiparasitario** da. Consultado si le serviría: **sí, hay que agregarlo**, para controlar cuándo vence y, si hay un problema con el medicamento, identificarlo por su serie. *(por mensaje, 2026-11-28)* |
+| 62 | Días de retiro y aviso en la venta | **Sí, le sirve.** El sistema solo **avisa**: no impide la venta. *(por mensaje, 2026-11-29)* |
 | 45 y 47 | Una sola cosa / algo más | **No se consideran.** |
 | 43 (en parte) | Jornada de vacunación | La vacunación es **masiva**: no se carga por caravana, sino **por categoría** (una, varias o todas), con la **fecha de cada categoría**. La **dosis no es relevante** y el lote del producto es la **serie**. |
 | 43 (en parte) | Tratamientos y vacunas | El **tratamiento es individual**, por caravana. Si lo pide, el sistema tiene que **avisarle para revisar** al animal (por ejemplo, a los 3 días). En la vacunación hay que anotar la **marca**, la **serie** y el **vencimiento** del producto: sirve para saber con qué vacunó si los animales se enferman igual o si un ente regulador lo pide. |
@@ -208,7 +212,7 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | Variación del rodeo | RF-028 | Baja de febrero a mayo por las ventas y sube desde julio por las pariciones | Sí | Confirma la utilidad del stock a una fecha (RF-028). |
 | Lo que más cuesta encontrar | RF-018, RF-019 | Las fechas del plan sanitario | Sí | **RF-018 (plan sanitario) sube de Should a Must.** |
 | Plan sanitario por categoría y mes | RF-018, [DER](../07-modelado/der.md) | Ventanas de meses, varias categorías, condiciones de edad, sexo y preñez, segundas dosis | Parcial | El ítem del plan pasa a tener ventana de meses, varias categorías y condiciones (ver [plan sanitario](plan-sanitario-establecimiento.md)). Nueva RN-015. Se precarga como plan inicial. |
-| Animales identificados con caravana única | [Alcance §7.4](../03-alcance-y-requisitos.md#74-supuestos), RN-001 | Sí, la de SENASA, pero los terneros reciben la caravana recién al destete | Parcial | Una sola caravana (la oficial), con formato validado (nueva RN-013). Los terneros al pie pueden no tener caravana: se identifican por la madre. |
+| Animales identificados con caravana única | [Alcance §7.4](../03-alcance-y-requisitos.md#74-supuestos), RN-001 | Sí, la de SENASA, pero los terneros reciben la caravana recién al destete | Parcial | Una sola caravana (la oficial), con formato validado (nueva RN-013). Los terneros al pie pueden no tener caravana: se identifican por la madre. **Reemplazado el 2026-12-08:** los terneros al pie son un único número de animales sin identificar (RN-034). |
 | La cría se caravanea al nacer | RF-024, RN-005 | No: al destete, que muchas veces coincide con la venta | No | La cría se da de alta sin caravana. La caravana se carga en el destete o en la venta. |
 | Destete como evento aparte | RF-026 | Desteta en dos tandas (marzo y mayo), al vender | Parcial | Nueva **jornada de venta**: da de baja, registra el peso y, si son terneros al pie, también el destete y la caravana (nueva RN-014). |
 | Categorías (RN-006) | RN-006 | No maneja una regla fija | No aplica | La regla sigue siendo una propuesta del alumno; el sistema solo **sugiere** y el productor decide. |
@@ -219,6 +223,7 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | Temporada de servicio (RN-012) | RN-012 | De septiembre al 1 de enero | Sí | Se quita el supuesto de RN-012. La parición esperada va de junio a octubre. |
 | Servicio con un toro conocido por vaca (RN-004) | RF-022, RN-004 | Los 4 toros están juntos con las vacas: no sabe cuál sirvió a cada una | No | El servicio se registra **por temporada**, con las vacas que entraron y los toros del grupo. El padre de la cría queda desconocido. |
 | Inseminación artificial | RF-022, RF-013, RF-035 | No la usa | No | **IA y pajuelas fuera de la v1.0.** |
+| Animales nacidos por inseminación (cabañas) | RF-005 | Al dar de alta un animal quiere poder marcar si nació por inseminación y anotar el toro de la cabaña (mensaje, 2026-12-02) | Sí | **RF-005**: opción "¿Nació por inseminación?" y una observación con el nombre del toro de la cabaña. Sin clases nuevas: la inseminación y las pajuelas siguen fuera de la v1.0. |
 | Tacto con meses de gestación (RN-008) | RF-023, RN-008 | Hace tacto en marzo – abril, pero no anota los meses | No | El tacto registra solo preñada o vacía. La fecha probable de parto se reemplaza por el **período de parición esperado** de la temporada. |
 | Registro de celos | RF-021 | Solo si ve alguno | Parcial | RF-021 baja de Should a Could. |
 | Partos | RF-024 | Los anota a medida que los ve; anota los terneros muertos al nacer | Sí | Los terneros que nacen muertos cuentan en la mortalidad de terneros (nueva RN-016). |
@@ -230,18 +235,18 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | Obligatoriedad de aftosa | [Plan sanitario](plan-sanitario-establecimiento.md) | Aftosa, carbunclo y brucelosis obligatorias anuales | Sí | Se quita el supuesto del plan sanitario. |
 | Peso de venta individual | RN-014, RF-012 | Pesa el lote entero y saca el promedio | No | Nueva RN-020: en la venta se carga el peso total del lote y cada animal queda con el **peso promedio**. |
 | Gestión económica excluida | [Alcance §7.5](../03-alcance-y-requisitos.md#75-exclusiones) | Anota kilos, precio por kilo, total, comprador y fecha de cobro | Parcial | **Nuevo RF-041:** datos comerciales de cada venta y control de cobros. El resto de la gestión económica (costos, insumos, facturación) sigue excluido. |
-| Terneros identificados por la madre ("cría de") | RN-001, RN-014, RF-026 | Distingue por pelaje y sexo; no sabe la madre al destetar o vender | No | Nueva RN-018: en el destete y la venta los terneros al pie se eligen **por sexo y pelaje y por cantidad**; el vínculo con la madre queda como "no verificado". |
-| Caravana SENASA visual (RN-013) | RN-013, RF-005 | Las compras y ventas nuevas usan caravana electrónica | Parcial | Campo opcional **caravana electrónica** (se carga a mano). La lectura con bastón sigue para la v2.0, ahora con más prioridad. |
+| Terneros identificados por la madre ("cría de") | RN-001, RN-014, RF-026 | Distingue por pelaje y sexo; no sabe la madre al destetar o vender | No | Nueva RN-018: en el destete y la venta los terneros al pie se eligen **por sexo y pelaje y por cantidad**; el vínculo con la madre queda como "no verificado". **Reemplazado el 2026-12-08** (decisión del alumno, a validar con la pregunta 63): los terneros al pie ya no se registran uno por uno; son un único número de animales sin identificar (RN-034) y la caravana se carga en el alta. |
+| Caravana SENASA visual (RN-013) | RN-013, RF-005 | Las compras y ventas nuevas usan caravana electrónica | Parcial | Un animal puede tener caravana de número, electrónica o las dos, con fecha desde y hasta. Al cargar el animal se elige cuál tiene y se escribe a mano; en la de número, solo el número del animal; el chip se le agrega desde la ficha del animal. La lectura con bastón sigue para la v2.0, ahora con más prioridad. ⚠️ Pregunta 64. |
 | Reingreso de animales | RF-007, RN-002 | Pueden volver de otro campo propio | No | **Nuevo RF-042** y RN-019: un animal dado de baja por traslado puede reingresar con su historia. |
 | Análisis sanitarios | RF-018, [Plan sanitario](plan-sanitario-establecimiento.md) | Raspaje de toros y sangrado (brucelosis) | No (no estaba previsto) | **Nuevo RF-040:** análisis con resultado por animal y frecuencia anual o bianual en el plan. |
 | Superficie del campo | [Propuesta §2](../01-propuesta.md#2-datos-del-establecimiento) | No es relevante | No aplica | Se quita el supuesto. |
 | Período de retiro (RN-009) | RN-009, RF-017 | Siempre lo tiene en cuenta antes de vender | Sí | Sin cambios: el animal en retiro queda como no apto para venta. |
-| Anticipación de 15 días (RN-010) | RN-010, RF-019 | Prefiere 30 días | No | **RN-010 pasa a 30 días por defecto** (sigue siendo configurable). |
+| Anticipación de 15 días (RN-010) | RN-010, RF-019 | Prefiere 30 días | No | **RN-010 pasa a 30 días por defecto** (sigue siendo configurable). El 2026-12-02 pasa a avisos a 60, 30 y 7 días y el día del vencimiento, con productos guardados (RF-051). |
 | Lote del producto | RF-016 | Lo registra | Sí | El lote queda como campo visible en la vacunación (sigue siendo opcional). |
 | Raspaje de toros | RF-040, [Plan sanitario](plan-sanitario-establecimiento.md) | **Es obligatorio** | Sí | El raspaje queda como análisis **obligatorio anual** en el plan; RF-040 sube de Should a Must. |
 | Mes del raspaje | [Plan sanitario](plan-sanitario-establecimiento.md) | Mayo a julio | Sí | Se quita el supuesto. |
 | Formato de la caravana (RN-013) | RN-013, RF-026 | AB123 = establecimiento, B081 = animal | Sí | Se guarda el **código del establecimiento** en la configuración: al caravanear terneros el sistema completa "AB123" y se escribe solo el número del animal. Los animales comprados traen el código de su campo de origen. |
-| Terneros enfermos identificados por la madre | RF-038 | Por pelaje u observaciones | No | Nueva RN-021: el ternero al pie se elige por la madre o por sexo, pelaje y **seña particular**; se suma la seña al registrar el parto. Aclaración del alumno (2026-11-07): muchos terneros se caravanean recién al venderlos, algunos comprados ya vienen con caravana y un animal puede perderla. El caso se carga por caravana, por la madre o sin identificar; este último queda solo en el historial de enfermedades (RN-021, RN-028). |
+| Terneros enfermos identificados por la madre | RF-038 | Por pelaje u observaciones | No | Nueva RN-021: el ternero al pie se elige por la madre o por sexo, pelaje y **seña particular**; se suma la seña al registrar el parto. Aclaración del alumno (2026-11-07): muchos terneros se caravanean recién al venderlos, algunos comprados ya vienen con caravana y un animal puede perderla. El caso se carga por caravana, por la madre o sin identificar; este último queda solo en el historial de enfermedades (RN-021, RN-028). **Cambio del 2026-12-08:** se quita la opción "por la madre" y la seña; un ternero al pie enfermo se carga sin identificar (RN-021, RN-034). |
 | Compras excluidas | [Alcance §7.5](../03-alcance-y-requisitos.md#75-exclusiones) | Anota el precio de compra | No | **Nuevo RF-043:** jornada de compra con alta de varios animales y datos comerciales. Los insumos siguen excluidos. |
 | Desparasitaciones | RF-017, RF-018, [Plan sanitario](plan-sanitario-establecimiento.md#desparasitaciones) | Internas estratégicas y rotando drogas; externas fijas con varias aplicaciones | Parcial | El plan admite **aplicaciones mínimas** en la ventana (nueva RN-022); la desparasitación indica contra qué parásito es y muestra la droga anterior para rotar. |
 | Vacunación por caravana (RF-016) | RF-016, RF-015 | Es masiva, por categoría; no va a cargar animal por animal | No | La vacunación se carga **eligiendo categorías** (una, varias o todas) con la fecha de cada una (nueva RN-023). Se registra la **serie** del producto y no la dosis. |
@@ -262,7 +267,7 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | Motivo de baja **Traslado a otro campo propio** | M (parte de RF-007) | Sí |
 | PDF listo para imprimir en A4 | S (parte de RF-033) | Sí (criterio de aceptación de HU-33) |
 | **Jornada de venta:** baja por venta de varios animales, con peso, y destete y caravana de los terneros al pie | M (amplía RF-015 y RF-026) | Sí |
-| Terneros sin caravana hasta el destete, identificados por la madre | M (amplía RF-005 y RF-024) | Sí |
+| Terneros sin caravana hasta el destete, identificados por la madre | M (amplía RF-005 y RF-024) | Sí **Reemplazado el 2026-12-08:** los terneros al pie son un único número de animales sin identificar (RN-034). |
 | Validación del formato de caravana SENASA | S (RN-013) | Sí |
 | Plan sanitario con ventanas de meses y condiciones de edad, sexo y preñez | M (amplía RF-018) | Sí |
 | Plan sanitario de Los Álamos precargado como plan inicial | S (parte de RF-018) | Sí |
@@ -279,7 +284,7 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | Lectura de caravanas electrónicas con bastón | — | No: v2.0, con más prioridad |
 | **Jornada de compra** con datos comerciales (reemplaza el "alta de varias vacas compradas") | S (RF-043) | Sí |
 | Código del establecimiento para completar las caravanas | S (amplía RF-036 y RN-013) | Sí |
-| Seña particular de los terneros al pie | S (amplía RF-024 y RF-038) | Sí |
+| Seña particular de los terneros al pie | S (amplía RF-024 y RF-038) | Sí **Reemplazado el 2026-12-08:** los terneros al pie son un único número de animales sin identificar (RN-034). |
 | **Recordatorio de revisión** de un animal tratado (por ejemplo, a los 3 días) | M (RF-044) | Sí |
 | Marca, serie y vencimiento de la vacuna, con búsqueda por serie | M (amplía RF-016 y RF-020) | Sí |
 | **Cuaderno:** mellizos (1 o 2 crías por parto) | M (amplía RF-024) | Sí |
@@ -320,3 +325,10 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | 0.21 | 2026-11-07 | Francisco Garcia Martinez | Decisión: tratamiento dentro del caso de enfermedad; la respuesta de la entrevista queda como se dio |
 | 0.22 | 2026-11-28 | Francisco Garcia Martinez | Pregunta 61 (serie del antiparasitario), respondida por mensaje |
 | 0.23 | 2026-11-28 | Francisco Garcia Martinez | Pregunta 61: el productor quiere registrar serie y vencimiento del antiparasitario |
+| 0.24 | 2026-11-29 | Francisco Garcia Martinez | Pregunta 62 (días de retiro y aviso en la venta), respondida por mensaje |
+| 0.25 | 2026-12-02 | Francisco Garcia Martinez | Pregunta 26 y RN-010: avisos a 60, 30 y 7 días y el día del vencimiento (pedido del 2026-12-02) |
+| 0.26 | 2026-12-02 | Francisco Garcia Martinez | RF-005: animales nacidos por inseminación, por mensaje del productor |
+| 0.27 | 2026-12-08 | Francisco Garcia Martinez | Nueva pregunta 63 (animales sin identificar como un único número, RN-034); RN-018 y RN-021 reemplazadas en los supuestos validados |
+| 0.28 | 2026-12-08 | Francisco Garcia Martinez | Nueva pregunta 64 (binomio y formato de la caravana electrónica); fila de la caravana SENASA visual actualizada |
+| 0.29 | 2026-12-08 | Francisco Garcia Martinez | Fila de la caravana SENASA visual: se elige el tipo de caravana |
+| 0.30 | 2026-12-08 | Francisco Garcia Martinez | Fila de la caravana SENASA visual: sin RF-053 |
