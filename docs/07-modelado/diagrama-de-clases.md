@@ -29,17 +29,40 @@ classDiagram
     class Establecimiento {
         +string nombre
         +string renspa
-        +string codigoCaravana
+        +string cuig
         +string localidad
-        +int diasAnticipacionAlertas
+        +List~int~ diasAvisos
         +int edadDesteteDias
+        +int sinIdentificar
+        +sumarSinIdentificar(cantidad, motivo, origen)
+        +restarSinIdentificar(cantidad, motivo, origen) bool
+        +corregirSinIdentificar(cantidad, motivo, usuario)
     }
+    class MovimientoSinIdentificar {
+        +Date fecha
+        +int cambio
+        +int cantidadResultante
+        +MotivoSinIdentificar motivo
+        +string observacion
+        +Usuario usuario
+        +bool anulado
+    }
+    class MotivoSinIdentificar {
+        <<enumeration>>
+        PARICION
+        COMPRA
+        ALTA
+        MUERTE
+        CORRECCION
+    }
+    Establecimiento "1" *-- "*" MovimientoSinIdentificar : historial
+    MovimientoSinIdentificar --> MotivoSinIdentificar
 
     class Animal {
         +string id
-        +string caravana
-        +string caravanaElectronica
-        +bool madreVerificada
+        +List~Caravana~ caravanas
+        +bool inseminado
+        +string observacionInseminacion
         +Sexo sexo
         +Date fechaNacimiento
         +bool castrado
@@ -49,7 +72,9 @@ classDiagram
         +Animal madre
         +Animal padre
         +edadEnMeses() int
+        +caravanaVigente(tipo) Caravana
         +identificacion() string
+        +agregarCaravana(tipo, numero, fecha)
         +categoriaSugerida() Categoria
         +estadoReproductivo() EstadoReproductivo
         +enRetiro() bool
@@ -78,6 +103,22 @@ classDiagram
     }
     Animal --> Sexo
     Animal --> EstadoAnimal
+
+    class Caravana {
+        +TipoCaravana tipo
+        +string numero
+        +Date desde
+        +Date hasta
+        +vigente() bool
+        +validarFormato() bool
+    }
+    class TipoCaravana {
+        <<enumeration>>
+        VISUAL
+        ELECTRONICA
+    }
+    Animal "1" *-- "1..*" Caravana : caravanas
+    Caravana --> TipoCaravana
     Animal ..> EstadoReproductivo
 
     class Raza {
@@ -114,8 +155,7 @@ classDiagram
         +TipoSanitario tipo
         +ProductoSanitario producto
         +string dosis
-        +string serie
-        +Date vencimientoSerie
+        +List~Serie~ series
         +Categoria categoria
         +EventoSanitario caso
         +Enfermedad enfermedad
@@ -124,7 +164,6 @@ classDiagram
         +Date fechaFinEvolucion
         +string pelaje
         +string observacion
-        +Animal animalBaja
         +ResultadoAnalisis resultadoAnalisis
         +Objetivo objetivo
         +Date finRetiro
@@ -151,11 +190,16 @@ classDiagram
     }
     class Paricion {
         +TipoParto tipoParto
-        +bool criaViva
-        +List~Animal~ crias
+        +List~Cria~ crias
         +bool mellizos
-        +registrarCrias(datos) List~Animal~
+        +criasVivas() int
     }
+    class Cria {
+        +Sexo sexo
+        +string pelaje
+        +bool viva
+    }
+    Paricion "1" *-- "1..2" Cria
     class Aborto
     class Destete {
         +Animal cria
@@ -175,14 +219,43 @@ classDiagram
     Animal "1" o-- "*" Evento : historial
 
     class ProductoSanitario {
+        <<abstract>>
         +string nombre
-        +TipoProducto tipo
         +ViaAplicacion via
-        +string marca
         +int diasRetiro
+        +bool activo
+    }
+    class Vacuna {
         +int intervaloRefuerzoDias
+        +bool obligatoria
+    }
+    class Antiparasitario {
+        +string droga
+    }
+    class Medicamento {
+        +TipoMedicamento tipo
+    }
+    class Analisis {
         +bool obligatorio
     }
+    ProductoSanitario <|-- Vacuna
+    ProductoSanitario <|-- Antiparasitario
+    ProductoSanitario <|-- Medicamento
+    ProductoSanitario <|-- Analisis
+    class Serie {
+        +ProductoSanitario producto
+        +string marca
+        +string numero
+        +Date vencimiento
+        +string cantidad
+        +EstadoSerie estado
+        +vencidaAl(fecha) bool
+        +diasParaVencer(fecha) int
+        +terminar()
+        +descartar()
+    }
+    Serie --> ProductoSanitario
+    EventoSanitario "*" --> "1..*" Serie : usa
     class PlanSanitarioItem {
         +int anio
         +ProductoSanitario producto
@@ -233,6 +306,7 @@ classDiagram
         +Date fecha
         +TipoJornada tipo
         +string descripcion
+        +int sinIdentificar
         +Usuario usuario
         +List~Evento~ eventos
         +aplicarA(animales, datos)
@@ -284,6 +358,7 @@ classDiagram
         +decimal precioCabeza
         +string formaPago
         +Date fechaPago
+        +int ternerosAlPie
         +total() decimal
     }
     Jornada "1" --> "0..1" Compra
@@ -310,6 +385,7 @@ Clases que concentran la lógica que cruza varias entidades.
 classDiagram
     class ServicioAnimales {
         +alta(datos) Animal
+        +corregirSinIdentificar(cantidad, motivo) MovimientoSinIdentificar
         +importar(planilla) ResultadoImportacion
         +buscar(filtros) List~Animal~
         +sugerirCambiosCategoria() List~CambioSugerido~
@@ -337,6 +413,7 @@ classDiagram
     }
     class Alerta {
         +TipoAlerta tipo
+        +NivelAviso nivel
         +string descripcion
         +Date fechaVencimiento
         +List~Animal~ animales
@@ -344,6 +421,7 @@ classDiagram
     ServicioAlertas ..> Alerta
     ServicioAlertas ..> FaltanteJornada : avisos pendientes
     ServicioAlertas ..> EventoSanitario : casos en curso
+    ServicioAlertas ..> Serie : series por vencer
     ServicioJornadas ..> ServicioAuditoria
     ServicioAnimales ..> ServicioAuditoria
 ```
@@ -351,12 +429,17 @@ classDiagram
 ## Notas
 
 - `Animal.categoriaSugerida()` implementa la RN-006 y `Tacto.calcularFechaProbableParto()` la RN-008.
-- `Paricion.registrarCria()` implementa la RN-005: crea el `Animal` cría con madre, padre (del último `Servicio`) y categoría Ternero o Ternera.
+- La `Paricion` implementa la RN-005: guarda sexo, pelaje y estado de cada `Cria` (un valor del evento, no un `Animal`) y suma `criasVivas()` a `Establecimiento.sinIdentificar`.
+- `Caravana` implementa la RN-001 y la RN-013. Un animal tiene **al menos una** caravana vigente (`hasta` vacío) y **como mucho una de cada tipo**: la de número (`VISUAL`, por ejemplo AB123 B081) y la electrónica (`ELECTRONICA`, el chip). En el alta, el productor elige qué caravana tiene (de número, electrónica o las dos). `Animal.agregarCaravana()` cierra solo la vigente **del mismo tipo** (le pone `hasta`) y abre la nueva: así se agrega el chip a una vaca vieja sin perder su caravana de número, o se reemplaza el binomio completo. Las cerradas quedan en el historial y se pueden buscar. `identificacion()` muestra la de número vigente y, si no tiene, la electrónica. `ServicioJornadas.resolverCaravanas()` y `ServicioAnimales.buscar()` buscan en las vigentes de los dos tipos (la electrónica también por sus últimos dígitos). `Establecimiento.cuig` es el código del establecimiento (AB123): al cargar la caravana de número de un animal del campo, el productor escribe solo el número del animal y el servicio completa el código. `Caravana.numero` guarda el número completo, así que cambiar `cuig` no modifica las caravanas ya cargadas.
+- `Establecimiento.sinIdentificar` implementa la RN-034: un único número de animales sin caravana, sin categoría. Cada cambio crea un `MovimientoSinIdentificar` (parición, compra con terneros al pie, alta de un animal del campo, muerte sin identificar o corrección del administrador). `restarSinIdentificar()` devuelve `false` si el número quedaría negativo: el servicio avisa y lo deja en 0. Los animales sin identificar de una vacunación, desparasitación o castración solo se guardan como cantidad en `Jornada.sinIdentificar`.
 - `Evento.validar()` aplica la RN-002 (animal activo), la RN-003 (solo hembras en eventos reproductivos) y la RN-007 (fechas válidas).
 - `Evento.anular()` implementa la RNF-014 y la RN-011 (solo el administrador, con auditoría).
-- Un `EventoSanitario` de tratamiento pertenece a su `caso` de enfermedad y toma de él el animal; la evolución es del caso (RN-030). En un caso sin identificar, `animal` queda vacío (RN-021). Si muere, `animalBaja` es el animal descontado del stock, sin atribuirle el caso (RN-028).
+- Un `EventoSanitario` de tratamiento pertenece a su `caso` de enfermedad y toma de él el animal; la evolución es del caso (RN-030). En un caso sin identificar, `animal` queda vacío (RN-021). Si muere, resta 1 a `Establecimiento.sinIdentificar` (RN-028).
 - `EventoSanitario.finalizar()` implementa la RN-029: saca el caso en curso de Pendientes como recuperado o muerto.
 - `ServicioAlertas` asigna cada aplicación del plan a la campaña cuya ventana está más cerca de su fecha (RN-031), numera las dosis de cada animal (RN-015) y cuenta el plazo de la 2.ª desde la 1.ª (RN-032). Ni la campaña ni el número de dosis se guardan en el evento.
+- `ProductoSanitario` es abstracta: una vacuna, un antiparasitario, un medicamento (antibiótico, vitamina u otro) o un análisis tienen datos distintos. En la base es una sola tabla con `tipo` ([DER](der.md)).
+- El `ProductoSanitario` dice qué es (lo que usan el plan y los avisos). El laboratorio y el vencimiento son de la `Serie` (el frasco concreto): de una misma vacuna puede haber series de laboratorios y vencimientos distintos, y todas cumplen el plan. Solo las vacunas y los antiparasitarios tienen series. Una vacunación o desparasitación usa una o más series (`EventoSanitario.series`), porque puede terminarse un frasco y abrirse otro; no se sabe a qué animal le tocó cada una. `Serie.vencidaAl(fecha)` implementa la RN-033. Las series se crean al cargar la jornada y quedan `EN_USO` solo si quedó producto (RF-051).
+- `ServicioAlertas` calcula el `NivelAviso` de cada vencimiento (RN-010) con `Establecimiento.diasAvisos` (60, 30 y 7): `DOS_MESES`, `UN_MES`, `ULTIMA_SEMANA` o `VENCIDO`. Lo usa para el cierre de la ventana del plan, el plazo máximo de la 2.ª dosis y `Serie.diasParaVencer()` de las series en uso.
 - `FaltanteJornada` implementa la RN-027: cada animal que no se vacunó o desparasitó, identificado o no. `identificar()` completa `animal` y marca `aplicado = false` en su `EventoSanitario` de la jornada (no es una anulación: lo puede hacer quien carga vacunas, con auditoría), pero no cierra el aviso. `marcarAplicado()` y `cerrar()` lo cierran. `pendiente()` alimenta el aviso de `ServicioAlertas` y la cobertura.
 
 ## Historial de versiones
@@ -383,3 +466,11 @@ classDiagram
 | 0.18 | 2026-11-07 | Francisco Garcia Martinez | `EventoSanitario.caso`: tratamientos dentro del caso; sin `diagnostico` (RN-030) |
 | 0.19 | 2026-11-28 | Francisco Garcia Martinez | Identificadores como UUID (RNF-015) |
 | 0.20 | 2026-11-28 | Francisco Garcia Martinez | `cuentaParaPlan` y plazo de la 2.ª dosis (RN-031, RN-032) |
+| 0.21 | 2026-12-02 | Francisco Garcia Martinez | `ProductoSanitario` abstracta con `Vacuna`, `Antiparasitario`, `Medicamento` y `Analisis`; nueva `Serie` con vencimiento (RF-051); `Alerta.nivel` (RN-010) |
+| 0.22 | 2026-12-02 | Francisco Garcia Martinez | `EventoSanitario.series`: una o más series por aplicación |
+| 0.23 | 2026-12-02 | Francisco Garcia Martinez | `Animal.inseminado` y `observacionInseminacion`, sin clases nuevas |
+| 0.24 | 2026-12-02 | Francisco Garcia Martinez | `marca` pasa de `ProductoSanitario` a `Serie` |
+| 0.25 | 2026-12-08 | Francisco Garcia Martinez | Animales sin identificar (RN-034): `Establecimiento.sinIdentificar`, `MovimientoSinIdentificar`, `Jornada.sinIdentificar`, `Compra.ternerosAlPie`; la `Paricion` guarda `Cria` (sexo, pelaje, estado) sin crear animales; se quitan `madreVerificada`, `identificacion()` y `animalBaja` |
+| 0.26 | 2026-12-08 | Francisco Garcia Martinez | Caravanas como lista con tipo y vigencia: nueva clase `Caravana` y enumeración `TipoCaravana` (`VISUAL`, `ELECTRONICA`) en lugar de `Animal.caravana` y `Animal.caravanaElectronica`; `caravanaVigente()`, `identificacion()` y `agregarCaravana()`; `ServicioAnimales.agregarElectronicas()` (RF-053); `Establecimiento.codigoCaravana` pasa a `cuig` |
+| 0.27 | 2026-12-08 | Francisco Garcia Martinez | Se quita `Caravana.detectarTipo()`: el productor elige el tipo; `cuig` solo completa las caravanas nuevas |
+| 0.28 | 2026-12-08 | Francisco Garcia Martinez | Se quitan `ServicioAnimales.altaVarios()` y `agregarElectronicas()`: cada animal se da de alta de a uno |
