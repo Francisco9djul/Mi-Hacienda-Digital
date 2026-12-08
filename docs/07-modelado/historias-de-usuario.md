@@ -104,9 +104,10 @@
 **Como** administrador, **quiero** registrar que un animal salió del rodeo y por qué, **para** que el stock sea real sin perder su historia.
 - RF-007 · Prioridad **M** · 2 pts
 - **Criterios de aceptación:**
-  - Indico fecha y motivo: venta, muerte, traslado a otro campo propio u otro. Si es muerte, puedo cargar la causa si la conozco.
+  - Indico fecha y motivo: venta, muerte, traslado a otro campo propio, perdió la caravana u otro. Si es muerte, puedo cargar la causa si la conozco.
+  - Si es **"Perdió la caravana"** (una caravana que ya no aparece en la manga o en un conteo), el animal no sale del stock: pasa a los animales sin identificar (+1) y su historial se conserva. Si después lo recaravaneo, lo doy de alta como un animal nuevo. Si la caravana aparece, corrijo la baja y vuelve a estar activo (RN-021, RN-034).
   - Si es venta, puedo cargar el peso. Para vender varios animales juntos uso la jornada de venta (HU-15).
-  - El animal deja de contarse en el stock desde esa fecha.
+  - El animal deja de contarse en el stock desde esa fecha, salvo si perdió la caravana, que pasa a contarse entre los sin identificar.
   - Su ficha e historial siguen consultables (RN-002).
   - La baja queda registrada en la auditoría.
 
@@ -583,3 +584,4 @@
 | 0.38 | 2026-12-08 | Francisco Garcia Martinez | HU-05: un solo campo de caravana que reconoce si es de número o electrónica, y "+ Agregar la otra caravana"; HU-43: caravana electrónica en columna aparte; nueva HU-53 (agregar caravanas electrónicas a varios animales) |
 | 0.39 | 2026-12-08 | Francisco Garcia Martinez | HU-05: elijo qué caravana tiene (de número, electrónica o las dos); en la de número escribo solo el número del animal; cambiar el código del establecimiento no modifica las caravanas cargadas |
 | 0.40 | 2026-12-08 | Francisco Garcia Martinez | Se quita el alta de varios animales a la vez de HU-05 y la HU-53; HU-06: corregir la caravana o agregarle la electrónica desde la ficha; HU-26 actualizada (decisión del alumno) |
+| 0.41 | 2026-12-08 | Francisco Garcia Martinez | HU-07: baja "Perdió la caravana", que pasa el animal a los sin identificar sin sacarlo del stock (decisión del alumno) |

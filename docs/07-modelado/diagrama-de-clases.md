@@ -53,6 +53,7 @@ classDiagram
         COMPRA
         ALTA
         MUERTE
+        CARAVANA_PERDIDA
         CORRECCION
     }
     Establecimiento "1" *-- "*" MovimientoSinIdentificar : historial
@@ -431,7 +432,7 @@ classDiagram
 - `Animal.categoriaSugerida()` implementa la RN-006 y `Tacto.calcularFechaProbableParto()` la RN-008.
 - La `Paricion` implementa la RN-005: guarda sexo, pelaje y estado de cada `Cria` (un valor del evento, no un `Animal`) y suma `criasVivas()` a `Establecimiento.sinIdentificar`.
 - `Caravana` implementa la RN-001 y la RN-013. Un animal tiene **al menos una** caravana vigente (`hasta` vacío) y **como mucho una de cada tipo**: la de número (`VISUAL`, por ejemplo AB123 B081) y la electrónica (`ELECTRONICA`, el chip). En el alta, el productor elige qué caravana tiene (de número, electrónica o las dos). `Animal.agregarCaravana()` cierra solo la vigente **del mismo tipo** (le pone `hasta`) y abre la nueva: así se agrega el chip a una vaca vieja sin perder su caravana de número, o se reemplaza el binomio completo. Las cerradas quedan en el historial y se pueden buscar. `identificacion()` muestra la de número vigente y, si no tiene, la electrónica. `ServicioJornadas.resolverCaravanas()` y `ServicioAnimales.buscar()` buscan en las vigentes de los dos tipos (la electrónica también por sus últimos dígitos). `Establecimiento.cuig` es el código del establecimiento (AB123): al cargar la caravana de número de un animal del campo, el productor escribe solo el número del animal y el servicio completa el código. `Caravana.numero` guarda el número completo, así que cambiar `cuig` no modifica las caravanas ya cargadas.
-- `Establecimiento.sinIdentificar` implementa la RN-034: un único número de animales sin caravana, sin categoría. Cada cambio crea un `MovimientoSinIdentificar` (parición, compra con terneros al pie, alta de un animal del campo, muerte sin identificar o corrección del administrador). `restarSinIdentificar()` devuelve `false` si el número quedaría negativo: el servicio avisa y lo deja en 0. Los animales sin identificar de una vacunación, desparasitación o castración solo se guardan como cantidad en `Jornada.sinIdentificar`.
+- `Establecimiento.sinIdentificar` implementa la RN-034: un único número de animales sin caravana, sin categoría. Cada cambio crea un `MovimientoSinIdentificar` (parición, compra con terneros al pie, alta de un animal del campo, baja por caravana perdida, muerte sin identificar o corrección del administrador). `Animal.darDeBaja()` con el motivo `CARAVANA_PERDIDA` cierra sus caravanas y suma 1 a `sinIdentificar`, sin bajar el stock total (RN-021). `restarSinIdentificar()` devuelve `false` si el número quedaría negativo: el servicio avisa y lo deja en 0. Los animales sin identificar de una vacunación, desparasitación o castración solo se guardan como cantidad en `Jornada.sinIdentificar`.
 - `Evento.validar()` aplica la RN-002 (animal activo), la RN-003 (solo hembras en eventos reproductivos) y la RN-007 (fechas válidas).
 - `Evento.anular()` implementa la RNF-014 y la RN-011 (solo el administrador, con auditoría).
 - Un `EventoSanitario` de tratamiento pertenece a su `caso` de enfermedad y toma de él el animal; la evolución es del caso (RN-030). En un caso sin identificar, `animal` queda vacío (RN-021). Si muere, resta 1 a `Establecimiento.sinIdentificar` (RN-028).
@@ -474,3 +475,4 @@ classDiagram
 | 0.26 | 2026-12-08 | Francisco Garcia Martinez | Caravanas como lista con tipo y vigencia: nueva clase `Caravana` y enumeración `TipoCaravana` (`VISUAL`, `ELECTRONICA`) en lugar de `Animal.caravana` y `Animal.caravanaElectronica`; `caravanaVigente()`, `identificacion()` y `agregarCaravana()`; `ServicioAnimales.agregarElectronicas()` (RF-053); `Establecimiento.codigoCaravana` pasa a `cuig` |
 | 0.27 | 2026-12-08 | Francisco Garcia Martinez | Se quita `Caravana.detectarTipo()`: el productor elige el tipo; `cuig` solo completa las caravanas nuevas |
 | 0.28 | 2026-12-08 | Francisco Garcia Martinez | Se quitan `ServicioAnimales.altaVarios()` y `agregarElectronicas()`: cada animal se da de alta de a uno |
+| 0.29 | 2026-12-08 | Francisco Garcia Martinez | `CARAVANA_PERDIDA` en `MotivoSinIdentificar` y como motivo de `darDeBaja()` (RN-021) |

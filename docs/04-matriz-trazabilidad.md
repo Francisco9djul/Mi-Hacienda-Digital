@@ -14,7 +14,7 @@
 | RF-004 | Auditoría de operaciones críticas | OE-05 | M1 | HU-04 | CP-004 | S | 3 | Pendiente |
 | RF-005 | Alta de animal (uno o varios, con caravana) | OE-01 | M2 | HU-05 | CP-005, CP-005d, CP-005e, CP-005f | M | 3 | Pendiente |
 | RF-006 | Modificar animal | OE-01 | M2 | HU-06 | CP-006, CP-006b | M | 3 | Pendiente |
-| RF-007 | Baja de animal con motivo | OE-01, OE-04 | M2 | HU-07 | CP-007 | M | 3 | Pendiente |
+| RF-007 | Baja de animal con motivo | OE-01, OE-04 | M2 | HU-07 | CP-007, CP-007b | M | 3 | Pendiente |
 | RF-008 | Buscar y filtrar animales | OE-01, OE-06 | M2 | HU-08 | CP-008 | M | 3 | Pendiente |
 | RF-009 | Ficha con historial completo | OE-01 | M2 | HU-09 | CP-009 | M | 3 | Pendiente |
 | RF-010 | Cambio de categoría (manual y sugerido) | OE-01, OE-04 | M2 | HU-10 | CP-010 | S | 3 | Pendiente |
@@ -105,7 +105,7 @@
 | RN-018 | RF-015, RF-026 | CP-026, CP-026b |
 | RN-019 | RF-042 | CP-042 |
 | RN-020 | RF-015, RF-041 | CP-041 |
-| RN-021 | RF-017, RF-038 | CP-017c, CP-038b, CP-038c |
+| RN-021 | RF-007, RF-017, RF-038 | CP-007b, CP-017c, CP-038b, CP-038c |
 | RN-022 | RF-018, RF-019 | CP-018c |
 | RN-023 | RF-016, RF-017 | CP-016, CP-016e, CP-016h |
 | RN-024 | RF-044 | CP-044 |
@@ -118,7 +118,7 @@
 | RN-031 | RF-016, RF-017, RF-018, RF-019, RF-031 | CP-018d, CP-018e, CP-018f |
 | RN-032 | RF-018, RF-019 | CP-018g |
 | RN-033 | RF-016, RF-017, RF-020, RF-051 | CP-016f, CP-017d |
-| RN-034 | RF-005, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052 |
+| RN-034 | RF-005, RF-007, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-007b |
 
 ## Cobertura
 
@@ -168,3 +168,4 @@
 | 0.31 | 2026-12-08 | Francisco Garcia Martinez | Nuevo RF-053 (HU-53, CP-053); CP-005f en RF-005, RN-001 y RN-013 |
 | 0.32 | 2026-12-08 | Francisco Garcia Martinez | CP-005f también prueba RF-036 (código del establecimiento) |
 | 0.33 | 2026-12-08 | Francisco Garcia Martinez | Se quita RF-053 (HU-53, CP-053); CP-006b en RF-006 |
+| 0.34 | 2026-12-08 | Francisco Garcia Martinez | CP-007b (baja por caravana perdida) en RF-007, RN-021 y RN-034 |

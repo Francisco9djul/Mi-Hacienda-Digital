@@ -54,6 +54,7 @@ Verificar que Mi Hacienda Digital cumple los requisitos funcionales y no funcion
 | CP-006 | RF-006 | Modificar la raza y la caravana de un animal | Cambios guardados; unicidad validada |
 | CP-006b | RF-006 | Desde la ficha de AB123 B081 (sin chip), agregarle la electrónica 032000012345681 con fecha 08/12/2026; después agregarle otra, 032000012345690; intentar ponerle a otro animal activo el chip 032000012345690 | Primero queda con las dos caravanas vigentes; después el chip nuevo reemplaza al anterior, que queda en el historial con hasta 08/12/2026 y se lo sigue encontrando; el tercer caso se rechaza (RN-001, RN-013) |
 | CP-007 | RF-007 | Dar de baja por muerte con causa; luego intentar cargarle una vacuna | Sale del stock; la vacuna se rechaza (RN-002); la ficha sigue visible |
+| CP-007b | RF-007, RF-052 | Con 10 animales sin identificar y 174 con caravana, dar de baja a AB123 B081 con el motivo "Perdió la caravana"; buscar AB123 B081; dar de alta la misma vaca recaravaneada como AB123 B300; en otro caso, corregir la baja | Quedan 173 con caravana y 11 sin identificar (el total no cambia); la caravana queda cerrada y la ficha visible en los dados de baja; el alta de B300 deja 174 y 10 y no hereda el historial; al corregir la baja, el animal vuelve a activo con su caravana y los sin identificar bajan 1 (RN-021, RN-034) |
 | CP-008 | RF-008 | Buscar la caravana parcial "023" y filtrar Vacas + Activas | Resultados correctos con su cantidad |
 | CP-009 | RF-009 | Abrir la ficha de una vaca con historial completo | Muestra todas las pestañas con los eventos en orden y el estado reproductivo correcto |
 | CP-010 | RF-010 | Vaquillona con parición registrada | Aparece en los cambios sugeridos como Vaca (RN-006); al aplicarlo queda en el historial |
@@ -223,3 +224,4 @@ Los defectos se registran como *issues* en GitHub con la etiqueta `bug` y su sev
 | 0.38 | 2026-12-08 | Francisco Garcia Martinez | Caravanas de número y electrónicas: nuevos CP-005f y CP-053 |
 | 0.39 | 2026-12-08 | Francisco Garcia Martinez | CP-005f: elegir el tipo de caravana, completar el código del establecimiento y cambiar el código sin modificar las caravanas cargadas |
 | 0.40 | 2026-12-08 | Francisco Garcia Martinez | Se quita CP-053 y el alta de varios de CP-005d y CP-005f; nuevo CP-006b (agregar la caravana electrónica desde la ficha) |
+| 0.41 | 2026-12-08 | Francisco Garcia Martinez | Nuevo CP-007b: baja por caravana perdida |
