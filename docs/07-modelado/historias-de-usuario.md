@@ -9,8 +9,8 @@
 ## Índice por módulo
 
 - [M1 — Usuarios y seguridad](#m1--usuarios-y-seguridad) (HU-01 a HU-04, HU-49 y HU-50)
-- [M2 — Animales](#m2--animales) (HU-05 a HU-15, HU-41 a HU-43, HU-45 y HU-46)
-- [M3 — Sanidad](#m3--sanidad) (HU-16 a HU-20, HU-38, HU-40, HU-44 y HU-47)
+- [M2 — Animales](#m2--animales) (HU-05 a HU-15, HU-41 a HU-43, HU-45, HU-46 y HU-52)
+- [M3 — Sanidad](#m3--sanidad) (HU-16 a HU-20, HU-38, HU-40, HU-44, HU-47 y HU-51)
 - [M4 — Reproducción](#m4--reproducción) (HU-21 a HU-27)
 - [M5 — Reportes](#m5--reportes) (HU-28 a HU-34, HU-39 y HU-48)
 - [M6 — Configuración](#m6--configuración) (HU-35 a HU-37)
@@ -79,20 +79,25 @@
 **Como** productor, **quiero** registrar un animal con su caravana y datos básicos, **para** tenerlo identificado en el sistema.
 - RF-005 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Campos obligatorios: sexo y categoría. La caravana es obligatoria salvo en los terneros al pie, que la reciben al destete (RN-005). Opcionales: fecha de nacimiento o edad estimada, raza, pelaje, origen (nacido en el campo o comprado), observaciones.
+  - Campos obligatorios: caravana, sexo, categoría y origen (del campo o comprado). Solo se registran animales con caravana (RN-001). Opcionales: castrado (en los machos), fecha de nacimiento o edad estimada, raza, pelaje, madre (si la conozco), observaciones. Puedo marcar que nació por inseminación y, en ese caso, anotar en una observación el nombre del toro de la cabaña.
   - Si la caravana ya existe en un animal activo, el sistema avisa y no deja guardar (RN-001).
-  - La caravana se valida con el formato de SENASA (por ejemplo, AB123 B081) y se guarda en mayúsculas (RN-013).
-  - Si el animal tiene caravana electrónica, puedo cargar su número (opcional).
+  - Elijo qué caravana tiene: **de número** (la tradicional), **electrónica** (chip) o **las dos** (el binomio), y aparece el campo de cada una (RN-013).
+  - En la de número escribo solo el número del animal (B092): el código de mi establecimiento (AB123) lo pone el sistema desde la configuración. Si el animal viene de otro campo, toco "¿Viene de otro campo?" y escribo también el código de ese campo. La caravana se ve siempre completa (AB123 B092).
+  - Si cambio el código del establecimiento en la configuración, las caravanas que ya cargué no cambian.
+  - El número del animal tiene que ser 1 letra y 3 números, y el del chip, 15 números; si no, me avisa con un ejemplo.
   - Al guardar, se abre la ficha del animal.
   - Si cargo sexo y fecha de nacimiento, el sistema sugiere la categoría (RN-006).
   - La raza viene preseleccionada en Aberdeen Angus, la raza del establecimiento, y se puede cambiar.
+  - Cargo los animales de a uno. Si el origen es "del campo", cada animal resta 1 a los **animales sin identificar** y el sistema me muestra cuántos quedan. Si no alcanzan, me avisa ("no quedan animales sin identificar, revisá la cantidad") y me deja guardar (RN-034). Un animal comprado no los cambia.
+  - El animal empieza su historial con el alta: no hereda lo que se le aplicó cuando estaba sin identificar.
 
 ### HU-06 — Modificar datos de un animal
 **Como** productor, **quiero** corregir los datos de un animal, **para** mantener la información correcta.
 - RF-006 · Prioridad **M** · 1 pt
 - **Criterios de aceptación:**
   - Puedo editar todos los datos salvo el historial de eventos.
-  - Si cambio la caravana, se valida la unicidad.
+  - Si cambio la caravana para **corregir un error de carga**, se reemplaza el número y se valida la unicidad.
+  - Desde la ficha puedo **agregarle la caravana electrónica** a un animal que solo tenía la de número, con la fecha en que se la puse: queda con las dos. Si le cambian una caravana, la nueva reemplaza a la del mismo tipo y la anterior queda en su historial con la fecha (RN-013).
   - Un animal dado de baja no puede editarse, salvo para corregir la baja (solo el administrador).
 
 ### HU-07 — Dar de baja un animal
@@ -172,9 +177,9 @@
   - Selecciono animales por filtro (categoría, sexo), por selección en el listado o **escribiendo o pegando una lista de caravanas**. La vacunación no usa caravanas: se elige por categoría (HU-16).
   - Las caravanas inexistentes se informan antes de confirmar.
   - Tipos de jornada: vacunación, desparasitación, enfermos, análisis, tacto, servicio, **castración**, destete, **venta**, **compra**, pesada y alimentación.
-  - En la castración indico la fecha y cuántos terneros machos se castraron; quedan marcados como castrados los terneros al pie de ese grupo. Los tratamientos se cargan con el animal enfermo (HU-38).
-  - Los terneros al pie se eligen **por sexo, pelaje y cantidad**, no por la madre (RN-018).
-  - En la jornada de venta cargo la fecha, la cantidad y los **kilos totales del lote**: cada animal queda con el peso promedio (RN-020). Los animales se dan de baja por venta. A los terneros al pie se les registra también el destete y les cargo la caravana (RN-014). Los datos comerciales se cargan en el mismo paso (HU-41).
+  - En la castración indico la fecha y cuántos terneros machos se castraron: queda como un registro de la jornada, sin ficha, porque los terneros al pie no están identificados (RN-034). Al darlos de alta marco si están castrados. Los tratamientos se cargan con el animal enfermo (HU-38).
+  - En el destete y la venta solo elijo animales con caravana: los que no la tienen primero los doy de alta (HU-05, RN-018).
+  - En la jornada de venta cargo la fecha, la cantidad y los **kilos totales del lote**: cada animal queda con el peso promedio (RN-020). Los animales se dan de baja por venta. A los terneros sin destetar se les registra también el destete (RN-014). Los datos comerciales se cargan en el mismo paso (HU-41).
   - Para tacto, pesada y venta puedo cargar un valor distinto por animal en una tabla.
   - Al confirmar, se crea un evento por animal, todos vinculados a la misma jornada.
 
@@ -185,6 +190,7 @@
   - En la jornada de venta cargo comprador, kilos del lote, % de desbaste, precio por kilo, % de comisión y gastos. El sistema calcula kilos netos, peso promedio, bruto y neto (RN-020).
   - Cargo una o más cuotas de cobro (por ejemplo, 50 % a 30 días y 50 % a 60 días) y marco cada una como cobrada (RN-026).
   - Veo un listado de las ventas del período (cabezas, kilos, bruto y neto) con las cuotas pendientes y vencidas.
+  - Si algún animal de la venta está en período de retiro, el sistema me avisa cuál y cuántos días le quedan, pero me deja confirmar la venta (RN-009).
 
 ### HU-42 — Registrar el reingreso de un animal
 **Como** productor, **quiero** volver a dar de alta un animal que había mandado a otro de mis campos, **para** no perder su historia.
@@ -199,8 +205,8 @@
 - RF-043 · Prioridad **S** · 5 pts
 - **Criterios de aceptación:**
   - Cargo fecha, vendedor, cantidad, kilos (opcional), precio por kilo o por cabeza y fecha de pago. El sistema calcula el total.
-  - Cargo las caravanas de los animales (con su código de establecimiento de origen y, si tienen, la caravana electrónica), la categoría y la edad aproximada. Todos quedan con origen "Comprado".
-  - Si compro una vaca con su ternero al pie, cargo los dos juntos y el ternero queda vinculado a esa vaca.
+  - Cargo las caravanas de los animales (la de número, con su código de establecimiento de origen, y la electrónica si la tienen, en dos columnas), la categoría y la edad aproximada. Todos quedan con origen "Comprado".
+  - Si compro vacas con su ternero al pie, cargo las vacas con su caravana e indico cuántos terneros sin caravana vinieron: suman a los animales sin identificar (RN-034).
   - Puedo anotar la forma de pago (por ejemplo, cheque).
   - La compra aparece en el reporte de ventas y compras.
 
@@ -220,14 +226,25 @@
   - El sistema descuenta los rollos del stock y muestra cuántos quedan ("quedan 9 rollos").
   - Puedo cargar la entrada de rollos o silo al stock.
 
+### HU-52 — Ver y corregir los animales sin identificar
+**Como** productor, **quiero** ver cuántos animales sin caravana tengo y corregir el número cuando cuento la hacienda, **para** que el total del sistema coincida con el que cuento en el campo.
+- RF-052 · Prioridad **M** · 2 pts
+- Decisión del alumno (2026-12-08). ⚠️ Supuesto — a validar con el productor.
+- **Criterios de aceptación:**
+  - Veo un único número de animales sin identificar, sin categoría, en el tablero y en el stock (RN-034).
+  - Veo el historial de cambios: fecha, cambio (+1, −3…), motivo (parición, alta, compra, muerte, corrección) y quién lo hizo.
+  - Si soy administrador, lo corrijo escribiendo la cantidad real (por ejemplo, conté 90 cabezas y tengo 80 con caravana: escribo 10) con un motivo. Queda en la auditoría.
+  - Nunca queda en negativo: si una carga lo dejaría por debajo de 0, el sistema avisa y queda en 0.
+
 ## M3 — Sanidad
 
 ### HU-16 — Registrar vacunaciones
 **Como** productor, **quiero** registrar las vacunas aplicadas, **para** tener el historial sanitario y cumplir el calendario.
 - RF-016 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Elijo la vacuna con su **marca**, la **serie** y el **vencimiento** de la serie, y una, varias o **todas las categorías**, con la **fecha de cada categoría** (por ejemplo, vacas el 08/10 y vaquillonas el 09/10).
-  - Cargo una sola **fecha de vacunación** y se copia a todas las categorías que marco; si alguna fue otro día, la cambio en su fila.
+  - Elijo la vacuna y, por cada frasco, el **laboratorio**, la **serie** (de las guardadas, HU-51, o una nueva) y su **vencimiento**. Si se terminó un frasco y abrí otro de otra serie, aunque sea de otro laboratorio, agrego la segunda serie en la misma jornada. Para el plan cuenta igual, sea del laboratorio que sea.
+  - Elijo una, varias o **todas las categorías**, con la **fecha** de la jornada.
+  - Si una categoría la vacuné otro día (por ejemplo, vacas el 08/10 y vaquillonas el 09/10), la cargo en otra jornada; al guardar puedo empezar la siguiente con la misma vacuna, serie y vencimiento.
   - La vacuna queda registrada para todos los animales de esas categorías (RN-023): no tengo que cargar caravanas.
   - Si en una categoría ya vacuné a una parte, veo cuántos faltan ("3 pendientes de 92") y cuáles son, y la vacuna se registra solo a esos (RN-023).
   - Si sé cuáles no pasaron por la manga, cargo sus **caravanas**, sin más datos: cada una va en su propio campo y agrego otro cuando lo necesito, tantos como quiera. Si hay más de un campo, puedo quitar el que no corresponda.
@@ -240,6 +257,7 @@
   - Si la fecha está fuera de la ventana del plan, la vacuna igual cuenta para esa campaña y queda marcada como adelantada o fuera de término (RN-031). Si es una aplicación extra (por ejemplo, por un brote), marco "No cuenta para el plan".
   - Si la serie ya estaba vencida a la fecha de vacunación, el sistema me avisa; si guardo igual, queda marcada como "serie vencida" en el historial (RN-033).
   - Si cargo una 2.ª dosis antes de lo que pide el plan, el sistema me avisa y puedo guardarla igual (RN-032).
+  - Puedo indicar **además, cuántos animales sin identificar** se vacunaron (por ejemplo, los terneros al pie). No pueden ser más de los que hay. Quedan en la jornada y en la cobertura como una línea aparte, sin ficha, y no se les heredan al darlos de alta (RN-023, RN-034).
 
 ### HU-17 — Registrar tratamientos y desparasitaciones
 **Como** productor, **quiero** registrar el tratamiento de cada animal enfermo con su período de retiro, y desparasitar al rodeo por categoría, **para** saber qué animales no se pueden vender todavía.
@@ -247,12 +265,14 @@
 - **Criterios de aceptación:**
   - El tratamiento es **individual** y pertenece a un animal enfermo (HU-38, RN-030): lo cargo junto con el caso o después, en Sanidad, con el botón "Tratar", con producto, dosis, duración y fecha de inicio. Puedo agregar más de uno.
   - Al guardar puedo pedir que me avise para revisarlo en una cantidad de días (HU-44).
-  - La desparasitación es **masiva**: elijo una, varias o todas las categorías, con una fecha general que puedo cambiar en cada una (RN-023). Los que no pasaron por la manga los cargo igual que en la vacunación: por una o varias caravanas, o por categoría con pelaje, observación y cantidad si no me acuerdo de cuáles son. Todos me quedan con aviso hasta que los resuelvo (RN-027, HU-47).
+  - La desparasitación es **masiva**: elijo una, varias o todas las categorías, con la fecha de la jornada; si alguna fue otro día, va en otra jornada (RN-023). Los que no pasaron por la manga los cargo igual que en la vacunación: por una o varias caravanas, o por categoría con pelaje, observación y cantidad si no me acuerdo de cuáles son. Todos me quedan con aviso hasta que los resuelvo (RN-027, HU-47).
   - El período de retiro se completa desde el producto y puede modificarse.
-  - El animal queda marcado como "no apto para venta o faena" hasta que termina el retiro (RN-009). Si no está identificado, el sistema me avisa que no puede controlarlo.
+  - El animal queda marcado como "no apto para venta o faena" hasta que termina el retiro, y veo cuántos días le quedan; vale también para las desparasitaciones y las vacunas con retiro (RN-009). Si no está identificado, el sistema me avisa que no puede controlarlo.
   - En una desparasitación indico contra qué es (internos, mosca, piojo, sarna) y el producto con su forma de aplicación (inyectable, pour-on, baño).
   - En la desparasitación interna veo qué droga usé la vez anterior, para rotarla.
-  - En la desparasitación cargo el producto y, si los tengo, la **serie** y el **vencimiento**, para controlar el vencimiento y rastrear un problema con el medicamento (pregunta 61). Si la serie estaba vencida, el sistema me avisa como en la vacunación (RN-033).
+  - En cada categoría veo cómo está respecto del plan: pendiente, cuántas aplicaciones van ("Mosca: 1 de 3", RN-022) o, en los internos, la última vez que la desparasité.
+  - Como en la vacunación, puedo indicar cuántos **animales sin identificar** se desparasitaron (RN-023).
+  - En la desparasitación cargo el producto, la **serie** (de las guardadas, HU-51, o una nueva; puede ser más de una) y el **vencimiento**, obligatorios como en la vacunación, para controlar el vencimiento y rastrear un problema con el medicamento (pregunta 61). Si la serie estaba vencida, el sistema me avisa como en la vacunación (RN-033).
 
 ### HU-18 — Definir el plan sanitario anual
 **Como** productor, **quiero** cargar mi calendario de vacunación por categoría, **para** que el sistema me avise lo que falta.
@@ -273,7 +293,8 @@
 - RF-019 · Prioridad **M** · 5 pts
 - **Criterios de aceptación:**
   - Las alertas aparecen en el tablero de inicio, agrupadas por tipo y con la cantidad de animales.
-  - Muestran: próximas dosis (con 30 días de anticipación por defecto, RN-010), dosis atrasadas, fin de retiro y los animales que no se vacunaron o desparasitaron (RN-027), con un botón para resolverlos.
+  - Cada vencimiento tiene un solo aviso que sube de nivel: "vence en 2 meses" (60 días antes), "vence en 1 mes" (30), "última semana" (7) y "vencido" desde el día que vence hasta que lo resuelvo. Se cuenta hasta el cierre de la ventana del plan o el plazo máximo de la 2.ª dosis; si la ventana no abrió, me dice cuándo abre (RN-010).
+  - Muestran: próximas dosis, dosis atrasadas, productos guardados por vencer o vencidos (HU-51), fin de retiro y los animales que no se vacunaron o desparasitaron (RN-027), con un botón para resolverlos.
   - Si el animal está identificado, el aviso muestra su caravana ("Piojo: AB123 B081 sin desparasitar"). Si no, muestra lo que anoté ("Carbunclo: 1 vaca colorada, sin identificar · la que estaba renga").
   - Un mismo animal no aparece dos veces: si tiene este aviso, no se suma a los que faltan del plan.
   - Lo que ya apliqué, aunque haya sido antes o después de la ventana, no me aparece como pendiente (RN-031).
@@ -297,10 +318,9 @@
   - En una sola carga registro la enfermedad (diarrea, neumonía u otra del catálogo), la fecha, la causa probable y, si quiero, el tratamiento (HU-17). No tengo que cargar el animal dos veces.
   - Elijo cómo identificar a cada animal (RN-021):
     - **Por caravana:** el caso queda en su ficha y en el historial de enfermedades.
-    - **Por la madre**, si es un ternero al pie: pongo la caravana de la madre y el caso queda en la ficha del ternero y en el historial.
-    - **Sin identificar:** cargo categoría y, si quiero, pelaje y observación. No queda en ninguna ficha ni se puede identificar después, pero figura en el historial; por ejemplo, "ternero colorado, estaba rengo", con su fecha.
+    - **Sin identificar** (por ejemplo, un ternero al pie): cargo categoría y, si quiero, pelaje y observación. No queda en ninguna ficha ni se puede identificar después, pero figura en el historial con sus tratamientos ("aplicado a 1 animal sin identificar"); por ejemplo, "ternero colorado, estaba rengo", con su fecha.
   - Puedo cargar varios animales enfermos de una vez, como jornada: cada uno va en su fila y agrego otra cuando la necesito. Si hay más de una fila, puedo quitar la que no corresponda.
-  - Registro la evolución: en curso, recuperado o muerto. Si muere, se da de baja con la enfermedad como causa. Si no estaba identificado, cuenta en la mortalidad y el stock de su categoría baja en 1 (RN-028).
+  - Registro la evolución: en curso, recuperado o muerto. Si muere, se da de baja con la enfermedad como causa. Si no estaba identificado, cuenta en la mortalidad y los animales sin identificar bajan en 1 (RN-028).
   - En Sanidad veo a todos los animales enfermos en una sola grilla, con o sin tratamiento, y puedo filtrarla por identificación, tratamiento y evolución.
   - Si queda en curso, el animal figura en Pendientes como "en tratamiento". Lo finalizo en Sanidad, con la fecha y si se recuperó o murió, y el aviso de Pendientes se actualiza solo (RN-029).
 
@@ -326,12 +346,24 @@
 - RF-047 · Prioridad **M** · 5 pts
 - **Criterios de aceptación:**
   - Desde el aviso o desde el detalle de la jornada veo qué anoté de ese animal: categoría, pelaje, observación y fecha de la jornada.
-  - Para **identificarlo**, el sistema me muestra primero los animales de esa categoría y pelaje (por ejemplo, las vacas coloradas), y también puedo buscar cualquier caravana. Si es un ternero al pie, lo elijo por la madre o por sexo, pelaje y seña (RN-021).
+  - Para **identificarlo**, el sistema me muestra primero los animales de esa categoría y pelaje (por ejemplo, las vacas coloradas), y también puedo buscar cualquier caravana. Solo se puede identificar con un animal que tenga caravana (RN-027).
   - Al identificarlo, su registro de esa jornada queda como **no aplicado** y el aviso sigue, ahora con su caravana y también en su ficha: el animal todavía no se vacunó.
   - Marco **ya lo vacuné** (o desparasité) con la fecha: si está identificado, se le registra el evento; si no, solo se cierra el aviso con esa fecha.
   - Marco **no se va a vacunar** con un motivo (por ejemplo, se vendió o se murió) y el aviso se cierra.
   - Mientras siga sin identificar, puedo agregar o corregir el pelaje y la observación.
   - Cada acción queda en la auditoría (RN-027).
+
+### HU-51 — Controlar los productos guardados y su vencimiento
+**Como** productor, **quiero** que el sistema recuerde la serie y el vencimiento del producto que me sobró al vacunar o desparasitar, **para** que me avise antes de que se venza y no vacunar con un producto vencido.
+- RF-051 · Prioridad **M** · 3 pts
+- Pedido del productor el 2026-12-02.
+- **Criterios de aceptación:**
+  - La serie y su vencimiento (mes y año) los cargo en la vacunación o la desparasitación; no hay una carga aparte.
+  - Al guardar la jornada, por cada serie me pregunta **¿te quedó producto?** Si digo que sí, queda guardada; si digo que no, queda terminada y no me avisa.
+  - Me avisa 2 meses, 1 mes y 1 semana antes de que venza, y el día que vence; desde ese día queda como **vencido** hasta que lo marco (RN-010).
+  - En Sanidad, pestaña **Productos guardados**, veo las series guardadas con su aviso. Marco **Se terminó** o **Lo descarté** y el aviso desaparece. Con un filtro veo también las terminadas y descartadas, con la fecha.
+  - En el detalle de la jornada veo las series que usé, si me quedó producto de cada una y cómo está hoy (guardada, terminada o descartada).
+  - La próxima vez que vacuno o desparasito con ese producto, elijo la serie entre las guardadas y el laboratorio y el vencimiento se completan solos.
 
 ## M4 — Reproducción
 
@@ -362,13 +394,11 @@
   - Puedo cargar el tacto de todo un lote en una tabla (jornada), poniendo P o V por caravana.
 
 ### HU-24 — Registrar pariciones
-**Como** productor, **quiero** registrar el parto y que se cree solo el ternero, **para** no cargar dos veces.
+**Como** productor, **quiero** registrar el parto con el sexo y el pelaje de cada cría, **para** tener el conteo de la parición y saber cuántos animales sin identificar tengo.
 - RF-024 · Prioridad **M** · 5 pts
 - **Criterios de aceptación:**
-  - Registro fecha, tipo de parto (normal, asistido, cesárea) y si fueron **mellizos**. Por cada cría: sexo, pelaje, estado (viva o muerta) y caravana (normalmente vacía: se caravanea al destete).
-  - Mientras no tenga caravana, la cría se muestra como "cría de [caravana de la madre]" y la encuentro buscando la caravana de la madre.
-  - Puedo anotar el pelaje y una seña particular del ternero (por ejemplo, "mancha blanca en la frente") para reconocerlo después.
-  - Si la cría está viva, se da de alta como ternero o ternera, vinculada a la madre. El padre queda desconocido (RN-005).
+  - Registro fecha, tipo de parto (normal, asistido, cesárea) y si fueron **mellizos**. Por cada cría: sexo, pelaje y estado (viva o muerta).
+  - El parto queda en la ficha de la madre. La cría **no se da de alta**: cada cría viva suma 1 a los animales sin identificar y veo cuántos quedan (RN-005, RN-034). Cuando la caravaneo, la doy de alta (HU-05).
   - Si la cría nace muerta, queda registrada y cuenta en la mortalidad de terneros (RN-016).
   - Si la madre era vaquillona, se sugiere pasarla a vaca.
 
@@ -384,8 +414,7 @@
 - RF-026 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
   - Registro el destete individual o por jornada, con fecha y peso opcional.
-  - Elijo los terneros por sexo, pelaje y cantidad (por ejemplo, 12 machos negros), no por la madre (RN-018).
-  - Al destetar le cargo la caravana a cada ternero: el sistema completa el código del establecimiento (AB123) y escribo solo el número del animal (por ejemplo, C051).
+  - Elijo los terneros por su caravana (lista o filtro). Si los caravaneé ese día, primero los doy de alta de a uno (HU-05): no se puede destetar un animal sin identificar (RN-018).
   - Si el ternero se vende sin destetar, el destete se registra solo en la jornada de venta (RN-014).
   - El sistema sugiere el cambio de categoría (por ejemplo, ternera → vaquillona).
 
@@ -393,7 +422,7 @@
 **Como** productor, **quiero** saber qué vacas están por parir, cuáles quedaron vacías y qué terneros están para destetar, **para** organizar el trabajo.
 - RF-027 · Prioridad **S** · 3 pts
 - **Criterios de aceptación:**
-  - El tablero muestra cuándo empieza la temporada de parición, las vacas preñadas que no parieron al terminar esa temporada, las vacas vacías del último tacto y las crías que superan la edad de destete configurada.
+  - El tablero muestra cuándo empieza la temporada de parición, las vacas preñadas que no parieron al terminar esa temporada, las vacas vacías del último tacto y, según las fechas de los partos de la temporada, cuántas crías en edad de destete siguen sin identificar (RN-034).
   - Desde cada alerta veo el listado de animales y puedo exportarlo.
 
 ## M5 — Reportes
@@ -402,7 +431,7 @@
 **Como** productor, **quiero** ver cuántos animales tengo por categoría, **para** conocer mi existencia real.
 - RF-028 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Veo una tabla por categoría (con totales por sexo).
+  - Veo una tabla por categoría (con totales por sexo) y una línea aparte con los **animales sin identificar**, que suman al total (RN-034).
   - Puedo elegir una fecha pasada y ver el stock a esa fecha.
 
 ### HU-29 — Ver los índices reproductivos
@@ -426,7 +455,7 @@
 **Como** productor, **quiero** ver qué porcentaje del rodeo tiene cada vacuna del plan, **para** saber si cumplí.
 - RF-031 · Prioridad **S** · 3 pts
 - **Criterios de aceptación:**
-  - Por cada producto del plan, veo los animales vacunados y pendientes de cada categoría, con el porcentaje. Los que faltaron no cuentan como vacunados, estén identificados o no ("49 de 50 · 1 sin identificar", RN-027), y cada animal cuenta una sola vez.
+  - Por cada producto del plan, veo los animales vacunados y pendientes de cada categoría, con el porcentaje. Los que faltaron no cuentan como vacunados, estén identificados o no ("49 de 50 · 1 sin identificar", RN-027), y cada animal cuenta una sola vez. Los animales sin identificar que se vacunaron se muestran en una línea aparte ("además, 40 sin identificar").
   - Puedo abrir el listado de pendientes.
 
 ### HU-32 — Filtrar reportes
@@ -449,14 +478,14 @@
 **Como** productor, **quiero** ver al entrar un resumen de mi rodeo y lo que tengo pendiente, **para** saber qué hacer sin buscar.
 - RF-034 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Muestra el total de animales, el stock por categoría y las alertas sanitarias y reproductivas.
+  - Muestra el total de animales, el stock por categoría, los animales sin identificar y las alertas sanitarias y reproductivas.
   - Tiene botones grandes para las tareas frecuentes: nuevo animal, nueva jornada, buscar animal.
 
 ### HU-48 — Ver todos los pendientes en un solo lugar
 **Como** productor, **quiero** ver en una pantalla todo lo que tengo pendiente, ordenado por urgencia, **para** saber qué hacer primero.
 - RF-048 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Veo los pendientes agrupados: vacunas obligatorias, ventana abierta o próximos 30 días (RN-010) y para tener en cuenta, con la cantidad de cada grupo.
+  - Veo los pendientes agrupados: vencidos, última semana, este mes y próximos 2 meses (RN-010), con la cantidad de cada grupo.
   - Incluye sanidad (plan, animales que faltaron, animales en tratamiento y recordatorios), reproducción, cobros de ventas, animales apartados y reservas.
   - Puedo filtrar por tipo: sanidad, reproducción o cobros.
   - Cada pendiente tiene el botón para resolverlo: vacunar, resolver, ir a Sanidad, marcar como hecho o ver la venta.
@@ -467,7 +496,7 @@
 **Como** productor, **quiero** ver qué porcentaje de terneros se murió o se enfermó de diarrea o neumonía cada temporada y por qué causas, **para** saber si el problema crece y qué lo provoca.
 - RF-039 · Prioridad **M** · 5 pts
 - **Criterios de aceptación:**
-  - Elijo la temporada de parición y veo: terneros nacidos, % de muertos (incluidos los que nacen muertos, RN-016), % con diarrea, % con neumonía y % con otras enfermedades (RN-017).
+  - Elijo la temporada de parición y veo: terneros nacidos (de los partos), % de muertos (incluidos los que nacen muertos, RN-016), % con diarrea, % con neumonía y % con otras enfermedades (RN-017). Los terneros sin identificar cuentan por sus casos.
   - Veo las causas probables más frecuentes de cada enfermedad.
   - Veo la comparación con temporadas anteriores.
   - Cada porcentaje muestra numerador y denominador.
@@ -478,16 +507,17 @@
 **Como** administrador, **quiero** cargar mis razas, categorías, productos, toros y enfermedades, **para** usarlos en las cargas sin escribir lo mismo cada vez.
 - RF-035 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - El sistema viene con valores iniciales (categorías y razas habituales) que puedo editar.
+  - El sistema viene con valores iniciales que puedo editar: categorías y razas habituales, y los productos sanitarios del plan del establecimiento (vacunas, antiparasitarios y análisis).
+  - Si al vacunar o desparasitar el producto no está en la lista, lo agrego ahí mismo con **+ Nuevo producto** (nombre, tipo, forma de aplicación, retiro y, en los antiparasitarios, la droga) y queda elegido en la jornada. El resto lo completo después en Catálogos.
   - No puedo eliminar un ítem en uso, pero sí desactivarlo.
-  - Los productos sanitarios tienen tipo, marca o laboratorio, forma de aplicación y días de retiro.
+  - Los productos sanitarios tienen tipo, forma de aplicación y días de retiro. El laboratorio no es del producto: lo cargo con cada serie al vacunar o desparasitar.
 
 ### HU-36 — Configurar el establecimiento
 **Como** administrador, **quiero** cargar los datos de mi campo, **para** que aparezcan en los reportes.
 - RF-036 · Prioridad **S** · 1 pt
 - **Criterios de aceptación:**
   - Cargo nombre, RENSPA, localidad, logo (opcional) y el código de caravana del establecimiento (AB123).
-  - Configuro la anticipación de las alertas y la edad de destete.
+  - Configuro los días de aviso de los vencimientos (60, 30 y 7 por defecto, RN-010) y la edad de destete.
 
 ### HU-37 — Descargar un respaldo de mis datos
 **Como** administrador, **quiero** descargar toda mi información, **para** tener una copia propia por si pasa algo.
@@ -502,10 +532,10 @@
 
 | Prioridad | Cantidad | Puntos |
 |---|---|---|
-| Must | 32 | 114 |
+| Must | 34 | 119 |
 | Should | 15 | 38 |
 | Could | 2 | 4 |
-| **Total v1.0** | **49** | **156** |
+| **Total v1.0** | **51** | **161** |
 | Excluida (HU-11) | 1 | 2 |
 
 ## Historial de versiones
@@ -540,3 +570,16 @@
 | 0.26 | 2026-11-28 | Francisco Garcia Martinez | HU-16: serie vencida (RN-033); HU-18: el plan incluye desparasitaciones y análisis |
 | 0.27 | 2026-11-28 | Francisco Garcia Martinez | HU-17: la desparasitación no lleva serie ni vencimiento (pregunta 61) |
 | 0.28 | 2026-11-28 | Francisco Garcia Martinez | HU-17: serie y vencimiento opcionales en la desparasitación (pregunta 61) |
+| 0.29 | 2026-11-28 | Francisco Garcia Martinez | HU-17: estado del plan por categoría en la desparasitación |
+| 0.30 | 2026-11-28 | Francisco Garcia Martinez | HU-16 y HU-17: una sola fecha por jornada; otro día es otra jornada |
+| 0.31 | 2026-11-29 | Francisco Garcia Martinez | HU-41: aviso de retiro en la venta; HU-17: días de retiro también en desparasitaciones y vacunas (RN-009) |
+| 0.32 | 2026-12-02 | Francisco Garcia Martinez | HU-19 y HU-48: avisos a 2 meses, 1 mes y 1 semana y el día del vencimiento (RN-010); nueva HU-51 (productos guardados); HU-16, HU-17 y HU-36 |
+| 0.33 | 2026-12-02 | Francisco Garcia Martinez | HU-16, HU-17 y HU-51: una o más series por jornada; serie y vencimiento obligatorios en la desparasitación; las series se cargan en la jornada y se pregunta si quedó producto |
+| 0.34 | 2026-12-02 | Francisco Garcia Martinez | HU-05: animal nacido por inseminación, con observación del toro de la cabaña |
+| 0.34 | 2026-12-02 | Francisco Garcia Martinez | HU-51: series terminadas y descartadas, y series usadas en el detalle de la jornada |
+| 0.35 | 2026-12-02 | Francisco Garcia Martinez | HU-35: productos precargados con los del plan y alta de un producto desde la jornada |
+| 0.36 | 2026-12-02 | Francisco Garcia Martinez | HU-16, HU-35 y HU-51: el laboratorio va con cada serie, no con el producto |
+| 0.37 | 2026-12-08 | Francisco Garcia Martinez | Animales sin identificar como un único número: nueva HU-52; HU-05 (caravana obligatoria y alta de varios), HU-15, HU-16, HU-17, HU-24 (la parición no da de alta a la cría), HU-26, HU-27, HU-28, HU-31, HU-34, HU-38, HU-39, HU-43 y HU-47 (decisión del alumno) |
+| 0.38 | 2026-12-08 | Francisco Garcia Martinez | HU-05: un solo campo de caravana que reconoce si es de número o electrónica, y "+ Agregar la otra caravana"; HU-43: caravana electrónica en columna aparte; nueva HU-53 (agregar caravanas electrónicas a varios animales) |
+| 0.39 | 2026-12-08 | Francisco Garcia Martinez | HU-05: elijo qué caravana tiene (de número, electrónica o las dos); en la de número escribo solo el número del animal; cambiar el código del establecimiento no modifica las caravanas cargadas |
+| 0.40 | 2026-12-08 | Francisco Garcia Martinez | Se quita el alta de varios animales a la vez de HU-05 y la HU-53; HU-06: corregir la caravana o agregarle la electrónica desde la ficha; HU-26 actualizada (decisión del alumno) |
