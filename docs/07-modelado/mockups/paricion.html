@@ -65,22 +65,12 @@
         <label for="pel">Pelaje</label>
         <select class="input" id="pel"><option>Negro</option><option>Colorado</option></select>
       </div>
-      <div class="campo" id="c-sena">
-        <label for="sena">Seña particular</label>
-        <input class="input" id="sena" placeholder="Ej: mancha blanca en la frente">
-        <span class="ayuda">Sirve para reconocerlo hasta que tenga caravana.</span>
-      </div>
-      <div class="campo" id="c-padre">
-        <span class="label">Padre</span>
-        <input class="input" value="Desconocido (toros en grupo)" disabled>
-      </div>
       <div class="completo oculto" id="mellizo2">
         <p class="seccion-form">Segundo ternero (mellizo)</p>
         <div class="form-grid">
           <div class="campo"><span class="label">Estado</span><div class="opciones"><label><input type="radio" name="ec2" checked> Vivo</label><label><input type="radio" name="ec2"> Nació muerto</label></div></div>
           <div class="campo"><span class="label">Sexo</span><div class="opciones"><label><input type="radio" name="sx2"> Macho</label><label><input type="radio" name="sx2" checked> Hembra</label></div></div>
           <div class="campo"><label>Pelaje</label><select class="input"><option>Negro</option><option>Colorado</option></select></div>
-          <div class="campo"><label>Seña particular</label><input class="input" placeholder="Opcional"></div>
         </div>
       </div>
       <div class="campo completo">
@@ -90,15 +80,15 @@
     </div>
 
     <div class="aviso info mt" id="aviso-cria"><i data-ico="info"></i>
-      <div>Se va a dar de alta un <strong>TERNERO AL PIE</strong>, cría de la vaca <strong>AB123 B081</strong>, <strong>sin caravana</strong>: se la ponés al destete o en la venta. Mientras tanto lo encontrás como "Cría de AB123 B081". La castración se carga después, en una jornada de castración.</div>
+      <div>El parto queda en la ficha de la vaca <strong>AB123 B081</strong>. El ternero <strong>no se da de alta</strong>: suma 1 a los <strong>animales sin identificar</strong> (quedan <strong>16</strong>). Cuando lo caravanees, en el destete o antes de venderlo, lo das de alta en <a href="animal-nuevo.html">Nuevo animal</a>. La castración se carga en una jornada de castración, por cantidad.</div>
     </div>
     <div class="aviso warn mt oculto" id="aviso-muerta"><i data-ico="aviso"></i>
-      <div>El ternero muerto queda registrado en el parto y <strong>cuenta en la mortalidad de terneros</strong> de la temporada. No se da de alta.</div>
+      <div>El ternero muerto queda registrado en el parto y <strong>cuenta en la mortalidad de terneros</strong> de la temporada. No suma a los animales sin identificar.</div>
     </div>
 
     <div class="form-pie">
       <a class="btn" href="animal-ficha.html">Cancelar</a>
-      <button class="btn btn-primario btn-grande" type="button" data-guardar="Guardado. Se creó el ternero, cría de AB123 B081." data-ir="animal-ficha.html">GUARDAR</button>
+      <button class="btn btn-primario btn-grande" type="button" data-guardar="Guardado. Parto registrado: ahora hay 16 animales sin identificar." data-ir="animal-ficha.html">GUARDAR</button>
     </div>
   </form>
 
@@ -109,7 +99,7 @@
     document.getElementById("mellizo2").classList.toggle("oculto", !si);
   }
   function cria(vivo) {
-    ["c-pelaje", "c-sena", "c-padre", "aviso-cria"].forEach(function (id) { document.getElementById(id).classList.toggle("oculto", !vivo); });
+    ["aviso-cria"].forEach(function (id) { document.getElementById(id).classList.toggle("oculto", !vivo); });
     document.getElementById("aviso-muerta").classList.toggle("oculto", vivo);
   }
 </script>

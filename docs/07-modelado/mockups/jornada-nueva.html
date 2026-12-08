@@ -41,7 +41,7 @@
         <button class="tipo" type="button" data-valor="tacto"><span class="emoji">🩺</span>Tacto<small>Preñada o vacía</small></button>
         <button class="tipo" type="button" data-valor="servicio"><span class="emoji">🐂</span>Servicio<small>Poner los toros</small></button>
         <button class="tipo" type="button" data-valor="castrar"><span class="emoji">✂️</span>Castración<small>Terneros machos</small></button>
-        <button class="tipo" type="button" data-valor="destete"><span class="emoji">🍼</span>Destete<small>Separar y caravanear</small></button>
+        <button class="tipo" type="button" data-valor="destete"><span class="emoji">🍼</span>Destete<small>Terneros con caravana</small></button>
         <button class="tipo" type="button" data-valor="venta"><span class="emoji">🚛</span>Venta<small>Con peso y destete</small></button>
         <button class="tipo" type="button" data-valor="compra"><span class="emoji">🛒</span>Compra<small>Alta de animales comprados</small></button>
         <button class="tipo" type="button" data-valor="pesar"><span class="emoji">⚖️</span>Pesar<small>Pesada en balanza</small></button>
@@ -55,28 +55,37 @@
 
       <!-- Vacunar -->
       <div class="form-grid campos-tipo" data-para="vacunar">
-        <div class="campo"><label>Vacuna <span class="req">*</span></label><select class="input"><option selected>Carbunclo (plan: sep – nov)</option><option>Mancha-gangrena-enterotoxemia (plan: 1.ª oct – nov, 2.ª 21 a 45 días después)</option><option>Brucelosis (plan: dic – ene)</option><option>Aftosa</option><option>Diarrea de los terneros (Rotatec)</option></select></div>
-        <div class="campo"><label>Marca / laboratorio</label><input class="input" value="Laboratorio Sur" disabled><span class="ayuda">Sale del producto elegido.</span></div>
-        <div class="campo"><label>Serie <span class="req">*</span></label><input class="input mono" value="4410"></div>
-        <div class="campo"><label>Vencimiento de la serie</label><input class="input" type="month" value="2027-03" data-venc-serie><span class="ayuda">Probá poner un mes anterior a la vacunación.</span></div>
+        <div class="campo"><label>Vacuna <span class="req">*</span></label><select class="input"><option selected>Carbunclo (plan: sep – nov)</option><option>Mancha-gangrena-enterotoxemia (plan: 1.ª oct – nov, 2.ª 21 a 45 días después)</option><option>Brucelosis (plan: dic – ene)</option><option>Aftosa</option><option>Diarrea de los terneros (Rotatec)</option></select><span class="ayuda">¿No está en la lista? <button class="btn-link btn" type="button" data-abrir="modal-producto-nuevo" style="min-height:auto;padding:0">+ Nuevo producto</button></span></div>
+        <div class="completo" data-series>
+          <span class="label">Laboratorio, serie y vencimiento <span class="req">*</span></span>
+          <datalist id="series-vacuna"><option value="4410" data-venc="2027-03" data-marca="Laboratorio Norte">Laboratorio Norte · vence 03/2027</option></datalist>
+          <datalist id="laboratorios"><option value="Laboratorio Sur"><option value="Laboratorio Norte"><option value="Laboratorio Oeste"></datalist>
+          <div data-serie-fila class="fila-inputs" style="margin-top:.5rem"><input class="input" placeholder="Laboratorio" list="laboratorios" data-marca aria-label="Laboratorio" value="Laboratorio Norte" style="max-width:12rem"><input class="input mono" placeholder="Serie" list="series-vacuna" data-serie aria-label="Serie" value="4410" style="max-width:12rem"><input class="input" type="month" data-venc-serie aria-label="Vencimiento" value="2027-03" style="max-width:12rem"><button class="btn-link btn oculto" type="button" data-quitar-serie>Quitar</button></div>
+          <button class="btn btn-chico mt" type="button" data-agregar-serie>+ Agregar otra serie</button>
+          <span class="ayuda">Si se terminó el frasco y abriste otro de otra serie, aunque sea de otro laboratorio, agregá la segunda. Elegila de los <a href="sanidad.html#productos">productos guardados</a> (el laboratorio y el vencimiento se completan solos) o escribí una nueva. Probá poner un vencimiento anterior a la fecha.</span>
+        </div>
         <div class="completo aviso warn oculto" data-serie-vencida><i data-ico="aviso"></i><div></div></div>
-        <div class="campo"><label>Fecha de vacunación <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"><span class="ayuda">Se copia a todas las categorías que marques. Si alguna fue otro día, cambiala en su fila.</span></div>
+        <div class="campo"><label>Fecha de vacunación <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"><span class="ayuda">El día de la manga. Si alguna categoría se hizo otro día, cargala en otra jornada.</span></div>
         <div class="completo">
-          <span class="label">Categorías y fecha de cada una <span class="req">*</span></span>
+          <span class="label">Categorías <span class="req">*</span></span>
           <div class="tabla-wrap responsive" style="margin-top:.5rem">
             <table class="tabla">
-              <thead><tr><th class="centro"><input type="checkbox" aria-label="Todas las categorías"> Todas</th><th>Categoría</th><th class="num">Animales</th><th>Fecha</th><th>Plan</th></tr></thead>
+              <thead><tr><th class="centro"><input type="checkbox" aria-label="Todas las categorías"> Todas</th><th>Categoría</th><th class="num">Animales</th><th>Plan</th></tr></thead>
               <tbody>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vacas</td><td data-label="Animales" class="num">3 de 92</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td><td data-label="Plan"><span class="badge warn">3 pendientes · 89 vacunadas 08/10</span> <a href="#">Ver cuáles</a></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Categoría">Toros</td><td data-label="Animales" class="num">4</td><td data-label="Fecha">—</td><td data-label="Plan"><span class="badge ok">Ya vacunados 08/10</span></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vaquillonas</td><td data-label="Animales" class="num">5</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td><td data-label="Plan"><span class="badge danger">Pendiente</span></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Novillitos</td><td data-label="Animales" class="num">1</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-12"></td><td data-label="Plan"><span class="badge danger">Pendiente</span></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" disabled></td><td data-label="Categoría" style="color:var(--gris)">Terneros al pie</td><td data-label="Animales" class="num">87</td><td data-label="Fecha">—</td><td data-label="Plan">No corresponde (menos de 8 meses)</td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vacas</td><td data-label="Animales" class="num">3 de 92</td><td data-label="Plan"><span class="badge warn">3 pendientes · 89 vacunadas 08/10</span> <a href="#">Ver cuáles</a></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Categoría">Toros</td><td data-label="Animales" class="num">4</td><td data-label="Plan"><span class="badge ok">Ya vacunados 08/10</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vaquillonas</td><td data-label="Animales" class="num">5</td><td data-label="Plan"><span class="badge danger">Pendiente</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Novillitos</td><td data-label="Animales" class="num">1</td><td data-label="Plan"><span class="badge danger">Pendiente</span></td></tr>
               </tbody>
-              <tfoot><tr><td></td><td>Total</td><td class="num"><strong>9</strong></td><td colspan="2"></td></tr></tfoot>
+              <tfoot><tr><td></td><td>Total</td><td class="num"><strong>9</strong></td><td></td></tr></tfoot>
             </table>
           </div>
           <span class="ayuda">La vacuna se registra para todos los animales de las categorías elegidas: no hace falta cargar caravanas. Si a cada animal le toca la 1.ª o la 2.ª dosis lo calcula el sistema. En una categoría vacunada a medias, se registra solo a los que les falta.</span>
+        </div>
+        <div class="campo">
+          <label>Además, animales sin identificar</label>
+          <input class="input" type="number" min="0" max="15" value="0">
+          <span class="ayuda">Terneros al pie u otros sin caravana que también pasaron por la manga (hay 15). Quedan en la jornada, no en una ficha, y cuentan aparte en la cobertura.</span>
         </div>
         <div class="campo completo">
           <label><input type="checkbox"> No cuenta para el plan</label>
@@ -104,27 +113,39 @@
       <!-- Desparasitar -->
       <div class="form-grid campos-tipo oculto" data-para="desparasitar">
         <div class="campo"><label>Contra qué <span class="req">*</span></label><select class="input"><option selected>Parásitos internos</option><option>Mosca de los cuernos</option><option>Piojo</option><option>Sarna</option></select></div>
-        <div class="campo"><label>Producto <span class="req">*</span></label><select class="input"><option>Ivermectina 1% (inyectable)</option><option selected>Doramectina (inyectable)</option><option>Levamisol (inyectable)</option><option>Cipermetrina (pour-on)</option><option>Cipermetrina (baño de aspersión)</option></select></div>
-        <div class="campo"><label>Serie</label><input class="input mono" placeholder="Si la tenés"></div>
-        <div class="campo"><label>Vencimiento de la serie</label><input class="input" type="month" data-venc-serie></div>
+        <div class="campo"><label>Producto <span class="req">*</span></label><select class="input"><option>Ivermectina 1% (inyectable)</option><option selected>Doramectina (inyectable)</option><option>Levamisol (inyectable)</option><option>Cipermetrina (pour-on)</option><option>Cipermetrina (baño de aspersión)</option></select><span class="ayuda">¿No está en la lista? <button class="btn-link btn" type="button" data-abrir="modal-producto-nuevo" style="min-height:auto;padding:0">+ Nuevo producto</button></span></div>
+        <div class="completo" data-series>
+          <span class="label">Laboratorio, serie y vencimiento <span class="req">*</span></span>
+          <datalist id="series-antiparasitario"><option value="DR-330" data-venc="2027-08" data-marca="Laboratorio Oeste">Doramectina · Laboratorio Oeste · vence 08/2027</option><option value="IV-2207" data-venc="2026-10" data-marca="Laboratorio Oeste">Ivermectina 1% · Laboratorio Oeste · vence 10/2026</option><option value="CP-118" data-venc="2026-11" data-marca="Laboratorio Sur">Cipermetrina · Laboratorio Sur · vence 11/2026</option></datalist>
+          <div data-serie-fila class="fila-inputs" style="margin-top:.5rem"><input class="input" placeholder="Laboratorio" list="laboratorios" data-marca aria-label="Laboratorio" value="Laboratorio Oeste" style="max-width:12rem"><input class="input mono" placeholder="Serie" list="series-antiparasitario" data-serie aria-label="Serie" value="DR-330" style="max-width:12rem"><input class="input" type="month" data-venc-serie aria-label="Vencimiento" value="2027-08" style="max-width:12rem"><button class="btn-link btn oculto" type="button" data-quitar-serie>Quitar</button></div>
+          <button class="btn btn-chico mt" type="button" data-agregar-serie>+ Agregar otra serie</button>
+          <span class="ayuda">Si se terminó el frasco y abriste otro de otra serie, aunque sea de otro laboratorio, agregá la segunda. Elegila de los <a href="sanidad.html#productos">productos guardados</a> (el laboratorio y el vencimiento se completan solos) o escribí una nueva. Probá poner un vencimiento anterior a la fecha.</span>
+        </div>
         <div class="completo aviso warn oculto" data-serie-vencida><i data-ico="aviso"></i><div></div></div>
         <div class="completo aviso info"><i data-ico="info"></i><div>La última desparasitación interna fue con <strong>ivermectina</strong> (14/04/2026). Para rotar, conviene otra droga: elegiste <strong>doramectina</strong>.</div></div>
-        <div class="campo"><label>Fecha de desparasitación <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"><span class="ayuda">Se copia a todas las categorías que marques. Si alguna fue otro día, cambiala en su fila.</span></div>
+        <div class="campo"><label>Fecha de desparasitación <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"><span class="ayuda">El día de la manga. Si alguna categoría se hizo otro día, cargala en otra jornada.</span></div>
         <div class="completo">
-          <span class="label">Categorías y fecha de cada una <span class="req">*</span></span>
+          <span class="label">Categorías <span class="req">*</span></span>
           <div class="tabla-wrap responsive" style="margin-top:.5rem">
             <table class="tabla">
-              <thead><tr><th class="centro"><input type="checkbox" checked aria-label="Todas las categorías"> Todas</th><th>Categoría</th><th class="num">Animales</th><th>Fecha</th></tr></thead>
+              <thead><tr><th class="centro"><input type="checkbox" checked aria-label="Todas las categorías"> Todas</th><th>Categoría</th><th class="num">Animales</th><th>Plan</th></tr></thead>
               <tbody>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vacas</td><td data-label="Animales" class="num">92</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vaquillonas</td><td data-label="Animales" class="num">5</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Terneros al pie</td><td data-label="Animales" class="num">87</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Novillitos</td><td data-label="Animales" class="num">1</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Toros</td><td data-label="Animales" class="num">4</td><td data-label="Fecha"><input class="input input-chico" type="date" value="2026-10-10"></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vacas</td><td data-label="Animales" class="num">92</td><td data-label="Plan"><span class="badge">Última: 14/04/2026</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vaquillonas</td><td data-label="Animales" class="num">5</td><td data-label="Plan"><span class="badge">Última: 14/04/2026</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Novillitos</td><td data-label="Animales" class="num">1</td><td data-label="Plan"><span class="badge">Última: 14/04/2026</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Toros</td><td data-label="Animales" class="num">4</td><td data-label="Plan"><span class="badge">Última: 14/04/2026</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Terneros</td><td data-label="Animales" class="num">38</td><td data-label="Plan"><span class="badge">Nunca</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Terneras</td><td data-label="Animales" class="num">34</td><td data-label="Plan"><span class="badge">Nunca</span></td></tr>
               </tbody>
-              <tfoot><tr><td></td><td>Total</td><td class="num"><strong>189</strong></td><td></td></tr></tfoot>
+              <tfoot><tr><td></td><td>Total</td><td class="num"><strong>174</strong></td><td></td></tr></tfoot>
             </table>
           </div>
+          <span class="ayuda">La columna Plan muestra cómo está cada categoría. Los internos no tienen meses fijos: ves la última vez. Con mosca o piojo ves si está pendiente y cuántas aplicaciones van ("Mosca: 1 de 3").</span>
+        </div>
+        <div class="campo">
+          <label>Además, animales sin identificar</label>
+          <input class="input" type="number" min="0" max="15" value="15">
+          <span class="ayuda">Terneros al pie u otros sin caravana que también desparasitaste (hay 15). Quedan en la jornada, no en una ficha.</span>
         </div>
         <div class="completo aviso warn"><i data-ico="aviso"></i><div>Este producto tiene <strong>35 días de retiro</strong>. Los animales quedan <strong>no aptos para venta ni faena hasta el 14/11/2026</strong>.</div></div>
         <div class="completo aviso info"><i data-ico="info"></i><div>¿Querés tratar a un animal enfermo? Cargalo desde su ficha o desde <a href="sanidad.html">Sanidad → Animal enfermo</a>, con su tratamiento.</div></div>
@@ -159,8 +180,8 @@
       <!-- Castración -->
       <div class="form-grid campos-tipo oculto" data-para="castrar">
         <div class="campo"><label>Fecha <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"></div>
-        <div class="campo"><label>Terneros castrados <span class="req">*</span></label><input class="input" value="2"><span class="ayuda">Hay 2 terneros machos al pie sin castrar.</span></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>Se marcan como castrados los terneros machos al pie de mayor edad que todavía no lo estaban. Si dejás alguno entero para toro, destildalo en el paso 2.</div></div>
+        <div class="campo"><label>Terneros castrados <span class="req">*</span></label><input class="input" value="2"><span class="ayuda">Terneros al pie, sin identificar.</span></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>Los terneros al pie no tienen caravana: la castración queda en la jornada como cantidad ("2 terneros sin identificar") y no cambia ninguna ficha. Cuando los des de alta, marcás si están castrados.</div></div>
       </div>
 
       <!-- Alimentación -->
@@ -175,7 +196,7 @@
       <div class="form-grid campos-tipo oculto" data-para="destete">
         <div class="campo"><label>Fecha <span class="req">*</span></label><input class="input" type="date" value="2027-05-18"></div>
         <div class="campo"><label>Descripción</label><input class="input" value="Terneras que quedan para reposición"></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>En el paso 2 elegís cuántos terneros de cada sexo y pelaje y les cargás la <strong>caravana de SENASA</strong>. Si los terneros se venden, usá <strong>Venta</strong>: registra el destete solo.</div></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>En el paso 2 cargás las caravanas de los terneros. Tienen que estar dados de alta: si los caravaneaste hoy, primero cargalos de a uno en <a href="animal-nuevo.html">Nuevo animal</a>. Si los terneros se venden, usá <strong>Venta</strong>: registra el destete solo.</div></div>
       </div>
 
       <!-- Venta -->
@@ -199,7 +220,7 @@
             </table>
           </div>
           <span class="ayuda">Suele cobrarse a 30 y 60 días. Una sola cuota con 0 días = al contado.</span></div>
-        <div class="completo aviso warn"><i data-ico="aviso"></i><div>Todos los animales quedan <strong>dados de baja por venta</strong>. A los terneros al pie se les registra también el <strong>destete</strong> y la <strong>caravana</strong> en la misma fecha. Solo el Administrador puede confirmar una venta.</div></div>
+        <div class="completo aviso warn"><i data-ico="aviso"></i><div>Todos los animales quedan <strong>dados de baja por venta</strong>. A los terneros sin destetar se les registra también el <strong>destete</strong> en la misma fecha. Solo se venden animales con caravana: si caravaneaste terneros para venderlos, dalos de alta antes. Solo el Administrador puede confirmar una venta.</div></div>
       </div>
 
       <!-- Compra -->
@@ -239,7 +260,7 @@
 
       <div id="modo-car">
         <div class="campo">
-          <label for="caravanas">Caravanas (una por línea o separadas con comas). Para un ternero sin caravana, poné la de la madre.</label>
+          <label for="caravanas">Caravanas (una por línea o separadas con comas).</label>
           <textarea class="input mono" id="caravanas" style="min-height:110px">AB123 B081, AB123 B094, AB123 B102, AB123 C022, GH234 A007, AB123 B990</textarea>
         </div>
         <div class="acciones mt">
@@ -250,7 +271,7 @@
 
       <div id="modo-filtro" class="oculto">
         <div class="form-grid">
-          <div class="campo"><label>Categoría</label><select class="input"><option>Vacas</option><option>Vaquillonas</option><option>Terneros al pie</option><option>Novillitos</option><option>Toros</option></select></div>
+          <div class="campo"><label>Categoría</label><select class="input"><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Terneras</option><option>Novillitos</option><option>Toros</option></select></div>
           <div class="campo"><label>Sexo</label><select class="input"><option>Todos</option><option>Hembras</option><option>Machos</option></select></div>
         </div>
         <div class="aviso info mt"><i data-ico="info"></i><div><strong>92 animales</strong> cumplen el filtro. Podés destildar los que no pasaron por la manga.</div></div>
@@ -259,8 +280,8 @@
 
     <!-- Vacunación: excepciones -->
     <section class="card lista-tipo" data-para="vacunar">
-      <div class="card-titulo"><h3>6 animales de 2 categorías</h3></div>
-      <p>Vaquillonas (5) el 10/10/2026 · Novillitos (1) el 12/10/2026.</p>
+      <div class="card-titulo"><h3>9 animales de 3 categorías</h3></div>
+      <p>Vacas (3) · Vaquillonas (5) · Novillitos (1), el 10/10/2026.</p>
       <div class="campo mt">
         <label>¿Alguno no pasó por la manga? Si sabés cuáles son, cargá sus caravanas (opcional)</label>
         <div data-excluidos>
@@ -320,7 +341,7 @@
         </div>
         <template data-fila-faltante>
           <tr>
-            <td data-label="Categoría"><select class="input input-chico" aria-label="Categoría"><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option>Terneros al pie</option></select></td>
+            <td data-label="Categoría"><select class="input input-chico" aria-label="Categoría"><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option></select></td>
             <td data-label="Pelaje"><select class="input input-chico" aria-label="Pelaje"><option>No sé</option><option>Negro</option><option>Colorado</option></select></td>
             <td data-label="Observación"><input class="input input-chico" style="min-width:15rem" placeholder="Ej: La que estaba renga" aria-label="Observación"></td>
             <td data-label="Cantidad" class="num"><input class="input input-chico" inputmode="numeric" value="1" style="max-width:6rem" aria-label="Cantidad"></td>
@@ -332,19 +353,10 @@
       </div>
     </section>
 
-    <!-- Castración: terneros machos -->
+    <!-- Castración: terneros sin identificar (RN-034) -->
     <section class="card lista-tipo oculto" data-para="castrar">
-      <div class="card-titulo"><h3>Terneros machos sin castrar</h3></div>
-      <div class="tabla-wrap responsive">
-        <table class="tabla">
-          <thead><tr><th class="centro">✔</th><th>Ternero</th><th>Pelaje</th><th>Nacimiento</th></tr></thead>
-          <tbody>
-            <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Ternero">Cría de <span class="mono">AB123 B140</span></td><td data-label="Pelaje">Colorado</td><td data-label="Nacimiento">22/09/2026</td></tr>
-            <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Ternero">Cría de <span class="mono">AB123 B087</span></td><td data-label="Pelaje">Negro</td><td data-label="Nacimiento">01/10/2026</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="chico mt">Destildá el que dejes entero para toro.</p>
+      <div class="card-titulo"><h3>2 terneros sin identificar castrados</h3></div>
+      <p>Queda en la jornada como cantidad. No cambia ninguna ficha ni el número de animales sin identificar (15). Cuando los caravanees y los des de alta, marcás que están castrados.</p>
     </section>
 
     <!-- Alimentación: confirmación -->
@@ -368,7 +380,6 @@
           </tbody>
         </table>
       </div>
-      <p class="chico mt">Si una caravana es de una vaca con ternero al pie, el sistema pregunta si la jornada es para la vaca o para su ternero.</p>
     </section>
 
     <!-- Enfermos: cada animal con su forma de identificarlo (RF-038, RN-021) -->
@@ -377,12 +388,11 @@
       <div data-enfermos>
         <div data-enfermo data-identificar style="border:1px solid var(--borde);border-radius:var(--radio);padding:1rem;margin-bottom:.75rem">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem">
-            <div class="opciones" role="radiogroup" aria-label="Cómo lo identificás"><label><input type="radio" name="ide-1" value="caravana" data-modo checked> Por caravana</label><label><input type="radio" name="ide-1" value="madre" data-modo> Por la madre</label><label><input type="radio" name="ide-1" value="sin" data-modo> Sin identificar</label></div>
+            <div class="opciones" role="radiogroup" aria-label="Cómo lo identificás"><label><input type="radio" name="ide-1" value="caravana" data-modo checked> Por caravana</label><label><input type="radio" name="ide-1" value="sin" data-modo> Sin identificar</label></div>
             <button class="btn-link btn oculto" type="button" data-quitar-enfermo>Quitar</button>
           </div>
           <div class="form-grid mt">
             <div class="campo" data-modo-campos="caravana"><label>Caravana <span class="req">*</span></label><input class="input mono" placeholder="Ej: AB123 B081" aria-label="Caravana" data-enfermo-caravana><span class="ayuda oculto" data-enfermo-aviso></span></div>
-            <div class="campo oculto" data-modo-campos="madre"><label>Caravana de la madre <span class="req">*</span></label><input class="input mono" placeholder="Ej: AB123 B094" aria-label="Caravana de la madre" data-enfermo-madre><span class="ayuda oculto" data-enfermo-aviso-madre></span></div>
             <div class="campo oculto" data-modo-campos="sin"><label>Categoría <span class="req">*</span></label><select class="input" aria-label="Categoría" data-enfermo-categoria><option value="">Elegí</option><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option>Terneros al pie</option></select></div>
             <div class="campo oculto" data-modo-campos="sin"><label>Pelaje</label><select class="input" aria-label="Pelaje"><option>No sé</option><option>Negro</option><option>Colorado</option></select></div>
             <div class="campo completo oculto" data-modo-campos="sin"><label>Observación (opcional)</label><input class="input" placeholder="Ej: Estaba rengo" aria-label="Observación"></div>
@@ -398,14 +408,14 @@
       <div class="card-titulo"><h3>Animales comprados</h3></div>
       <div class="tabla-wrap responsive">
         <table class="tabla">
-          <thead><tr><th>Caravana SENASA</th><th>Caravana electrónica</th><th>Categoría</th><th>Edad aprox.</th><th>Pelaje</th><th>Ternero al pie</th></tr></thead>
+          <thead><tr><th>Caravana de número</th><th>Electrónica (si tiene)</th><th>Categoría</th><th>Edad aprox.</th><th>Pelaje</th><th>Ternero al pie</th></tr></thead>
           <tbody>
             <tr><td data-label="Caravana"><input class="input input-chico mono" value="JK567 A118" style="min-width:9rem"></td><td data-label="Electrónica"><input class="input input-chico mono" value="032000123456789" style="min-width:11rem"></td><td data-label="Categoría"><select class="input input-chico"><option selected>Vaca</option><option>Vaquillona</option><option>Toro</option></select></td><td data-label="Edad"><input class="input input-chico" value="4 años"></td><td data-label="Pelaje"><select class="input input-chico"><option>Negro</option><option>Colorado</option></select></td><td data-label="Ternero al pie"><select class="input input-chico"><option>Sin ternero</option><option selected>Macho negro</option><option>Hembra negra</option><option>Macho colorado</option><option>Hembra colorada</option></select></td></tr>
             <tr><td data-label="Caravana"><input class="input input-chico mono" value="JK567 A124" style="min-width:9rem"></td><td data-label="Electrónica"><input class="input input-chico mono" value="032000123456795" style="min-width:11rem"></td><td data-label="Categoría"><select class="input input-chico"><option selected>Vaca</option><option>Vaquillona</option><option>Toro</option></select></td><td data-label="Edad"><input class="input input-chico" value="3 años"></td><td data-label="Pelaje"><select class="input input-chico"><option>Negro</option><option>Colorado</option></select></td><td data-label="Ternero al pie"><select class="input input-chico"><option>Sin ternero</option><option selected>Macho negro</option><option>Hembra negra</option><option>Macho colorado</option><option>Hembra colorada</option></select></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="chico mt">JK567 es el código del campo de origen. El número electrónico se carga a mano (sin lector en la v1.0). El ternero al pie se da de alta sin caravana, vinculado a su madre.</p>
+      <p class="chico mt">JK567 es el código del campo de origen. El número electrónico se carga a mano (sin lector en la v1.0). Los terneros al pie no se dan de alta: suman a los animales sin identificar (en este ejemplo, +2).</p>
     </section>
 
     <!-- Tacto por lote -->
@@ -425,32 +435,25 @@
       <p class="chico mt">3 de 4 cargadas · 2 preñadas · 1 vacía</p>
     </section>
 
-    <!-- Destete / venta: terneros por sexo y pelaje -->
+    <!-- Destete / venta: animales con caravana (RN-014, RN-018) -->
     <section class="card lista-tipo oculto" data-para="destete venta">
-      <div class="card-titulo"><h3>Terneros al pie: ¿cuántos de cada grupo?</h3><span class="chico">Se eligen por sexo y pelaje, no por la madre</span></div>
-      <div class="tabla-wrap responsive">
-        <table class="tabla">
-          <thead><tr><th>Grupo</th><th class="num">Hay al pie</th><th>Cantidad</th></tr></thead>
-          <tbody>
-            <tr><td data-label="Grupo">Machos negros</td><td data-label="Hay al pie" class="num">26</td><td data-label="Cantidad"><input class="input input-chico" value="16"></td></tr>
-            <tr><td data-label="Grupo">Machos colorados</td><td data-label="Hay al pie" class="num">19</td><td data-label="Cantidad"><input class="input input-chico" value="10"></td></tr>
-            <tr><td data-label="Grupo">Hembras negras</td><td data-label="Hay al pie" class="num">24</td><td data-label="Cantidad"><input class="input input-chico" value="14"></td></tr>
-            <tr><td data-label="Grupo">Hembras coloradas</td><td data-label="Hay al pie" class="num">18</td><td data-label="Cantidad"><input class="input input-chico" value="10"></td></tr>
-          </tbody>
-          <tfoot><tr><td>Total</td><td></td><td class="num"><strong>50 terneros</strong></td></tr></tfoot>
-        </table>
+      <div class="card-titulo"><h3>Terneros con caravana</h3><span class="chico">Solo animales ya dados de alta</span></div>
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Los caravaneaste hoy? Primero dalos de alta de a uno en <a href="animal-nuevo.html">Nuevo animal</a> (cada uno resta 1 de los 15 sin identificar) y después volvé acá. No se puede destetar ni vender un animal sin identificar.</div></div>
+      <div class="campo">
+        <label for="car-terneros">Caravanas (una por línea o separadas con comas). El código del establecimiento <span class="mono">AB123</span> se completa solo.</label>
+        <div class="fila-inputs"><span class="mono" style="font-weight:800">AB123</span><textarea class="input mono" id="car-terneros" style="min-height:90px">C051, C052, C053, C054, C055, C056, C057, C058, C059, C060, … (50 números) …, C099, C100</textarea></div>
+        <span class="error-txt">⚠ AB123 C100 no está dado de alta. Cargalo en Nuevo animal o sacalo de la lista.</span>
       </div>
-      <div class="campo mt">
-        <label for="car-nuevas">Caravanas que les pusiste (50). El código del establecimiento <span class="mono">AB123</span> se completa solo: escribí el número de cada ternero.</label>
-        <div class="fila-inputs"><span class="mono" style="font-weight:800">AB123</span><textarea class="input mono" id="car-nuevas" style="min-height:90px">C051, C052, C053, C054, C055, C056, C057, C058, C059, C060, … (50 números) …, C099, C10</textarea></div>
-        <span class="error-txt">⚠ El número C10 está incompleto: tiene que ser 1 letra y 3 números.</span>
+      <div class="acciones mt">
+        <span class="badge ok" style="font-size:1rem">✔ 49 encontrados: 26 terneros y 23 terneras</span>
       </div>
       <div class="campo mt">
         <label for="car-otros">Otros animales de la venta (por caravana)</label>
         <input class="input mono" id="car-otros" placeholder="Opcional">
         <span class="ayuda">Por ejemplo, vacas vacías o viejas. Si se pesan aparte, conviene cargarlas en otra venta.</span>
       </div>
-      <div class="aviso info mt"><i data-ico="info"></i><div>50 terneros · 11.300 kg − 3 % de desbaste = 10.961 kg → <strong>peso promedio de 219 kg</strong> por animal. El sistema toma los terneros de cada grupo de mayor a menor edad y su madre queda como "no verificada".</div></div>
+      <div class="aviso warn mt"><i data-ico="aviso"></i><div>Los <strong>49 terneros</strong> están en <strong>período de retiro hasta el 06/03/2027</strong>: les quedan 13 días por la desparasitación del 30/01/2027. Podés venderlos igual.</div></div>
+      <div class="aviso info mt"><i data-ico="info"></i><div>49 terneros · 11.300 kg − 3 % de desbaste = 10.961 kg → <strong>peso promedio de 224 kg</strong> por animal. A los que no estaban destetados se les registra también el destete.</div></div>
     </section>
 
     <!-- Análisis: resultado por animal -->
@@ -495,14 +498,21 @@
       <h2>Revisá antes de guardar</h2>
       <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
         <div class="dato"><dt>Jornada</dt><dd id="resumen-tipo">💉 Vacunación</dd></div>
-        <div class="dato"><dt>Detalle</dt><dd>Carbunclo · Laboratorio Sur · serie 4410 (vence 03/2027)</dd></div>
-        <div class="dato"><dt>Categorías</dt><dd>Vaquillonas (5) el 10/10/2026 · Novillitos (1) el 12/10/2026</dd></div>
-        <div class="dato"><dt>Animales</dt><dd>6</dd></div>
+        <div class="dato"><dt>Detalle</dt><dd>Carbunclo · serie 4410 de Laboratorio Norte (vence 03/2027) <small>· y las que agregues</small></dd></div>
+        <div class="dato"><dt>Categorías</dt><dd>Vacas (3) · Vaquillonas (5) · Novillitos (1)</dd></div>
+        <div class="dato"><dt>Fecha</dt><dd>10/10/2026</dd></div>
+        <div class="dato"><dt>Animales</dt><dd>9</dd></div>
       </dl>
       <div class="aviso info"><i data-ico="info"></i><div>Con esta jornada el carbunclo queda completo: <strong>102 de 102</strong>.</div></div>
+      <div class="campo mt oculto" data-quedo>
+        <span class="label">¿Te quedó producto? <span class="req">*</span></span>
+        <div data-quedo-lista></div>
+        <span class="ayuda">Si quedó, la serie se guarda y te avisa 2 meses, 1 mes y 1 semana antes de que venza. Si no, queda como terminada.</span>
+      </div>
+      <label class="mt" style="display:block"><input type="checkbox"> Después de guardar, cargar otra jornada con los mismos datos (para una categoría que se hizo otro día)</label>
       <div class="form-pie">
         <button class="btn" type="button" onclick="irPaso(2)">← Volver</button>
-        <button class="btn btn-primario btn-grande" type="button" data-guardar="Guardado: vacunación de 6 animales" data-ir="jornada-detalle.html">CONFIRMAR 6 ANIMALES</button>
+        <button class="btn btn-primario btn-grande" type="button" data-guardar="Guardado: vacunación de 9 animales" data-ir="jornada-detalle.html">CONFIRMAR 9 ANIMALES</button>
       </div>
     </section>
   </div>
@@ -618,21 +628,14 @@
         fila.querySelector("[data-quitar-enfermo]").classList.toggle("oculto", filas.length < 2);
         var modo = fila.querySelector("[data-modo]:checked").value;
         var c = fila.querySelector("[data-enfermo-caravana]").value.trim().toUpperCase();
-        var m = fila.querySelector("[data-enfermo-madre]").value.trim().toUpperCase();
-        var textoC = "", errorC = false, textoM = "", errorM = false;
+        var textoC = "", errorC = false;
         if (modo === "caravana" && c) {
           if (vistas[c]) { textoC = "Ya cargaste este animal."; errorC = true; }
           else if (ANIMALES[c]) { textoC = "✔ " + ANIMALES[c][0] + " · " + ANIMALES[c][1]; vistas[c] = true; n++; }
           else if (c.length >= 10) { textoC = "No encontramos esta caravana."; errorC = true; }
         }
-        if (modo === "madre" && m) {
-          if (ANIMALES[m] && ANIMALES[m][0] === "Vacas") { textoM = "✔ Cría de " + m; n++; }
-          else if (ANIMALES[m]) { textoM = "Esta caravana no es de una vaca."; errorM = true; }
-          else if (m.length >= 10) { textoM = "No encontramos esta caravana."; errorM = true; }
-        }
         if (modo === "sin" && fila.querySelector("[data-enfermo-categoria]").value) n++;
         mostrarAviso(fila.querySelector("[data-enfermo-aviso]"), textoC, errorC);
-        mostrarAviso(fila.querySelector("[data-enfermo-aviso-madre]"), textoM, errorM);
       });
       document.querySelector("[data-enfermos-cuenta]").textContent = n === 0 ? "Ningún animal cargado" : n === 1 ? "1 animal cargado" : n + " animales cargados";
     }
@@ -677,24 +680,94 @@
   });
 </script>
 <script>
-  // Serie vencida: compara el vencimiento (mes) con la fecha más tardía de la jornada
+  // Series de la jornada: una o más, con vencimiento (RF-016, RF-017, RF-051)
+  document.addEventListener("input", function (e) {
+    if (!e.target.matches("[data-serie]")) return;
+    var op = e.target.list && [].find.call(e.target.list.options, function (o) { return o.value === e.target.value.trim(); });
+    if (!op) return;
+    var fila = e.target.closest("[data-serie-fila]");
+    fila.querySelector("[data-venc-serie]").value = op.dataset.venc;
+    if (op.dataset.marca) fila.querySelector("[data-marca]").value = op.dataset.marca;
+  });
+  document.addEventListener("click", function (e) {
+    var agregar = e.target.closest("[data-agregar-serie]"), quitar = e.target.closest("[data-quitar-serie]");
+    if (!agregar && !quitar) return;
+    var bloque = e.target.closest("[data-series]");
+    if (agregar) {
+      var filas = bloque.querySelectorAll("[data-serie-fila]");
+      var nueva = filas[filas.length - 1].cloneNode(true);
+      nueva.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+      agregar.parentNode.insertBefore(nueva, agregar);
+      nueva.querySelector("[data-serie]").focus();
+    } else {
+      quitar.closest("[data-serie-fila]").remove();
+    }
+    var todas = bloque.querySelectorAll("[data-serie-fila]");
+    todas.forEach(function (f) { f.querySelector("[data-quitar-serie]").classList.toggle("oculto", todas.length < 2); });
+    bloque.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  function mesAnio(v) { var p = v.split("-"); return p[1] + "/" + p[0]; }
+  // Serie vencida (RN-033): compara cada vencimiento (mes) con la fecha de la jornada
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll('[data-para="vacunar"], [data-para="desparasitar"]').forEach(function (sec) {
-    var venc = sec.querySelector("[data-venc-serie]"), aviso = sec.querySelector("[data-serie-vencida]");
-    function revisar() {
-      var fechas = [].map.call(sec.querySelectorAll('input[type="date"]'), function (i) { return i.value; }).filter(Boolean).sort();
-      var ultima = fechas[fechas.length - 1], v = venc.value;
-      var vencida = v && ultima && ultima.slice(0, 7) > v;
-      aviso.classList.toggle("oculto", !vencida);
-      if (vencida) {
-        var p = v.split("-"), f = ultima.split("-");
-        aviso.lastElementChild.innerHTML = "La serie <strong>venció en " + p[1] + "/" + p[0] + "</strong>, antes de la aplicación del " + f[2] + "/" + f[1] + "/" + f[0] + ". Podés guardar igual: queda marcada como <strong>serie vencida</strong> en el historial.";
+      var aviso = sec.querySelector("[data-serie-vencida]");
+      function revisar() {
+        var fechas = [].map.call(sec.querySelectorAll('input[type="date"]'), function (i) { return i.value; }).filter(Boolean).sort();
+        var ultima = fechas[fechas.length - 1];
+        var vencidas = [].filter.call(sec.querySelectorAll("[data-serie-fila]"), function (f) {
+          var v = f.querySelector("[data-venc-serie]").value;
+          return v && ultima && ultima.slice(0, 7) > v;
+        });
+        aviso.classList.toggle("oculto", !vencidas.length);
+        if (vencidas.length) {
+          var f = ultima.split("-");
+          aviso.lastElementChild.innerHTML = vencidas.map(function (fila) {
+            var nro = fila.querySelector("[data-serie]").value || "sin número";
+            return "La serie <strong>" + nro + "</strong> <strong>venció en " + mesAnio(fila.querySelector("[data-venc-serie]").value) + "</strong>";
+          }).join("; ") + ", antes de la aplicación del " + f[2] + "/" + f[1] + "/" + f[0] + ". Podés guardar igual: queda marcada como <strong>serie vencida</strong> en el historial.";
+        }
       }
-    }
-    sec.addEventListener("input", revisar); sec.addEventListener("change", revisar); revisar();
+      sec.addEventListener("input", revisar); sec.addEventListener("change", revisar); revisar();
     });
+    // Paso 3: por cada serie, ¿quedó producto?
+    var irOriginal = window.irPaso;
+    window.irPaso = function (n) {
+      irOriginal(n);
+      if (n !== 3) return;
+      var sec = document.querySelector(".campos-tipo:not(.oculto) [data-series]");
+      var bloque = document.querySelector("[data-quedo]"), lista = bloque.querySelector("[data-quedo-lista]");
+      var filas = sec ? [].filter.call(sec.querySelectorAll("[data-serie-fila]"), function (f) { return f.querySelector("[data-serie]").value.trim(); }) : [];
+      bloque.classList.toggle("oculto", !filas.length);
+      lista.innerHTML = filas.map(function (f, i) {
+        var nro = f.querySelector("[data-serie]").value.trim(), v = f.querySelector("[data-venc-serie]").value, marca = f.querySelector("[data-marca]").value.trim();
+        var ultima = i === filas.length - 1;
+        return '<div class="fila-inputs" style="margin-top:.5rem"><span class="mono" style="min-width:16rem"><strong>' + nro + "</strong>" + (marca ? " <small>" + marca + "</small>" : "") + (v ? " <small>· vence " + mesAnio(v) + "</small>" : "") + "</span>" +
+          '<div class="opciones"><label><input type="radio" name="quedo-' + i + '"' + (ultima ? " checked" : "") + "> Sí, la guardo</label>" +
+          '<label><input type="radio" name="quedo-' + i + '"' + (ultima ? "" : " checked") + "> No, se terminó</label></div></div>";
+      }).join("");
+    };
   });
 </script>
+
+<!-- Modal: producto nuevo desde la jornada (RF-035) -->
+<div class="modal-fondo" id="modal-producto-nuevo">
+  <div class="modal" role="dialog" aria-labelledby="t-prod-nuevo">
+    <div class="modal-cab"><h2 id="t-prod-nuevo">Nuevo producto sanitario</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <p class="chico" style="margin-top:0">Se agrega al catálogo y queda elegido en esta jornada, sin perder lo que ya cargaste.</p>
+      <div class="form-grid">
+        <div class="campo completo"><label>Nombre <span class="req">*</span></label><input class="input" placeholder="Ej: Queratoconjuntivitis"></div>
+        <div class="campo"><label>Tipo <span class="req">*</span></label><select class="input"><option selected>Vacuna</option><option>Antiparasitario</option></select></div>
+        <div class="campo"><label>Forma de aplicación</label><select class="input"><option selected>Inyectable</option><option>Pour-on (sobre el lomo)</option><option>Baño de aspersión</option><option>Oral</option><option>Otra</option></select></div>
+        <div class="campo"><label>Días de retiro</label><input class="input" placeholder="0 si no tiene"><span class="ayuda">Días sin poder vender ni faenar.</span></div>
+        <div class="campo"><span class="label">¿Obligatoria?</span><div class="opciones"><label><input type="radio" name="ob-nuevo"> Sí</label><label><input type="radio" name="ob-nuevo" checked> No</label></div></div>
+        <div class="campo"><label>Droga</label><input class="input" placeholder="Solo antiparasitarios. Ej: ivermectina"><span class="ayuda">Para avisarte si conviene rotarla.</span></div>
+      </div>
+      <p class="chico mt">Solo el Administrador puede agregar productos. El laboratorio no va acá: se carga con cada serie. Los demás datos (por ejemplo, el intervalo de refuerzo) se completan después en Catálogos.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Producto agregado al catálogo y elegido en la jornada">Agregar y usar</button></div>
+  </div>
+</div>
 
 </body>
 </html>

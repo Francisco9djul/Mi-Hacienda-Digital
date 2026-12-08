@@ -56,8 +56,8 @@
     <section class="card">
       <h2>Datos</h2>
       <dl class="datos">
-        <div class="dato"><dt>Caravana SENASA</dt><dd class="mono">AB123 B081</dd></div>
-        <div class="dato"><dt>Caravana electrónica</dt><dd>— <small>(es anterior a la electrónica)</small></dd></div>
+        <div class="dato"><dt>Caravana de número</dt><dd class="mono">AB123 B081</dd></div>
+        <div class="dato"><dt>Caravana electrónica</dt><dd>— <small>(todavía no tiene chip)</small> <button class="btn-link btn" type="button" data-abrir="modal-chip">Agregar caravana electrónica</button></dd></div>
         <div class="dato"><dt>Sexo</dt><dd>Hembra</dd></div>
         <div class="dato"><dt>Categoría</dt><dd>Vaca</dd></div>
         <div class="dato"><dt>Nacimiento</dt><dd>14/08/2021</dd></div>
@@ -90,7 +90,7 @@
       <button data-tab="t-sanidad">Sanidad</button>
       <button data-tab="t-pesadas">Pesadas</button>
       <button data-tab="t-cat">Categorías</button>
-      <button data-tab="t-crias">Crías (3)</button>
+      <button data-tab="t-crias">Partos (3)</button>
       <button data-tab="t-gen">Genealogía</button>
     </div>
 
@@ -101,10 +101,9 @@
           <thead><tr><th>Fecha</th><th>Evento</th><th>Detalle</th><th>Cargó</th><th></th></tr></thead>
           <tbody>
             <tr><td data-label="Fecha">27/08/2026</td><td data-label="Evento"><span class="badge info">Servicio</span></td><td data-label="Detalle">Temporada 2026-2027 · entró con los 4 toros (en curso)</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
-            <tr><td data-label="Fecha">20/05/2026</td><td data-label="Evento"><span class="badge tierra">Destete</span></td><td data-label="Detalle">Destete de terneras por grupo (hembras negras) · una de ellas, <a href="animal-ficha.html" class="mono">AB123 C015</a>, queda para reposición <small>(madre no verificada)</small></td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
             <tr><td data-label="Fecha">14/04/2026</td><td data-label="Evento"><span class="badge ok">Tacto</span></td><td data-label="Detalle">Preñada · parición esperada del 06/06 al 21/10/2026</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
             <tr><td data-label="Fecha">27/08/2025</td><td data-label="Evento"><span class="badge info">Servicio</span></td><td data-label="Detalle">Temporada 2025-2026 · hasta el 11/01/2026 · 4 toros</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
-            <tr><td data-label="Fecha">18/08/2025</td><td data-label="Evento"><span class="badge ok">Parto</span></td><td data-label="Detalle">Normal — ternera viva (hoy <a href="animal-ficha.html" class="mono">AB123 C015</a>)</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
+            <tr><td data-label="Fecha">18/08/2025</td><td data-label="Evento"><span class="badge ok">Parto</span></td><td data-label="Detalle">Normal — ternera negra, viva (sumó 1 a los animales sin identificar)</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
             <tr class="anulado"><td data-label="Fecha">10/04/2025</td><td data-label="Evento">Tacto</td><td data-label="Detalle">Vacía — anulado: "Se cargó a la vaca equivocada"</td><td data-label="Cargó">Juan</td><td class="sin-label"></td></tr>
           </tbody>
         </table>
@@ -117,7 +116,7 @@
         <table class="tabla">
           <thead><tr><th>Fecha</th><th>Tipo</th><th>Producto / enfermedad</th><th>Dosis</th><th>Serie</th><th>Retiro hasta</th></tr></thead>
           <tbody>
-            <tr><td data-label="Fecha">08/10/2026</td><td data-label="Tipo">Vacuna</td><td data-label="Producto">Carbunclo (Laboratorio Sur)</td><td data-label="Dosis">—</td><td data-label="Serie" class="mono">4410 <small>vence 03/2027</small></td><td data-label="Retiro hasta">—</td></tr>
+            <tr><td data-label="Fecha">08/10/2026</td><td data-label="Tipo">Vacuna</td><td data-label="Producto">Carbunclo</td><td data-label="Dosis">—</td><td data-label="Serie" class="mono">4405 <small>Lab. Sur, vence 12/2026</small> y 4410 <small>Lab. Norte, vence 03/2027</small></td><td data-label="Retiro hasta">—</td></tr>
             <tr><td data-label="Fecha">12/05/2026</td><td data-label="Tipo">Vacuna</td><td data-label="Producto">Diarrea de los terneros (Rotatec) — 2.ª dosis</td><td data-label="Dosis">—</td><td data-label="Serie" class="mono">RT-0921</td><td data-label="Retiro hasta">—</td></tr>
             <tr><td data-label="Fecha">14/04/2026</td><td data-label="Tipo">Vacuna</td><td data-label="Producto">Aftosa</td><td data-label="Dosis">—</td><td data-label="Serie" class="mono">L-80110</td><td data-label="Retiro hasta">—</td></tr>
             <tr><td data-label="Fecha">14/04/2026</td><td data-label="Tipo">Vacuna</td><td data-label="Producto">Diarrea de los terneros (Rotatec) — 1.ª dosis</td><td data-label="Dosis">—</td><td data-label="Serie" class="mono">RT-0921</td><td data-label="Retiro hasta">—</td></tr>
@@ -141,20 +140,21 @@
     <div class="tab-panel" id="t-cat">
       <ul class="timeline">
         <li><strong>20/08/2023</strong> · Vaquillona → <strong>Vaca</strong> <span class="badge info">Sugerido y aceptado</span><br><small>Primer parto</small></li>
-        <li><strong>15/03/2022</strong> · Ternera → <strong>Vaquillona</strong> <span class="badge info">Sugerido y aceptado</span><br><small>Destete (se le puso la caravana)</small></li>
-        <li><strong>14/08/2021</strong> · Alta como <strong>Ternera al pie</strong><br><small>Nacida en el campo, cría de CD456 A033</small></li>
+        <li><strong>15/03/2022</strong> · Ternera → <strong>Vaquillona</strong> <span class="badge info">Sugerido y aceptado</span><br><small>Destete</small></li>
+        <li><strong>15/03/2022</strong> · Alta como <strong>Ternera</strong><br><small>Del campo (nacida el 14/08/2021), caravaneada en el destete. Restó 1 a los animales sin identificar. Madre cargada en el alta: CD456 A033</small></li>
       </ul>
     </div>
 
-    <!-- Crías -->
+    <!-- Partos -->
     <div class="tab-panel" id="t-crias">
+      <p class="chico" style="margin-bottom:.75rem">Las crías no se siguen una por una: cada cría viva suma a los <a href="reproduccion.html#sin-identificar">animales sin identificar</a> y, cuando se la caravanea, se da de alta como un animal nuevo.</p>
       <div class="tabla-wrap responsive">
         <table class="tabla">
-          <thead><tr><th>Caravana</th><th>Sexo</th><th>Nacimiento</th><th>Padre</th><th class="num">Peso de venta</th><th>Estado</th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Tipo</th><th>Cría</th><th>Estado</th></tr></thead>
           <tbody>
-            <tr><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C015</a></td><td data-label="Sexo">Hembra</td><td data-label="Nacimiento">18/08/2025</td><td data-label="Padre">Desconocido</td><td data-label="Peso de venta" class="num">—</td><td data-label="Estado"><span class="badge ok">Activa — Vaquillona</span> <small>madre no verificada</small></td></tr>
-            <tr><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B210</a></td><td data-label="Sexo">Macho</td><td data-label="Nacimiento">22/08/2024</td><td data-label="Padre">Desconocido</td><td data-label="Peso de venta" class="num">172 kg <small>(promedio del lote)</small></td><td data-label="Estado"><span class="badge">Baja — Venta 12/03/2025</span></td></tr>
-            <tr><td data-label="Caravana">—</td><td data-label="Sexo">Macho</td><td data-label="Nacimiento">20/08/2023</td><td data-label="Padre">Desconocido</td><td data-label="Peso de venta" class="num">—</td><td data-label="Estado"><span class="badge danger">Nació muerto</span></td></tr>
+            <tr><td data-label="Fecha">18/08/2025</td><td data-label="Tipo">Normal</td><td data-label="Cría">Hembra negra</td><td data-label="Estado"><span class="badge ok">Viva</span> <small>sumó a sin identificar</small></td></tr>
+            <tr><td data-label="Fecha">22/08/2024</td><td data-label="Tipo">Normal</td><td data-label="Cría">Macho negro</td><td data-label="Estado"><span class="badge ok">Viva</span> <small>sumó a sin identificar</small></td></tr>
+            <tr><td data-label="Fecha">20/08/2023</td><td data-label="Tipo"><span class="badge warn">Asistido</span></td><td data-label="Cría">Macho negro</td><td data-label="Estado"><span class="badge danger">Nació muerto</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -169,11 +169,6 @@
         </div>
         <span style="font-size:1.6rem;color:var(--gris)">→</span>
         <div class="nodo yo"><small>Este animal</small><strong>AB123 B081</strong><small>Vaca</small></div>
-        <span style="font-size:1.6rem;color:var(--gris)">→</span>
-        <div>
-          <div class="nodo" style="margin-bottom:.5rem"><small>Cría</small><strong>AB123 C015</strong><small>Vaquillona</small></div>
-          <div class="nodo"><small>Cría</small><strong>AB123 B210</strong><small>Baja (venta)</small></div>
-        </div>
       </div>
     </div>
   </section>
@@ -181,6 +176,21 @@
   <p class="chico mt">Observaciones: Mansa. Buena madre. Ojo izquierdo con nube desde 2026.</p>
 
 </main>
+
+<!-- Modal: agregar caravana electrónica (RN-013) -->
+<div class="modal-fondo" id="modal-chip">
+  <div class="modal" role="dialog" style="max-width:500px">
+    <div class="modal-cab"><h2>Caravana electrónica — AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid">
+        <div class="campo"><label>Fecha</label><input class="input" type="date" value="2026-12-08"></div>
+        <div class="campo"><label>Número del chip <span class="req">*</span></label><input class="input mono" inputmode="numeric" placeholder="15 números, por ejemplo 032000012345678"></div>
+      </div>
+      <p class="chico mt">La caravana de número sigue igual. Si después le cambian el chip, el anterior queda en el historial con su fecha.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Caravana electrónica agregada">Guardar</button></div>
+  </div>
+</div>
 
 <!-- Modal: dar de baja (RF-007, solo Administrador) -->
 <div class="modal-fondo" id="modal-baja">
@@ -303,7 +313,7 @@
       <div class="form-grid">
         <div class="campo"><label>Fecha del servicio <span class="req">*</span></label><input class="input" type="date" value="2026-08-28"></div>
         <div class="campo"><label>Toro <span class="req">*</span></label><select class="input"><option selected>AB123 A102 — "Don Pancho"</option><option>GH234 A007</option><option>GH234 A011</option><option>AB123 A115</option></select></div>
-        <div class="campo completo"><label>Fecha probable de parto</label><input class="input" value="07/06/2027" disabled><span class="ayuda">Servicio + 283 días. El padre de la cría va a quedar registrado.</span></div>
+        <div class="campo completo"><label>Fecha probable de parto</label><input class="input" value="07/06/2027" disabled><span class="ayuda">Servicio + 283 días. El toro queda anotado en el parto.</span></div>
       </div>
       <p class="chico mt">Es una excepción: normalmente los toros están en grupo y el servicio se carga por temporada.</p>
     </div>

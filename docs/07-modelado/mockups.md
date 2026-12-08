@@ -12,12 +12,12 @@ El recorrido de todas las pantallas está descripto en `flujos-mockups.pdf`, que
 |---|---|---|---|
 | P01 | Inicio de sesión | [login.html](mockups/login.html) | RF-001 |
 | P01b | Recuperar contraseña | [recuperar.html](mockups/recuperar.html) | RF-002 |
-| P02 | Tablero de inicio | [inicio.html](mockups/inicio.html) | RF-034, RF-019, RF-027 |
+| P02 | Tablero de inicio (con los animales sin identificar) | [inicio.html](mockups/inicio.html) | RF-034, RF-019, RF-027, RF-052 |
 | P03 | Listado de animales | [animales.html](mockups/animales.html) | RF-008, RF-033 |
-| P04 | Ficha del animal (con modales de baja, anulación, pesada, enfermedad y categoría) | [animal-ficha.html](mockups/animal-ficha.html) | RF-007, RF-009, RF-010, RF-012, RF-013, RF-038, RF-049 |
-| P05 | Nuevo animal (caravana SENASA y electrónica, aviso de reingreso) | [animal-nuevo.html](mockups/animal-nuevo.html) | RF-005, RF-006, RF-042, RN-013 |
-| P06 | Nueva jornada (asistente de 3 pasos, 12 tipos: vacunar, enfermos, desparasitar, análisis, tacto, servicio, castración, destete, venta, compra, pesar, alimentación) | [jornada-nueva.html](mockups/jornada-nueva.html) | RF-015, RF-016, RF-017, RF-022, RF-023, RF-026, RF-038, RF-040, RF-041, RF-043, RF-046, RN-014, RN-018, RN-020, RN-021, RN-026 |
-| P07 | Registrar parto (uno o dos terneros, sin caravana, padre desconocido) | [paricion.html](mockups/paricion.html) | RF-024, RN-005, RN-016 |
+| P04 | Ficha del animal (con modales de caravana electrónica, baja, anulación, pesada, enfermedad y categoría) | [animal-ficha.html](mockups/animal-ficha.html) | RF-007, RF-009, RF-010, RF-012, RF-013, RF-038, RF-049 |
+| P05 | Nuevo animal (se elige caravana de número, electrónica o las dos; en la de número solo el número del animal; de a uno, resta de los sin identificar, aviso de reingreso) | [animal-nuevo.html](mockups/animal-nuevo.html) | RF-005, RF-006, RF-042, RN-013, RN-034 |
+| P06 | Nueva jornada (asistente de 3 pasos, 12 tipos: vacunar, enfermos, desparasitar, análisis, tacto, servicio, castración, destete, venta, compra, pesar, alimentación) | [jornada-nueva.html](mockups/jornada-nueva.html) | RF-015, RF-016, RF-017, RF-022, RF-023, RF-026, RF-038, RF-040, RF-041, RF-043, RF-046, RN-014, RN-018, RN-020, RN-021, RN-023, RN-026, RN-034 |
+| P07 | Registrar parto (una o dos crías, que suman a los sin identificar) | [paricion.html](mockups/paricion.html) | RF-024, RN-005, RN-016, RN-034 |
 | P08 | Reportes: stock, índices y conteo de parición, terneros (mortalidad y enfermedades), ventas, compras y cobros en cuotas, bajas, cobertura | [reportes.html](mockups/reportes.html) | RF-028 a RF-033, RF-039, RF-041, RF-043 |
 | P09 | Importar planilla | [importar.html](mockups/importar.html) | RF-014 |
 | P10 | Jornadas | [jornadas.html](mockups/jornadas.html) | RF-015, RF-020 |
@@ -25,7 +25,7 @@ El recorrido de todas las pantallas está descripto en `flujos-mockups.pdf`, que
 | P12 | Pendientes (alertas) | [alertas.html](mockups/alertas.html) | RF-019, RF-027, RF-038, RF-047, RF-048 |
 | P13 | Sanidad (con animales enfermos y análisis) | [sanidad.html](mockups/sanidad.html) | RF-016, RF-017, RF-019, RF-020, RF-038, RF-040 |
 | P14 | Plan sanitario anual | [plan-sanitario.html](mockups/plan-sanitario.html) | RF-018 |
-| P15 | Reproducción | [reproduccion.html](mockups/reproduccion.html) | RF-021 a RF-027 |
+| P15 | Reproducción (con los animales sin identificar y su historial) | [reproduccion.html](mockups/reproduccion.html) | RF-021 a RF-027, RF-052 |
 | P16 | Catálogos | [catalogos.html](mockups/catalogos.html) | RF-035 |
 | P17 | Usuarios y auditoría | [usuarios.html](mockups/usuarios.html) | RF-003, RF-004, RF-050 |
 | P18 | Establecimiento y respaldo | [configuracion.html](mockups/configuracion.html) | RF-036, RF-037 |
@@ -33,7 +33,7 @@ El recorrido de todas las pantallas está descripto en `flujos-mockups.pdf`, que
 
 El menú lateral y la barra superior se arman desde [`mockups/assets/app.js`](mockups/assets/app.js) y los estilos comunes están en [`mockups/assets/estilos.css`](mockups/assets/estilos.css). Los wireframes de abajo se conservan como referencia de la primera versión.
 
-> ✅ **Actualizados con la entrevista** (preguntas 1 a 60). Rodeo de ejemplo de 189 cabezas Aberdeen Angus (92 vacas, 87 terneros al pie; números del cuaderno del productor) con caravanas SENASA; terneros al pie sin caravana ("Cría de …"); sin potreros ni inseminación; temporada de servicio con los 4 toros en grupo; tacto sin meses y período de parición; jornadas de **enfermos**, **análisis** y **venta** (terneros por sexo y pelaje, peso del lote, comprador, precio y cobro); caravana electrónica; reingreso; jornada de **compra**; desparasitaciones con contra qué parásito y rotación de drogas; terneros identificados por pelaje y seña; código del establecimiento (AB123) que se completa solo; plan sanitario real; reporte de **mortalidad y enfermedades de terneros**. Los wireframes de abajo son de la primera versión y no se actualizaron. Por el cuaderno (2026-11-03): mellizos, castración, servicio individual, venta con desbaste/comisión/cuotas, compra con ternero, apartados, corregir madre y alimentación.
+> ✅ **Actualizados con la entrevista** (preguntas 1 a 60). Rodeo de ejemplo de 189 cabezas Aberdeen Angus (92 vacas y 87 terneros de la parición, números del cuaderno del productor): 174 con caravanas SENASA y 15 sin identificar (un solo número, desde el 2026-12-08; antes "Cría de …"); sin potreros ni inseminación; temporada de servicio con los 4 toros en grupo; tacto sin meses y período de parición; jornadas de **enfermos**, **análisis** y **venta** (animales con caravana, peso del lote, comprador, precio y cobro); caravana electrónica; reingreso; jornada de **compra**; desparasitaciones con contra qué parásito y rotación de drogas; código del establecimiento (AB123) que se completa solo; plan sanitario real; reporte de **mortalidad y enfermedades de terneros**. Los wireframes de abajo son de la primera versión y no se actualizaron. Por el cuaderno (2026-11-03): mellizos, castración, servicio individual, venta con desbaste/comisión/cuotas, compra con ternero, apartados, corregir madre y alimentación.
 
 ## Principios de diseño (RNF-003)
 
@@ -299,3 +299,12 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.27 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): fecha general en vacunación y desparasitación; categoría vacunada a medias (RN-023) |
 | 0.28 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): aviso de serie vencida (RN-033); Plan sanitario (P14): el formulario incluye desparasitaciones y análisis |
 | 0.29 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): serie y vencimiento en la desparasitación, con aviso de serie vencida |
+| 0.30 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): columna Plan en la desparasitación |
+| 0.31 | 2026-11-28 | Francisco Garcia Martinez | Nueva jornada (P06): una sola fecha por jornada, sin columna Fecha; opción de cargar otra jornada con los mismos datos |
+| 0.32 | 2026-11-29 | Francisco Garcia Martinez | Nueva jornada (P06): aviso de retiro en la venta, sin bloquearla (RN-009) |
+| 0.33 | 2026-12-02 | Francisco Garcia Martinez | Nuevo animal (P05): ¿nació por inseminación? y observación del toro de la cabaña |
+| 0.34 | 2026-12-08 | Francisco Garcia Martinez | Animales sin identificar (RN-034): P02, P05 (alta de varios), P06, P07 y P15; sin "Cría de" ni "por la madre" en los HTML |
+| 0.35 | 2026-12-08 | Francisco Garcia Martinez | Ejemplo más realista: 15 sin identificar (la minoría) y 174 con caravana, con terneros y terneras caravaneados en el stock |
+| 0.36 | 2026-12-08 | Francisco Garcia Martinez | Caravanas de número y electrónicas: P05 con un solo campo que reconoce el tipo y "+ Agregar la otra caravana"; P04 con agregar caravana electrónica; P03 con agregar caravanas electrónicas a varios (RF-053); compra (P06) con columna "Electrónica (si tiene)" |
+| 0.37 | 2026-12-08 | Francisco Garcia Martinez | P05: elegir qué caravana tiene y escribir solo el número del animal (el código del establecimiento viene de Configuración); P18 (Configuración): cambiar el código no modifica las caravanas cargadas |
+| 0.38 | 2026-12-08 | Francisco Garcia Martinez | P05 sin alta de varios animales; P03 sin agregar caravanas electrónicas a varios; textos de destete y venta (P06) actualizados |

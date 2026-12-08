@@ -40,6 +40,7 @@
         <table class="tabla">
           <tbody>
             <tr><td><strong>caravana</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">AB123 B081</td></tr>
+            <tr><td>electronica</td><td class="mono">032000012345678</td></tr>
             <tr><td><strong>sexo</strong> <span style="color:var(--rojo)">*</span></td><td>H o M</td></tr>
             <tr><td><strong>categoria</strong> <span style="color:var(--rojo)">*</span></td><td>Vaca</td></tr>
             <tr><td>nacimiento o edad</td><td>14/08/2021 · 5</td></tr>
@@ -47,7 +48,7 @@
             <tr><td>madre</td><td class="mono">CD456 A033</td></tr>
           </tbody>
         </table>
-        <p class="chico mt">La caravana es obligatoria salvo en los terneros al pie: para ellos alcanza con la caravana de la madre.</p>
+        <p class="chico mt">La caravana es obligatoria: los animales sin caravana (como los terneros al pie) no van en la planilla. Después de importar, cargá cuántos son en <a href="reproduccion.html#sin-identificar">Sin identificar</a>.</p>
         <a class="btn btn-bloque mt" href="#"><i data-ico="descargar"></i> Descargar planilla modelo</a>
       </div>
     </div>
@@ -56,17 +57,17 @@
   <!-- Paso 2 -->
   <div class="tab-panel activo" id="i-revisar">
     <div class="grilla g-3">
-      <div class="card kpi"><div class="etiqueta">Filas leídas</div><div class="valor">189</div><div class="detalle">rodeo_los_alamos.xlsx</div></div>
-      <div class="card kpi"><div class="etiqueta">Listas para importar</div><div class="valor" style="color:var(--verde)">185</div><div class="detalle">sin problemas</div></div>
+      <div class="card kpi"><div class="etiqueta">Filas leídas</div><div class="valor">174</div><div class="detalle">rodeo_los_alamos.xlsx</div></div>
+      <div class="card kpi"><div class="etiqueta">Listas para importar</div><div class="valor" style="color:var(--verde)">170</div><div class="detalle">sin problemas</div></div>
       <div class="card kpi"><div class="etiqueta">Con errores</div><div class="valor" style="color:var(--rojo)">4</div><div class="detalle">no se van a importar</div></div>
     </div>
 
     <div class="aviso warn mt"><i data-ico="aviso"></i>
-      <div>Hay <strong>4 filas con errores</strong>. Podés corregirlas en la planilla y volver a subirla, o importar ahora las 185 correctas y cargar las otras a mano.</div>
+      <div>Hay <strong>4 filas con errores</strong>. Podés corregirlas en la planilla y volver a subirla, o importar ahora las 170 correctas y cargar las otras a mano.</div>
     </div>
 
     <div class="tabs mt" style="margin-bottom:.75rem">
-      <a href="#" class="activo">Con errores (4)</a><a href="#">Todas (189)</a>
+      <a href="#" class="activo">Con errores (4)</a><a href="#">Todas (174)</a>
     </div>
 
     <div class="tabla-wrap responsive">
@@ -75,15 +76,15 @@
         <tbody>
           <tr class="error"><td data-label="Fila" class="num">14</td><td data-label="Caravana" class="mono">AB123 B094</td><td data-label="Sexo">H</td><td data-label="Categoría">Vaca</td><td data-label="Madre">—</td><td data-label="Problema"><strong>Caravana repetida</strong> (también en la fila 57)</td></tr>
           <tr class="error"><td data-label="Fila" class="num">31</td><td data-label="Caravana" class="mono">AB12 B1O2</td><td data-label="Sexo">H</td><td data-label="Categoría">Vaca</td><td data-label="Madre">—</td><td data-label="Problema"><strong>Caravana con formato no válido</strong>: 2 letras, 3 números, 1 letra y 3 números</td></tr>
-          <tr class="error"><td data-label="Fila" class="num">62</td><td data-label="Caravana" class="mono">—</td><td data-label="Sexo">M</td><td data-label="Categoría">Novillito</td><td data-label="Madre">—</td><td data-label="Problema"><strong>Falta la caravana</strong> (solo los terneros al pie pueden no tenerla)</td></tr>
-          <tr class="error"><td data-label="Fila" class="num">88</td><td data-label="Caravana" class="mono">—</td><td data-label="Sexo">H</td><td data-label="Categoría">Ternera</td><td data-label="Madre" class="mono">AB123 B990</td><td data-label="Problema"><strong>La madre no está en la planilla</strong></td></tr>
+          <tr class="error"><td data-label="Fila" class="num">62</td><td data-label="Caravana" class="mono">—</td><td data-label="Sexo">M</td><td data-label="Categoría">Novillito</td><td data-label="Madre">—</td><td data-label="Problema"><strong>Falta la caravana</strong>: un animal sin caravana no va en la planilla, se cuenta en los sin identificar</td></tr>
+          <tr class="error"><td data-label="Fila" class="num">88</td><td data-label="Caravana" class="mono">AB123 C041</td><td data-label="Sexo">H</td><td data-label="Categoría">Vaquillona</td><td data-label="Madre" class="mono">AB123 B990</td><td data-label="Problema"><strong>La madre no está en la planilla</strong></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="form-pie">
       <button class="btn" type="button" onclick="MiHacienda.activarTab(document.querySelector('[data-tab=i-subir]'))">Subir otra planilla</button>
-      <button class="btn btn-primario btn-grande" type="button" onclick="MiHacienda.activarTab(document.querySelector('[data-tab=i-listo]'))">IMPORTAR 185 ANIMALES</button>
+      <button class="btn btn-primario btn-grande" type="button" onclick="MiHacienda.activarTab(document.querySelector('[data-tab=i-listo]'))">IMPORTAR 170 ANIMALES</button>
     </div>
   </div>
 
@@ -91,8 +92,8 @@
   <div class="tab-panel" id="i-listo">
     <div class="card" style="text-align:center;padding:3rem 1.5rem;max-width:640px;margin:0 auto">
       <div style="font-size:3rem">✅</div>
-      <h1>Se importaron 185 animales</h1>
-      <p>Las 4 filas con errores no se cargaron. Podés descargarlas para corregirlas.</p>
+      <h1>Se importaron 170 animales</h1>
+      <p>Las 4 filas con errores no se cargaron. Podés descargarlas para corregirlas. Si tenés animales sin caravana, cargá cuántos son en <a href="reproduccion.html#sin-identificar">Sin identificar</a>.</p>
       <div class="acciones" style="justify-content:center;margin-top:1.5rem">
         <a class="btn" href="#"><i data-ico="descargar"></i> Descargar filas con error</a>
         <a class="btn btn-primario" href="animales.html">Ver animales</a>
