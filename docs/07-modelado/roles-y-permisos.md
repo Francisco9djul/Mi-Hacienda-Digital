@@ -40,6 +40,7 @@
 | Pendientes | RF-048 | L | L | L |
 | Finalizar un animal en tratamiento | RF-038, RN-029 | M | M, solo "se recuperó" | — |
 | Anular registros y jornadas | RF-049 | B | — | — |
+| Anular el alta de un animal o deshacer una baja | RF-049, RN-037 | B | — | — |
 | Recordatorios de revisión | RF-044 | CLMB | CLM | L |
 | Animales apartados | RF-045 | CLMB | CLM | L |
 | Alimentación y reservas | RF-046 | CLMB | CLM | L |
@@ -81,3 +82,4 @@
 | 0.15 | 2026-12-08 | Francisco Garcia Martinez | Animales sin identificar (RF-052): todos los ven; solo el administrador corrige la cantidad |
 | 0.16 | 2026-12-08 | Francisco Garcia Martinez | Agregar caravanas electrónicas a varios animales (RF-053): administrador y peón |
 | 0.17 | 2026-12-08 | Francisco Garcia Martinez | Se quita RF-053 |
+| 0.18 | 2026-12-09 | Francisco Garcia Martinez | Anular el alta y deshacer una baja: solo el Administrador (RN-037) |

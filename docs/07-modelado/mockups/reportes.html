@@ -44,8 +44,7 @@
         <div class="barras-h" style="margin-top:1rem">
           <div class="fila"><span>Vacas</span><div class="pista"><div class="relleno" style="width:100%"></div></div><span class="num">92</span></div>
           <div class="fila"><span>Vaquillonas</span><div class="pista"><div class="relleno" style="width:5%"></div></div><span class="num">5</span></div>
-          <div class="fila"><span>Terneros</span><div class="pista"><div class="relleno tierra" style="width:41%"></div></div><span class="num">38</span></div>
-          <div class="fila"><span>Terneras</span><div class="pista"><div class="relleno tierra" style="width:37%"></div></div><span class="num">34</span></div>
+          <div class="fila"><span>Terneros</span><div class="pista"><div class="relleno tierra" style="width:78%"></div></div><span class="num">72</span></div>
           <div class="fila"><span>Novillitos</span><div class="pista"><div class="relleno amarillo" style="width:1%"></div></div><span class="num">1</span></div>
           <div class="fila"><span>Toros</span><div class="pista"><div class="relleno amarillo" style="width:4%"></div></div><span class="num">4</span></div>
           <div class="fila"><span><a href="reproduccion.html#sin-identificar">Sin identificar</a></span><div class="pista"><div class="relleno tierra" style="width:16%"></div></div><span class="num">15</span></div>
@@ -239,13 +238,13 @@
       <h2>Detalle</h2>
       <div class="tabla-wrap responsive" style="margin-top:1rem">
         <table class="tabla">
-          <thead><tr><th>Fecha</th><th>Caravana</th><th>Categoría</th><th>Motivo</th><th class="num">Peso</th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Caravana</th><th>Categoría</th><th>Motivo</th><th class="num">Peso</th><th class="sin-label"></th></tr></thead>
           <tbody>
-            <tr><td data-label="Fecha">05/10/2026</td><td data-label="Caravana" class="mono">EF789 A044</td><td data-label="Categoría">Vaca (apartada)</td><td data-label="Motivo"><span class="badge">Venta</span></td><td data-label="Peso" class="num">410 kg <small>(prom.)</small></td></tr>
-            <tr><td data-label="Fecha">02/09/2026</td><td data-label="Caravana">Sin identificar</td><td data-label="Categoría">Ternero (dato del caso)</td><td data-label="Motivo"><span class="badge danger">Muerte — Diarrea</span></td><td data-label="Peso" class="num">—</td></tr>
-            <tr><td data-label="Fecha">10/07/2026</td><td data-label="Caravana" class="mono">AB123 A120</td><td data-label="Categoría">Novillito</td><td data-label="Motivo"><span class="badge info">Traslado a otro campo</span></td><td data-label="Peso" class="num">—</td></tr>
-            <tr><td data-label="Fecha">25/04/2026</td><td data-label="Caravana" class="mono">AB123 C033</td><td data-label="Categoría">Ternero</td><td data-label="Motivo"><span class="badge">Venta</span></td><td data-label="Peso" class="num">189 kg <small>(prom.)</small></td></tr>
-            <tr><td data-label="Fecha">04/04/2026</td><td data-label="Caravana" class="mono">EF789 A050</td><td data-label="Categoría">Vaca</td><td data-label="Motivo"><span class="badge danger">Muerte — No se sabe</span></td><td data-label="Peso" class="num">—</td></tr>
+            <tr><td data-label="Fecha">05/10/2026</td><td data-label="Caravana" class="mono">EF789 A044</td><td data-label="Categoría">Vaca (apartada)</td><td data-label="Motivo"><span class="badge">Venta</span></td><td data-label="Peso" class="num">410 kg <small>(prom.)</small></td><td class="sin-label"><button class="btn-link btn" type="button" data-abrir="modal-deshacer-baja">Deshacer</button></td></tr>
+            <tr><td data-label="Fecha">02/09/2026</td><td data-label="Caravana">Sin identificar</td><td data-label="Categoría">Ternero (dato del caso)</td><td data-label="Motivo"><span class="badge danger">Muerte — Diarrea</span></td><td data-label="Peso" class="num">—</td><td class="sin-label"></td></tr>
+            <tr><td data-label="Fecha">10/07/2026</td><td data-label="Caravana" class="mono">AB123 A120</td><td data-label="Categoría">Novillito</td><td data-label="Motivo"><span class="badge info">Traslado a otro campo</span></td><td data-label="Peso" class="num">—</td><td class="sin-label"><button class="btn-link btn" type="button" data-abrir="modal-deshacer-baja">Deshacer</button></td></tr>
+            <tr><td data-label="Fecha">25/04/2026</td><td data-label="Caravana" class="mono">AB123 C033</td><td data-label="Categoría">Ternero</td><td data-label="Motivo"><span class="badge">Venta</span></td><td data-label="Peso" class="num">189 kg <small>(prom.)</small></td><td class="sin-label"><button class="btn-link btn" type="button" data-abrir="modal-deshacer-baja">Deshacer</button></td></tr>
+            <tr><td data-label="Fecha">04/04/2026</td><td data-label="Caravana" class="mono">EF789 A050</td><td data-label="Categoría">Vaca</td><td data-label="Motivo"><span class="badge danger">Muerte — No se sabe</span></td><td data-label="Peso" class="num">—</td><td class="sin-label"><button class="btn-link btn" type="button" data-abrir="modal-deshacer-baja">Deshacer</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -264,7 +263,7 @@
           <tr><td data-label="Vacuna">Aftosa (mar – abr)</td><td data-label="A quién">Todas las categorías</td><td data-label="Debían" class="num">147</td><td data-label="Vacunados" class="num">147</td><td data-label="Pendientes" class="num">0</td><td data-label="Cobertura"><div class="progreso"><div style="width:100%"></div></div> <small>100 %</small></td></tr>
           <tr><td data-label="Vacuna">Rotatec 1.ª y 2.ª (mar – may)</td><td data-label="A quién">Vacas preñadas</td><td data-label="Debían" class="num">90</td><td data-label="Vacunados" class="num">90</td><td data-label="Pendientes" class="num">0</td><td data-label="Cobertura"><div class="progreso"><div style="width:100%"></div></div> <small>100 %</small></td></tr>
           <tr><td data-label="Vacuna"><strong>Carbunclo (sep – nov)</strong> · obligatoria</td><td data-label="A quién">Vacas, toros, vaquillonas, novillitos ≥ 8 m</td><td data-label="Debían" class="num">102</td><td data-label="Vacunados" class="num">95</td><td data-label="Pendientes" class="num" style="color:var(--rojo);font-weight:800">7 <small style="font-weight:400">(1 sin identificar)</small></td><td data-label="Cobertura"><div class="progreso"><div style="width:93%"></div></div> <small>93 % · vence 30/11</small></td></tr>
-          <tr><td data-label="Vacuna">Mancha-gangrena-enterotoxemia 1.ª (oct – nov)</td><td data-label="A quién">Terneros</td><td data-label="Debían" class="num">87</td><td data-label="Vacunados" class="num">0</td><td data-label="Pendientes" class="num" style="color:var(--amarillo);font-weight:800">87</td><td data-label="Cobertura"><div class="progreso"><div style="width:0"></div></div> <small>0 % · ventana abierta</small></td></tr>
+          <tr><td data-label="Vacuna">Mancha-gangrena-enterotoxemia 1.ª (oct – nov)</td><td data-label="A quién">Terneros y terneras</td><td data-label="Debían" class="num">72</td><td data-label="Vacunados" class="num">0</td><td data-label="Pendientes" class="num" style="color:var(--amarillo);font-weight:800">72</td><td data-label="Cobertura"><div class="progreso"><div style="width:0"></div></div> <small>0 % · ventana abierta</small></td></tr>
           <tr><td data-label="Vacuna"><strong>Brucelosis (dic – ene)</strong> · obligatoria</td><td data-label="A quién">Terneras de 3 a 8 meses</td><td data-label="Debían" class="num">—</td><td data-label="Vacunados" class="num">—</td><td data-label="Pendientes" class="num">—</td><td data-label="Cobertura"><small>Empieza el 01/12</small></td></tr>
         </tbody>
       </table>
@@ -272,6 +271,19 @@
   </div>
 
 </main>
+
+<!-- Modal: deshacer una baja (RN-037, solo Administrador) -->
+<div class="modal-fondo" id="modal-deshacer-baja">
+  <div class="modal" role="dialog" style="max-width:520px">
+    <div class="modal-cab"><h2>Deshacer la baja</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <p><strong class="mono">AB123 C033</strong> · Venta del 25/04/2026</p>
+      <p class="chico">Para una baja mal hecha (otro animal, motivo o fecha equivocados). El animal vuelve a activo y la baja queda anulada en su historial. Como era una venta, también se anula su registro en la jornada de venta. Si el animal volvió de otro de tus campos, no deshagas la baja: registrá el reingreso.</p>
+      <div class="campo"><label>Motivo <span class="req">*</span></label><textarea class="input" placeholder="Ej.: Se dio de baja a la vaca equivocada"></textarea></div>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-peligro-lleno" data-guardar="Baja deshecha">Deshacer la baja</button></div>
+  </div>
+</div>
 
 </body>
 </html>

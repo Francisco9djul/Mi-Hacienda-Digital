@@ -115,6 +115,7 @@ Orden sugerido para lo que falta (unas 4 preguntas, sobre todo mostrar los mocku
 62. ✅ ¿Te serviría ver cuántos días de retiro le quedan a cada animal después de un tratamiento, una desparasitación o una vacuna, y que te avise si lo querés vender antes de que termine? *(RN-009; consultada por mensaje el 2026-11-29)*
 63. ⏳ Si en el sistema llevás un **solo número de animales sin caravana** (que sube con cada parto y baja cada vez que das de alta a un animal caravaneado), ¿te sirve? ¿Sabés siempre cuántas cabezas tenés en total para corregirlo? *(valida RN-034 y RF-052, decisión del alumno del 2026-12-08)*
 64. ⏳ Cuando le ponés a un animal la caravana de número y el chip juntos (el binomio), ¿tienen el mismo número o son distintos? ¿El chip trae impresos sus 15 números? *(valida RN-013 y el formato electrónico; decisión del alumno del 2026-12-08)*
+65. ⏳ ¿Están bien estas edades para cada categoría? Ternero hasta 12 meses (con el diente de leche se le estima 1 año); vaquillona de 6 meses a 3 años; vaca desde los 2 años; novillito hasta 24 meses; novillo de más de 24 meses; torito de 12 a 24 meses; toro desde los 24 meses. ¿Está bien que a los 12 meses la ternera pase sola a vaquillona y el ternero sin castrar, a torito? *(valida RN-006 y RN-036)*
 
 ---
 
@@ -216,7 +217,7 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | La cría se caravanea al nacer | RF-024, RN-005 | No: al destete, que muchas veces coincide con la venta | No | La cría se da de alta sin caravana. La caravana se carga en el destete o en la venta. |
 | Destete como evento aparte | RF-026 | Desteta en dos tandas (marzo y mayo), al vender | Parcial | Nueva **jornada de venta**: da de baja, registra el peso y, si son terneros al pie, también el destete y la caravana (nueva RN-014). |
 | Categorías (RN-006) | RN-006 | No maneja una regla fija | No aplica | La regla sigue siendo una propuesta del alumno; el sistema solo **sugiere** y el productor decide. |
-| Castración | RN-006, `ANIMAL.castrado` | Al mes de nacer; puede dejar alguno para toro | Sí | Por el cuaderno (2026-11-03), la castración pasó a registrarse en una jornada propia. Antes: los terneros machos se tomaban como castrados por defecto. Se marca como entero el que queda para toro. |
+| Castración | RN-006, `ANIMAL.castrado` | Al mes de nacer; puede dejar alguno para toro | Sí | Por el cuaderno (2026-11-03), la castración pasó a registrarse en una jornada propia. Antes: los terneros machos se tomaban como castrados por defecto. Se marca como entero el que queda para toro. **2026-12-08:** se quita `ANIMAL.castrado`; la castración sale de la categoría (novillito y novillo castrados, toro entero). |
 | Pesadas | RF-012 | Pesa en la venta | Parcial | El peso se carga en la venta. RF-012 sigue como Should. |
 | Genealogía | RF-013 | A veces anota madre y padre, a veces no | Sí | Madre y padre siguen siendo opcionales. |
 | Causa de muerte | RF-007 | La registra si la conoce | Sí | La causa sigue siendo opcional. |
@@ -332,3 +333,9 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | 0.28 | 2026-12-08 | Francisco Garcia Martinez | Nueva pregunta 64 (binomio y formato de la caravana electrónica); fila de la caravana SENASA visual actualizada |
 | 0.29 | 2026-12-08 | Francisco Garcia Martinez | Fila de la caravana SENASA visual: se elige el tipo de caravana |
 | 0.30 | 2026-12-08 | Francisco Garcia Martinez | Fila de la caravana SENASA visual: sin RF-053 |
+| 0.31 | 2026-12-08 | Francisco Garcia Martinez | Castración: se quita el dato "castrado" del animal, sale de la categoría |
+| 0.32 | 2026-12-08 | Francisco Garcia Martinez | Nueva pregunta 65: edades de cada categoría (RN-036) |
+| 0.33 | 2026-12-09 | Francisco Garcia Martinez | Pregunta 65: diente de leche de ternero (1 año) |
+| 0.34 | 2026-12-09 | Francisco Garcia Martinez | Pregunta 65: torito y toro |
+| 0.35 | 2026-12-09 | Francisco Garcia Martinez | Pregunta 65: paso automático a vaquillona o torito a los 12 meses |
+| 0.36 | 2026-12-09 | Francisco Garcia Martinez | Pregunta 65: toro desde los 24 meses |

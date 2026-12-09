@@ -85,11 +85,11 @@
         <div class="campo">
           <label>Además, animales sin identificar</label>
           <input class="input" type="number" min="0" max="15" value="0">
-          <span class="ayuda">Terneros al pie u otros sin caravana que también pasaron por la manga (hay 15). Quedan en la jornada, no en una ficha, y cuentan aparte en la cobertura.</span>
+          <span class="ayuda">Animales sin caravana que también pasaron por la manga (hay 15). Quedan en la jornada, no en una ficha, y cuentan aparte en la cobertura.</span>
         </div>
         <div class="campo completo">
-          <label><input type="checkbox"> No cuenta para el plan</label>
-          <span class="ayuda">Marcalo solo si es una aplicación extra (por ejemplo, por un brote). Si no, aunque la des antes o después de los meses del plan, cuenta para esta campaña y no te vuelve a aparecer como pendiente.</span>
+          <label><input type="checkbox"> Es una vacuna extra, por ejemplo por un brote (no cuenta para el plan)</label>
+          <span class="ayuda">Queda anotada, pero no reemplaza la vacuna del plan: te va a seguir avisando cuando toque. Si no la marcás, cuenta como la vacuna del plan aunque la des antes o después de los meses previstos.</span>
         </div>
       </div>
 
@@ -134,8 +134,7 @@
                 <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Vaquillonas</td><td data-label="Animales" class="num">5</td><td data-label="Plan"><span class="badge">Última: 14/04/2026</span></td></tr>
                 <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Novillitos</td><td data-label="Animales" class="num">1</td><td data-label="Plan"><span class="badge">Última: 14/04/2026</span></td></tr>
                 <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Toros</td><td data-label="Animales" class="num">4</td><td data-label="Plan"><span class="badge">Última: 14/04/2026</span></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Terneros</td><td data-label="Animales" class="num">38</td><td data-label="Plan"><span class="badge">Nunca</span></td></tr>
-                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Terneras</td><td data-label="Animales" class="num">34</td><td data-label="Plan"><span class="badge">Nunca</span></td></tr>
+                <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Categoría">Terneros</td><td data-label="Animales" class="num">72</td><td data-label="Plan"><span class="badge">Nunca</span></td></tr>
               </tbody>
               <tfoot><tr><td></td><td>Total</td><td class="num"><strong>174</strong></td><td></td></tr></tfoot>
             </table>
@@ -145,7 +144,7 @@
         <div class="campo">
           <label>Además, animales sin identificar</label>
           <input class="input" type="number" min="0" max="15" value="15">
-          <span class="ayuda">Terneros al pie u otros sin caravana que también desparasitaste (hay 15). Quedan en la jornada, no en una ficha.</span>
+          <span class="ayuda">Animales sin caravana que también desparasitaste (hay 15). Quedan en la jornada, no en una ficha.</span>
         </div>
         <div class="completo aviso warn"><i data-ico="aviso"></i><div>Este producto tiene <strong>35 días de retiro</strong>. Los animales quedan <strong>no aptos para venta ni faena hasta el 14/11/2026</strong>.</div></div>
         <div class="completo aviso info"><i data-ico="info"></i><div>¿Querés tratar a un animal enfermo? Cargalo desde su ficha o desde <a href="sanidad.html">Sanidad → Animal enfermo</a>, con su tratamiento.</div></div>
@@ -169,7 +168,7 @@
       <!-- Servicio -->
       <div class="form-grid campos-tipo oculto" data-para="servicio">
         <div class="campo"><label>Temporada</label><input class="input" value="2026-2027"></div>
-        <div class="campo"><span class="label">Método</span><div class="opciones"><label><input type="radio" checked disabled> Monta natural (toros en grupo)</label></div></div>
+        <div class="campo"><span class="label">Método</span><div class="opciones"><label><input type="radio" checked disabled> Servicio natural (toros en grupo)</label></div></div>
         <div class="campo"><label>Entran los toros <span class="req">*</span></label><input class="input" type="date" value="2026-08-27"></div>
         <div class="campo"><label>Salen los toros</label><input class="input" type="date" value="2027-01-11"><span class="ayuda">Se puede completar después.</span></div>
         <div class="campo completo"><span class="label">Toros del grupo (opcional)</span>
@@ -180,8 +179,8 @@
       <!-- Castración -->
       <div class="form-grid campos-tipo oculto" data-para="castrar">
         <div class="campo"><label>Fecha <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"></div>
-        <div class="campo"><label>Terneros castrados <span class="req">*</span></label><input class="input" value="2"><span class="ayuda">Terneros al pie, sin identificar.</span></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>Los terneros al pie no tienen caravana: la castración queda en la jornada como cantidad ("2 terneros sin identificar") y no cambia ninguna ficha. Cuando los des de alta, marcás si están castrados.</div></div>
+        <div class="campo"><label>Terneros castrados <span class="req">*</span></label><input class="input" value="2"><span class="ayuda">Los que todavía no tienen caravana.</span></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>Sin caravana no hay ficha: la castración queda en la jornada como cantidad ("2 terneros sin identificar") y no cambia ninguna ficha. Cuando los caravanees, los das de alta como novillitos.</div></div>
       </div>
 
       <!-- Alimentación -->
@@ -233,7 +232,7 @@
         <div class="campo"><label>Total</label><input class="input" value="$ 30.000.000" disabled></div>
         <div class="campo"><label>Forma de pago</label><select class="input"><option selected>Cheque</option><option>Transferencia</option><option>Efectivo</option></select></div>
         <div class="campo"><label>Fecha de pago</label><input class="input" type="date" value="2026-04-17"></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>En el paso 2 cargás la caravana de cada animal (con el código de su campo de origen), la caravana electrónica si la tiene, la categoría y la edad aproximada. Todos quedan con origen <strong>Comprado</strong>.</div></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>En el paso 2 cargás la caravana de cada animal (con el código de su campo de origen), la caravana electrónica si la tiene, la categoría y la edad (aproximada, por los dientes o con la fecha). Todos quedan con origen <strong>Comprado</strong>.</div></div>
       </div>
 
       <!-- Pesar -->
@@ -271,7 +270,7 @@
 
       <div id="modo-filtro" class="oculto">
         <div class="form-grid">
-          <div class="campo"><label>Categoría</label><select class="input"><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Terneras</option><option>Novillitos</option><option>Toros</option></select></div>
+          <div class="campo"><label>Categoría</label><select class="input"><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Novillitos</option><option>Toritos</option><option>Toros</option></select></div>
           <div class="campo"><label>Sexo</label><select class="input"><option>Todos</option><option>Hembras</option><option>Machos</option></select></div>
         </div>
         <div class="aviso info mt"><i data-ico="info"></i><div><strong>92 animales</strong> cumplen el filtro. Podés destildar los que no pasaron por la manga.</div></div>
@@ -341,7 +340,7 @@
         </div>
         <template data-fila-faltante>
           <tr>
-            <td data-label="Categoría"><select class="input input-chico" aria-label="Categoría"><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option></select></td>
+            <td data-label="Categoría"><select class="input input-chico" aria-label="Categoría"><option>Vacas</option><option>Toritos</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option></select></td>
             <td data-label="Pelaje"><select class="input input-chico" aria-label="Pelaje"><option>No sé</option><option>Negro</option><option>Colorado</option></select></td>
             <td data-label="Observación"><input class="input input-chico" style="min-width:15rem" placeholder="Ej: La que estaba renga" aria-label="Observación"></td>
             <td data-label="Cantidad" class="num"><input class="input input-chico" inputmode="numeric" value="1" style="max-width:6rem" aria-label="Cantidad"></td>
@@ -356,7 +355,7 @@
     <!-- Castración: terneros sin identificar (RN-034) -->
     <section class="card lista-tipo oculto" data-para="castrar">
       <div class="card-titulo"><h3>2 terneros sin identificar castrados</h3></div>
-      <p>Queda en la jornada como cantidad. No cambia ninguna ficha ni el número de animales sin identificar (15). Cuando los caravanees y los des de alta, marcás que están castrados.</p>
+      <p>Queda en la jornada como cantidad. No cambia ninguna ficha ni el número de animales sin identificar (15). Cuando los caravanees, los das de alta como novillitos.</p>
     </section>
 
     <!-- Alimentación: confirmación -->
@@ -393,7 +392,7 @@
           </div>
           <div class="form-grid mt">
             <div class="campo" data-modo-campos="caravana"><label>Caravana <span class="req">*</span></label><input class="input mono" placeholder="Ej: AB123 B081" aria-label="Caravana" data-enfermo-caravana><span class="ayuda oculto" data-enfermo-aviso></span></div>
-            <div class="campo oculto" data-modo-campos="sin"><label>Categoría <span class="req">*</span></label><select class="input" aria-label="Categoría" data-enfermo-categoria><option value="">Elegí</option><option>Vacas</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option>Terneros al pie</option></select></div>
+            <div class="campo oculto" data-modo-campos="sin"><label>Categoría <span class="req">*</span></label><select class="input" aria-label="Categoría" data-enfermo-categoria><option value="">Elegí</option><option>Vacas</option><option>Toritos</option><option>Toros</option><option>Vaquillonas</option><option>Novillitos</option><option>Terneros</option></select></div>
             <div class="campo oculto" data-modo-campos="sin"><label>Pelaje</label><select class="input" aria-label="Pelaje"><option>No sé</option><option>Negro</option><option>Colorado</option></select></div>
             <div class="campo completo oculto" data-modo-campos="sin"><label>Observación (opcional)</label><input class="input" placeholder="Ej: Estaba rengo" aria-label="Observación"></div>
             <div class="completo aviso info oculto" data-modo-campos="sin"><i data-ico="info"></i><div>Queda en el historial de enfermedades, pero no en la ficha de ningún animal, y no se puede identificar después. Si le das un producto con retiro, no podemos controlarlo.</div></div>
@@ -408,14 +407,15 @@
       <div class="card-titulo"><h3>Animales comprados</h3></div>
       <div class="tabla-wrap responsive">
         <table class="tabla">
-          <thead><tr><th>Caravana de número</th><th>Electrónica (si tiene)</th><th>Categoría</th><th>Edad aprox.</th><th>Pelaje</th><th>Ternero al pie</th></tr></thead>
+          <thead><tr><th>Caravana de número</th><th>Electrónica (si tiene)</th><th>Categoría *</th><th>Edad *</th><th>Pelaje *</th><th>Ternero al pie</th></tr></thead>
           <tbody>
-            <tr><td data-label="Caravana"><input class="input input-chico mono" value="JK567 A118" style="min-width:9rem"></td><td data-label="Electrónica"><input class="input input-chico mono" value="032000123456789" style="min-width:11rem"></td><td data-label="Categoría"><select class="input input-chico"><option selected>Vaca</option><option>Vaquillona</option><option>Toro</option></select></td><td data-label="Edad"><input class="input input-chico" value="4 años"></td><td data-label="Pelaje"><select class="input input-chico"><option>Negro</option><option>Colorado</option></select></td><td data-label="Ternero al pie"><select class="input input-chico"><option>Sin ternero</option><option selected>Macho negro</option><option>Hembra negra</option><option>Macho colorado</option><option>Hembra colorada</option></select></td></tr>
-            <tr><td data-label="Caravana"><input class="input input-chico mono" value="JK567 A124" style="min-width:9rem"></td><td data-label="Electrónica"><input class="input input-chico mono" value="032000123456795" style="min-width:11rem"></td><td data-label="Categoría"><select class="input input-chico"><option selected>Vaca</option><option>Vaquillona</option><option>Toro</option></select></td><td data-label="Edad"><input class="input input-chico" value="3 años"></td><td data-label="Pelaje"><select class="input input-chico"><option>Negro</option><option>Colorado</option></select></td><td data-label="Ternero al pie"><select class="input input-chico"><option>Sin ternero</option><option selected>Macho negro</option><option>Hembra negra</option><option>Macho colorado</option><option>Hembra colorada</option></select></td></tr>
+            <tr><td data-label="Caravana"><input class="input input-chico mono" value="JK567 A118" style="min-width:9rem"></td><td data-label="Electrónica"><input class="input input-chico mono" value="032000123456789" style="min-width:11rem"></td><td data-label="Categoría"><select class="input input-chico"><option selected>Vaca</option><option>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option>Ternero</option></select></td><td data-label="Edad"><div class="fila-inputs"><select class="input input-chico" aria-label="Cómo sabés la edad"><option selected>Aprox.</option><option>Dientes</option><option>Fecha</option></select> <input class="input input-chico" value="4 años" style="max-width:6rem"></div></td><td data-label="Pelaje"><select class="input input-chico"><option>Negro</option><option>Colorado</option></select></td><td data-label="Ternero al pie"><select class="input input-chico"><option>Sin ternero</option><option selected>Macho negro</option><option>Hembra negra</option><option>Macho colorado</option><option>Hembra colorada</option></select></td></tr>
+            <tr><td data-label="Caravana"><input class="input input-chico mono" value="JK567 A124" style="min-width:9rem"></td><td data-label="Electrónica"><input class="input input-chico mono" value="032000123456795" style="min-width:11rem"></td><td data-label="Categoría"><select class="input input-chico"><option selected>Vaca</option><option>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option>Ternero</option></select></td><td data-label="Edad"><div class="fila-inputs"><select class="input input-chico" aria-label="Cómo sabés la edad"><option>Aprox.</option><option selected>Dientes</option><option>Fecha</option></select> <select class="input input-chico"><option>6 dientes</option><option selected>Boca llena</option><option>Rasamiento de pinzas</option></select></div><small>≈ 4 años</small></td><td data-label="Pelaje"><select class="input input-chico"><option>Negro</option><option>Colorado</option></select></td><td data-label="Ternero al pie"><select class="input input-chico"><option>Sin ternero</option><option selected>Macho negro</option><option>Hembra negra</option><option>Macho colorado</option><option>Hembra colorada</option></select></td></tr>
+            <tr class="error"><td data-label="Caravana"><input class="input input-chico mono" value="JK567 A131" style="min-width:9rem"></td><td data-label="Electrónica"><input class="input input-chico mono" placeholder="—" style="min-width:11rem"></td><td data-label="Categoría"><select class="input input-chico"><option>Vaca</option><option selected>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option>Ternero</option></select></td><td data-label="Edad"><div class="fila-inputs"><select class="input input-chico" aria-label="Cómo sabés la edad"><option selected>Aprox.</option><option>Dientes</option><option>Fecha</option></select> <input class="input input-chico con-error" value="6 años" style="max-width:6rem"></div><span class="error-txt" style="display:block;color:var(--rojo);font-weight:600;font-size:.9rem">Con 6 años no puede ser vaquillona (de 6 meses a 3 años). <a href="#">Cambiar a Vaca</a></span></td><td data-label="Pelaje"><select class="input input-chico"><option>Negro</option><option>Colorado</option></select></td><td data-label="Ternero al pie"><select class="input input-chico"><option selected>Sin ternero</option><option>Macho negro</option><option>Hembra negra</option><option>Macho colorado</option><option>Hembra colorada</option></select></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="chico mt">JK567 es el código del campo de origen. El número electrónico se carga a mano (sin lector en la v1.0). Los terneros al pie no se dan de alta: suman a los animales sin identificar (en este ejemplo, +2).</p>
+      <p class="chico mt">JK567 es el código del campo de origen. El número electrónico se carga a mano (sin lector en la v1.0). Los terneros al pie no se dan de alta: suman a los animales sin identificar (en este ejemplo, +2). La edad se carga aproximada, por los dientes o con la fecha, y tiene que coincidir con la categoría: si no coincide, la fila queda en rojo y no deja confirmar la compra (RN-035, RN-036).</p>
     </section>
 
     <!-- Tacto por lote -->
