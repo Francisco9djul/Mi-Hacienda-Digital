@@ -26,7 +26,7 @@
 
   <!-- Paso 1 -->
   <div class="tab-panel" id="i-subir">
-    <div class="grilla g-7-5">
+    <div class="grilla">
       <div class="soltar">
         <i data-ico="importar"></i>
         <strong>Arrastrá la planilla acá</strong>
@@ -36,19 +36,26 @@
       </div>
       <div class="card">
         <h2>¿Cómo tiene que estar la planilla?</h2>
-        <p>Una fila por animal y estas columnas (la primera fila con los títulos):</p>
+        <p>Una fila por animal y estas columnas (la primera fila con los títulos). Las que tienen <span style="color:var(--rojo)">*</span> son obligatorias, igual que al cargar un animal a mano:</p>
         <table class="tabla">
+          <thead><tr><th style="width:18%">Columna</th><th style="width:22%">Ejemplo</th><th>Qué va</th></tr></thead>
           <tbody>
-            <tr><td><strong>caravana</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">AB123 B081</td></tr>
-            <tr><td>electronica</td><td class="mono">032000012345678</td></tr>
-            <tr><td><strong>sexo</strong> <span style="color:var(--rojo)">*</span></td><td>H o M</td></tr>
-            <tr><td><strong>categoria</strong> <span style="color:var(--rojo)">*</span></td><td>Vaca</td></tr>
-            <tr><td>nacimiento o edad</td><td>14/08/2021 · 5</td></tr>
-            <tr><td>pelaje</td><td>Negro</td></tr>
-            <tr><td>madre</td><td class="mono">CD456 A033</td></tr>
+            <tr><td class="mono"><strong>caravana</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">B081 · JK567 A118</td><td>Caravana de número. Hace falta esta o la electrónica (o las dos). Si el animal es del campo, alcanza con el número del animal (1 letra y 3 números): el sistema completa el código del establecimiento (AB123). Si viene de otro campo, va completa: 2 letras, 3 números, 1 letra y 3 números.</td></tr>
+            <tr><td class="mono"><strong>electronica</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">032000012345678</td><td>Caravana electrónica (chip): 15 números. Hace falta esta o la de número.</td></tr>
+            <tr><td class="mono"><strong>categoria</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">Vaca</td><td>Vaca, Vaquillona, Ternero, Torito, Toro, Novillito o Novillo.</td></tr>
+            <tr><td class="mono">sexo</td><td class="mono">H · M</td><td><strong>Obligatorio en los terneros</strong>. En las demás categorías sale de la categoría: podés dejarlo vacío, pero si no coincide (una vaca con M) es un error.</td></tr>
+            <tr><td class="mono"><strong>origen</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">campo</td><td>campo, comprado, otro campo propio u otro. No cambia los animales sin identificar: eso se ajusta después en Sin identificar.</td></tr>
+            <tr><td class="mono"><strong>edad</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">14/08/2021 · 4a 6m · 5 · boca llena</td><td>Una de tres formas: fecha de nacimiento (dd/mm/aaaa); edad aproximada en años, o años y meses (<span class="mono">5</span>, <span class="mono">4a 6m</span>); o los dientes: diente de leche (hasta 1 año), diente de leche, 2 dientes, 4 dientes, 6 dientes, boca llena, rasamiento de pinzas, rasamiento de 1.os medianos, rasamiento de 2.os medianos, rasamiento de extremos o sin dientes. Tiene que coincidir con la categoría, en la edad y en los dientes (por ejemplo, un novillito tiene hasta 24 meses y diente de leche o 2 dientes).</td></tr>
+            <tr><td class="mono"><strong>raza</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">Aberdeen Angus</td><td>Una raza del catálogo. Si no existe, la podés crear al revisar.</td></tr>
+            <tr><td class="mono"><strong>pelaje</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">Negro</td><td>Negro o Colorado.</td></tr>
+            <tr><td class="mono"><strong>nacio_por</strong> <span style="color:var(--rojo)">*</span></td><td class="mono">servicio natural</td><td>servicio natural o inseminacion. Si queda vacío, se toma servicio natural.</td></tr>
+            <tr><td class="mono">madre</td><td class="mono">CD456 A033</td><td>Opcional. Una caravana que esté en la planilla o ya cargada.</td></tr>
+            <tr><td class="mono">padre</td><td class="mono">GH234 A007</td><td>Opcional, solo con servicio natural: un toro del campo.</td></tr>
+            <tr><td class="mono">toro_inseminacion<br>establecimiento_inseminacion<br>observacion_inseminacion</td><td class="mono">Don Ramón 2210<br>Cabaña El Ombú</td><td>Opcionales, solo con inseminación.</td></tr>
+            <tr><td class="mono">observaciones</td><td class="mono">Comprada en el remate</td><td>Opcional, texto libre.</td></tr>
           </tbody>
         </table>
-        <p class="chico mt">La caravana es obligatoria: los animales sin caravana no van en la planilla. Después de importar, cargá cuántos son en <a href="reproduccion.html#sin-identificar">Sin identificar</a>.</p>
+        <p class="chico mt">Una fila con un error no se importa y te mostramos el motivo; las demás sí. Los animales sin caravana no van en la planilla. Después de importar, cargá cuántos son en <a href="reproduccion.html#sin-identificar">Sin identificar</a>.</p>
         <a class="btn btn-bloque mt" href="#"><i data-ico="descargar"></i> Descargar planilla modelo</a>
       </div>
     </div>
@@ -72,12 +79,12 @@
 
     <div class="tabla-wrap responsive">
       <table class="tabla">
-        <thead><tr><th class="num">Fila</th><th>Caravana</th><th>Sexo</th><th>Categoría</th><th>Madre</th><th>Problema</th></tr></thead>
+        <thead><tr><th class="num">Fila</th><th>Caravana</th><th>Sexo</th><th>Categoría</th><th>Edad</th><th>Problema</th></tr></thead>
         <tbody>
-          <tr class="error"><td data-label="Fila" class="num">14</td><td data-label="Caravana" class="mono">AB123 B094</td><td data-label="Sexo">H</td><td data-label="Categoría">Vaca</td><td data-label="Madre">—</td><td data-label="Problema"><strong>Caravana repetida</strong> (también en la fila 57)</td></tr>
-          <tr class="error"><td data-label="Fila" class="num">31</td><td data-label="Caravana" class="mono">AB12 B1O2</td><td data-label="Sexo">H</td><td data-label="Categoría">Vaca</td><td data-label="Madre">—</td><td data-label="Problema"><strong>Caravana con formato no válido</strong>: 2 letras, 3 números, 1 letra y 3 números</td></tr>
-          <tr class="error"><td data-label="Fila" class="num">62</td><td data-label="Caravana" class="mono">—</td><td data-label="Sexo">M</td><td data-label="Categoría">Novillito</td><td data-label="Madre">—</td><td data-label="Problema"><strong>Falta la caravana</strong>: un animal sin caravana no va en la planilla, se cuenta en los sin identificar</td></tr>
-          <tr class="error"><td data-label="Fila" class="num">88</td><td data-label="Caravana" class="mono">AB123 C041</td><td data-label="Sexo">H</td><td data-label="Categoría">Vaquillona</td><td data-label="Madre" class="mono">AB123 B990</td><td data-label="Problema"><strong>La madre no está en la planilla</strong></td></tr>
+          <tr class="error"><td data-label="Fila" class="num">14</td><td data-label="Caravana" class="mono">AB123 B094</td><td data-label="Sexo">—</td><td data-label="Categoría">Vaca</td><td data-label="Edad">boca llena</td><td data-label="Problema"><strong>Caravana repetida</strong> (también en la fila 57)</td></tr>
+          <tr class="error"><td data-label="Fila" class="num">31</td><td data-label="Caravana" class="mono">AB123 C052</td><td data-label="Sexo">—</td><td data-label="Categoría">Vaquillona</td><td data-label="Edad">6</td><td data-label="Problema"><strong>La edad no coincide con la categoría</strong>: con 6 años no puede ser vaquillona (de 6 meses a 3 años)</td></tr>
+          <tr class="error"><td data-label="Fila" class="num">62</td><td data-label="Caravana" class="mono">—</td><td data-label="Sexo">—</td><td data-label="Categoría">Novillito</td><td data-label="Edad">1a 6m</td><td data-label="Problema"><strong>Falta la caravana</strong>: tiene que tener la de número o la electrónica. Un animal sin caravana no va en la planilla: se cuenta en los sin identificar</td></tr>
+          <tr class="error"><td data-label="Fila" class="num">88</td><td data-label="Caravana" class="mono">C041</td><td data-label="Sexo">—</td><td data-label="Categoría">Ternero</td><td data-label="Edad">10/03/2026</td><td data-label="Problema"><strong>Faltan datos obligatorios</strong>: el sexo (en los terneros) y el pelaje</td></tr>
         </tbody>
       </table>
     </div>

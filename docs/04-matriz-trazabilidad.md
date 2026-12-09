@@ -12,16 +12,16 @@
 | RF-002 | Recuperar contraseña | OE-05 | M1 | HU-02 | CP-002 | S | 3 | Pendiente |
 | RF-003 | Gestionar usuarios y roles | OE-05 | M1 | HU-03 | CP-003 | M | 3 | Pendiente |
 | RF-004 | Auditoría de operaciones críticas | OE-05 | M1 | HU-04 | CP-004 | S | 3 | Pendiente |
-| RF-005 | Alta de animal (uno o varios, con caravana) | OE-01 | M2 | HU-05 | CP-005, CP-005d, CP-005e, CP-005f | M | 3 | Pendiente |
-| RF-006 | Modificar animal | OE-01 | M2 | HU-06 | CP-006, CP-006b | M | 3 | Pendiente |
+| RF-005 | Alta de animal (con caravana, de a uno) | OE-01 | M2 | HU-05 | CP-005, CP-005d, CP-005e, CP-005f, CP-005g, CP-005h, CP-005i, CP-005j, CP-005k | M | 3 | Pendiente |
+| RF-006 | Modificar animal | OE-01 | M2 | HU-06 | CP-006, CP-006b, CP-006c, CP-006d | M | 3 | Pendiente |
 | RF-007 | Baja de animal con motivo | OE-01, OE-04 | M2 | HU-07 | CP-007, CP-007b | M | 3 | Pendiente |
 | RF-008 | Buscar y filtrar animales | OE-01, OE-06 | M2 | HU-08 | CP-008 | M | 3 | Pendiente |
 | RF-009 | Ficha con historial completo | OE-01 | M2 | HU-09 | CP-009 | M | 3 | Pendiente |
-| RF-010 | Cambio de categoría (manual y sugerido) | OE-01, OE-04 | M2 | HU-10 | CP-010 | S | 3 | Pendiente |
+| RF-010 | Cambio de categoría (manual y sugerido) | OE-01, OE-04 | M2 | HU-10 | CP-010, CP-010b, CP-010c, CP-010d | S | 3 | Pendiente |
 | RF-011 | Movimientos entre potreros | OE-01 | M2 | HU-11 | CP-011 | — | — | Excluido |
 | RF-012 | Pesadas | OE-01 | M2 | HU-12 | CP-012 | S | 3 | Pendiente |
 | RF-013 | Genealogía | OE-01, OE-03 | M2 | HU-13 | CP-013 | S | 3 | Pendiente |
-| RF-014 | Importar desde planilla | OE-01 | M2 | HU-14 | CP-014 | M | 3 | Pendiente |
+| RF-014 | Importar desde planilla | OE-01 | M2 | HU-14 | CP-014, CP-014b | M | 3 | Pendiente |
 | RF-015 | Jornada: evento para varios animales | OE-01, OE-06 | M2 | HU-15 | CP-015 | M | 3 | Pendiente |
 | RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d, CP-016e, CP-016f, CP-016g, CP-016h | M | 4 | Pendiente |
 | RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-017d, CP-017e, CP-016d, CP-038f | M | 4 | Pendiente |
@@ -50,13 +50,13 @@
 | RF-040 | Análisis sanitarios (raspaje obligatorio, sangrado) | OE-02 | M3 | HU-40 | CP-040 | M | 4 | Pendiente |
 | RF-041 | Datos comerciales de la venta y cobro | OE-04 | M2 | HU-41 | CP-041, CP-041b, CP-041c | S | 3 | Pendiente |
 | RF-042 | Reingreso de animales trasladados | OE-01 | M2 | HU-42 | CP-042 | S | 3 | Pendiente |
-| RF-043 | Jornada de compra con datos comerciales | OE-01, OE-04 | M2 | HU-43 | CP-043, CP-043b | S | 3 | Pendiente |
+| RF-043 | Jornada de compra con datos comerciales | OE-01, OE-04 | M2 | HU-43 | CP-043, CP-043b, CP-043c | S | 3 | Pendiente |
 | RF-044 | Recordatorios de revisión | OE-02 | M3 | HU-44 | CP-044 | M | 4 | Pendiente |
 | RF-045 | Animales apartados para venta o descarte | OE-01, OE-04 | M2 | HU-45 | CP-045 | S | 3 | Pendiente |
 | RF-046 | Alimentación y reservas | OE-01 | M2 | HU-46 | CP-046 | C | 6 | Pendiente |
 | RF-047 | Resolver animales no vacunados o desparasitados | OE-02 | M3 | HU-47 | CP-047, CP-016c, CP-017b | M | 4 | Pendiente |
 | RF-048 | Pendientes en una sola pantalla | OE-02, OE-06 | M5 | HU-48 | CP-048, CP-038e | M | 6 | Pendiente |
-| RF-049 | Anular registros y jornadas | OE-05 | M1 | HU-49 | CP-049 | M | 3 | Pendiente |
+| RF-049 | Anular registros y jornadas | OE-05 | M1 | HU-49 | CP-049, CP-049b, CP-049c | M | 3 | Pendiente |
 | RF-051 | Productos guardados y su vencimiento | OE-02 | M3 | HU-51 | CP-051, CP-051b | M | 4 | Pendiente |
 | RF-050 | Permisos por rol | OE-05 | M1 | HU-50 | CP-050 | M | 3 | Pendiente |
 | RF-052 | Animales sin identificar: ver y corregir | OE-01, OE-04 | M2 | HU-52 | CP-052 | M | 3 | Pendiente |
@@ -90,14 +90,14 @@
 | RN-003 | RF-021 a RF-026 | CP-021 |
 | RN-004 | RF-022 | CP-022 |
 | RN-005 | RF-024 | CP-024, CP-024b |
-| RN-006 | RF-005, RF-010 | CP-010 |
+| RN-006 | RF-005, RF-010 | CP-010, CP-005g |
 | RN-007 | Todos los eventos | CP-016 |
 | RN-008 | RF-023 | CP-023 |
 | RN-009 | RF-017, RF-041 | CP-017, CP-041c |
 | RN-010 | RF-019, RF-036, RF-051 | CP-019, CP-036, CP-051 |
 | RN-011 | RF-003, RF-004, RF-007 | CP-004, CP-007 |
 | RN-012 | RF-029 | CP-029 |
-| RN-013 | RF-005, RF-014 | CP-005b, CP-005f |
+| RN-013 | RF-005, RF-006, RF-014 | CP-005b, CP-005f, CP-006c |
 | RN-014 | RF-015, RF-026 | CP-026b |
 | RN-015 | RF-016, RF-018, RF-019 | CP-018b, CP-018g |
 | RN-016 | RF-024, RF-030, RF-039 | CP-039 |
@@ -119,6 +119,9 @@
 | RN-032 | RF-018, RF-019 | CP-018g |
 | RN-033 | RF-016, RF-017, RF-020, RF-051 | CP-016f, CP-017d |
 | RN-034 | RF-005, RF-007, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-007b |
+| RN-035 | RF-005, RF-014, RF-043 | CP-005h, CP-005i, CP-014b, CP-043c |
+| RN-036 | RF-005, RF-006, RF-010, RF-014, RF-043 | CP-005j, CP-006d, CP-010b, CP-010c, CP-010d, CP-014b, CP-043c |
+| RN-037 | RF-049 | CP-049b, CP-049c |
 
 ## Cobertura
 
@@ -169,3 +172,13 @@
 | 0.32 | 2026-12-08 | Francisco Garcia Martinez | CP-005f también prueba RF-036 (código del establecimiento) |
 | 0.33 | 2026-12-08 | Francisco Garcia Martinez | Se quita RF-053 (HU-53, CP-053); CP-006b en RF-006 |
 | 0.34 | 2026-12-08 | Francisco Garcia Martinez | CP-007b (baja por caravana perdida) en RF-007, RN-021 y RN-034 |
+| 0.35 | 2026-12-08 | Francisco Garcia Martinez | CP-005g en RF-005 y RN-006 |
+| 0.36 | 2026-12-08 | Francisco Garcia Martinez | Nueva RN-035 y CP-005h |
+| 0.37 | 2026-12-08 | Francisco Garcia Martinez | CP-005i en RF-005 y RN-035 |
+| 0.38 | 2026-12-08 | Francisco Garcia Martinez | Nueva RN-036; CP-005j en RF-005 y CP-010b en RF-010; RF-005 ya no dice "uno o varios" |
+| 0.39 | 2026-12-09 | Francisco Garcia Martinez | CP-006c en RF-006 y RN-013 (cambiar la caravana) |
+| 0.40 | 2026-12-09 | Francisco Garcia Martinez | CP-010c en RF-010 y RN-036 |
+| 0.41 | 2026-12-09 | Francisco Garcia Martinez | CP-010d en RF-010 y RN-036 |
+| 0.42 | 2026-12-09 | Francisco Garcia Martinez | CP-006d, CP-014b y CP-043c; RN-035 y RN-036 también en RF-006, RF-014 y RF-043 |
+| 0.43 | 2026-12-09 | Francisco Garcia Martinez | Nueva RN-037; CP-049b y CP-049c en RF-049 |
+| 0.44 | 2026-12-09 | Francisco Garcia Martinez | CP-005k en RF-005 |

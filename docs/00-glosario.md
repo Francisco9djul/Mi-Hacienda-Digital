@@ -21,13 +21,14 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Reposición** | Vaquillonas o vacas que se incorporan para reemplazar a las que salen del rodeo. El productor compra según el porcentaje de reposición que necesite. |
 | **Aberdeen Angus** | Raza bovina británica para carne, de pelaje negro o colorado. Es la raza del rodeo de Los Álamos. |
 | **Categoría** | Clasificación del animal según sexo, edad y estado productivo. |
-| **Ternero / Ternera** | Cría desde el nacimiento hasta el destete. |
-| **Vaquillona** | Hembra destetada que todavía no tuvo cría. |
-| **Novillito** | Macho castrado joven, después del destete. |
-| **Novillo** | Macho castrado adulto, destinado a engorde o faena. |
+| **Ternero / Ternera** | Cría desde el nacimiento hasta los 12 meses: después pasa sola a vaquillona (hembra) o a torito (macho sin castrar); si se lo castra, es novillito. |
+| **Vaquillona** | Hembra de más de 12 meses que todavía no tuvo cría. |
+| **Novillito** | Macho castrado de hasta unos 24 meses (en general, de 1 a 2 años): el ternero macho pasa a novillito cuando se lo castra. Tiene dientes de leche o, como mucho, los 2 primeros incisivos permanentes. |
+| **Novillo** | Macho castrado de más de 24 meses, destinado a engorde o faena. Tiene 4 dientes permanentes o más. |
 | **Vaca** | Hembra que ya tuvo al menos una cría. |
 | **Vaca de invernada / descarte** | Vaca que sale del rodeo de cría (por edad, vacía repetida, problemas) para engorde o venta. |
-| **Toro** | Macho entero que se usa como reproductor. |
+| **Torito** | Macho entero joven, de alrededor de 1 a 2 años (12 a 24 meses): el ternero macho sin castrar pasa solo a torito a los 12 meses. Tiene dientes de leche (con 2 dientes permanentes ya se lo considera toro). Todavía no tiene del todo los rasgos de macho adulto (cogote grueso, giba, cabeza ancha). En cabañas y remates se venden "toritos de 18 a 24 meses" para su primer servicio. |
+| **Toro** | Macho entero adulto, de 24 meses o más, con 2 dientes permanentes o más y los caracteres sexuales marcados: el reproductor plenamente desarrollado. Para faena se paga menos que un novillo (carne más dura y oscura). |
 | **Potrero** | Sector delimitado del campo donde pasta la hacienda. |
 | **Lote** | Grupo de animales que se maneja junto (por ejemplo, "vaquillonas de reposición"). |
 | **Peón** | Trabajador rural que ayuda en las tareas con la hacienda. |
@@ -35,12 +36,13 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Brete / Cepo** | Final de la manga, donde se inmoviliza al animal para vacunarlo, revisarlo o caravanearlo. |
 | **Yerra** | Jornada de trabajo en la manga con los terneros: marcar, señalar, vacunar y castrar. En Los Álamos los terneros **no** se caravanean en la yerra sino al destete, que muchas veces coincide con la venta. En la app, *jornada* es una carga de un mismo evento para muchos animales. |
 | **Celo** | Período en que la hembra acepta al macho. |
-| **Servicio** | Cubrir a la hembra, por **monta natural** (toro) o **inseminación artificial (IA)**. En Los Álamos es solo monta natural, con 4 toros juntos con las vacas: no se sabe qué toro sirvió a cada vaca. Solo hay animales comprados que nacieron por inseminación en la cabaña: se anota con una observación al darlos de alta. |
+| **Servicio** | Cubrir a la hembra, por **servicio natural** (toro) o **inseminación artificial (IA)**. En Los Álamos es solo servicio natural, con 4 toros juntos con las vacas: no se sabe qué toro sirvió a cada vaca. Solo hay animales comprados que nacieron por inseminación en la cabaña: se anota con una observación al darlos de alta. |
 | **Temporada de servicio** | Período del año en que se ponen los toros con las vacas o se insemina. En Los Álamos, de fines de agosto a principios de enero (por ejemplo, del 27/8 al 11/1); cambia cada año. |
 | **Pajuela** | Dosis de semen congelado que se usa en la inseminación artificial. No se usa en Los Álamos. |
 | **Tacto** | Diagnóstico de preñez por palpación rectal. También puede hacerse por **ecografía**. En Los Álamos lo hace el productor en marzo – abril, sin anotar los meses de preñez. |
 | **Preñada / Vacía** | Resultado del diagnóstico: con cría en gestación o sin ella. |
 | **Parición** | Parto. También se le dice así a la temporada de partos. En Los Álamos, de fines de mayo a octubre. |
+| **Dentición (boca)** | Estado de los dientes que se usa para estimar la edad de un animal: diente de leche (de ternero, hasta 1 año, y hasta 1,5 años), 2, 4 y 6 dientes, boca llena y, después, el rasamiento (desgaste) de pinzas, medianos y extremos, hasta quedar sin dientes (RN-035). |
 | **Destete** | Separar a la cría de la madre. En Los Álamos se hace en dos tandas entre febrero y mayo, en general al vender los terneros. |
 | **Mellizos** | Dos crías de un mismo parto. |
 | **Apartar** | Separar animales del rodeo con un fin: vender, descartar o atenderlos. |
@@ -123,3 +125,14 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | 0.19 | 2026-12-08 | Francisco Garcia Martinez | Ternero al pie: no se registra uno por uno; nueva entrada "Animales sin identificar" |
 | 0.20 | 2026-12-08 | Francisco Garcia Martinez | Caravana de número, caravana electrónica (15 dígitos), nuevas entradas CUIG y Binomio |
 | 0.21 | 2026-12-08 | Francisco Garcia Martinez | Caravana electrónica: se quita el reconocimiento automático del tipo |
+| 0.22 | 2026-12-08 | Francisco Garcia Martinez | Vaquillona: se pasa por la edad, no por el destete |
+| 0.23 | 2026-12-08 | Francisco Garcia Martinez | Vaquillona: vuelve a ser la hembra destetada sin cría |
+| 0.24 | 2026-12-08 | Francisco Garcia Martinez | Novillito: se pasa con la castración, no con el destete |
+| 0.25 | 2026-12-08 | Francisco Garcia Martinez | Nueva entrada: Dentición (boca) |
+| 0.26 | 2026-12-08 | Francisco Garcia Martinez | Novillito y Novillo con edad y dientes (RN-036) |
+| 0.27 | 2026-12-09 | Francisco Garcia Martinez | Dentición: diente de leche de ternero (hasta 1 año) |
+| 0.28 | 2026-12-09 | Francisco Garcia Martinez | Nueva entrada Torito; Toro con edad y dientes |
+| 0.29 | 2026-12-09 | Francisco Garcia Martinez | Torito solo con dientes de leche; toro desde los 2 dientes |
+| 0.30 | 2026-12-09 | Francisco Garcia Martinez | Ternero, Vaquillona y Torito: el paso a vaquillona o torito es a los 12 meses |
+| 0.31 | 2026-12-09 | Francisco Garcia Martinez | Toro desde los 24 meses |
+| 0.32 | 2026-12-09 | Francisco Garcia Martinez | Servicio: "monta natural" pasa a "servicio natural" |

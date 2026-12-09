@@ -41,7 +41,7 @@ start docs\07-modelado\mockups\index.html
 ## Dominio (puntos que conviene no pisar)
 
 - Rodeo Aberdeen Angus con caravanas SENASA (y electrónica). Solo se registran animales con caravana: los terneros al pie (y cualquier animal sin caravana) son un único número de "animales sin identificar" (RN-034), sin "cría de" ni seña. La caravana se carga en el alta.
-- Sin potreros ni inseminación (solo se anota, al dar de alta un animal, si nació por inseminación y el toro de la cabaña en una observación). Temporada de servicio con los toros en grupo.
+- Sin potreros ni inseminación (solo se anota, al dar de alta un animal, si nació por inseminación y, si se saben, el toro y el establecimiento). Temporada de servicio con los toros en grupo.
 - Rol "Peón" (antes "Encargado").
 - Los wireframes ASCII de `mockups.md` son de la primera versión y no se actualizan; la referencia vigente son los HTML.
 

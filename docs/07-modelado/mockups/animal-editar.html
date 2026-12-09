@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar animal — Mi Hacienda Digital</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-layout="app" data-nav="animales" data-codigo="P05b">
+
+<main class="contenido" style="max-width:980px">
+
+  <a class="volver" href="animal-ficha.html"><i data-ico="volver"></i> Volver a la ficha</a>
+  <div class="encabezado">
+    <div>
+      <h1>Editar AB123 B081</h1>
+      <p>Para corregir un dato mal cargado. El historial de eventos no se edita, y cada cambio queda en la auditoría con la fecha y el usuario.</p>
+    </div>
+  </div>
+
+  <form class="card">
+    <div class="form-grid">
+      <p class="seccion-form completo">Identificación</p>
+
+      <div class="campo">
+        <label for="car">Caravana de número</label>
+        <input class="input mono" id="car" value="AB123 B081" readonly tabindex="-1" style="background:var(--gris-claro)">
+        <span class="ayuda">Para corregirla o recaravanear, usá <a href="animal-ficha.html">Cambiar</a> en la ficha: así queda el historial de caravanas.</span>
+      </div>
+      <div class="campo">
+        <label for="care">Caravana electrónica</label>
+        <input class="input" id="care" value="— (no tiene)" readonly tabindex="-1" style="background:var(--gris-claro)">
+        <span class="ayuda">Se agrega o se corrige desde la ficha.</span>
+      </div>
+
+      <p class="seccion-form completo">Categoría y sexo</p>
+
+      <div class="campo">
+        <label for="cat">Categoría <span class="req">*</span></label>
+        <select class="input" id="cat" onchange="categoria(this.value); validarCategoria()"><option selected>Vaca</option><option>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option value="ternero">Ternero</option></select>
+        <span class="ayuda">La categoría ya dice el sexo, y en los machos si está castrado: novillito y novillo están castrados; el torito y el toro, no. Cambiala acá solo si se cargó mal: si el animal cambió de categoría (por ejemplo, lo castraste), usá <a href="animal-ficha.html">Cambiar categoría</a> en la ficha.</span>
+      </div>
+      <div class="campo oculto" id="c-sexo">
+        <span class="label">Sexo <span class="req">*</span></span>
+        <div class="opciones">
+          <label><input type="radio" name="sexo" value="M" onchange="validarCategoria()"> Macho</label>
+          <label><input type="radio" name="sexo" value="H" onchange="validarCategoria()"> Hembra</label>
+        </div>
+        <span class="ayuda">Solo en los terneros. Un ternero todavía no está castrado: si ya lo castraste, elegí Novillito.</span>
+      </div>
+
+      <p class="seccion-form completo">Edad</p>
+
+      <div class="campo completo">
+        <span class="label">¿Cómo sabés la edad? <span class="req">*</span></span>
+        <div class="opciones">
+          <label><input type="radio" name="tipoedad" value="fecha" checked onchange="tipoEdad(this.value); validarCategoria()"> Fecha de nacimiento</label>
+          <label><input type="radio" name="tipoedad" value="aprox" onchange="tipoEdad(this.value); validarCategoria()"> Edad aproximada</label>
+          <label><input type="radio" name="tipoedad" value="dientes" onchange="tipoEdad(this.value); validarCategoria()"> Por los dientes</label>
+        </div>
+      </div>
+      <div class="campo" id="c-nac">
+        <label for="nac">Fecha de nacimiento <span class="req">*</span></label>
+        <input class="input" id="nac" type="date" value="2021-08-14" onchange="validarCategoria()">
+      </div>
+      <div class="campo oculto" id="c-aprox">
+        <span class="label">Edad aproximada <span class="req">*</span></span>
+        <div class="fila-inputs">
+          <input class="input" id="aprox-a" value="4" aria-label="Años" oninput="validarCategoria()"> <span>años</span>
+          <input class="input" id="aprox-m" placeholder="—" aria-label="Meses" oninput="validarCategoria()"> <span>meses</span>
+        </div>
+        <span class="ayuda">Si no sabés la fecha exacta (común en las vacas compradas).</span>
+      </div>
+      <div class="campo oculto" id="c-dientes">
+        <label for="dientes">Dientes <span class="req">*</span></label>
+        <select class="input" id="dientes" onchange="edadDientes()">
+          <option value="leche1" data-meses="12">Diente de leche (hasta 1 año)</option>
+          <option value="leche" data-meses="18">Diente de leche (1 a 1,5 años)</option>
+          <option value="2" data-meses="24">2 dientes</option>
+          <option value="4" data-meses="30">4 dientes</option>
+          <option value="6" data-meses="36">6 dientes</option>
+          <option value="llena" data-meses="48" selected>Boca llena</option>
+          <option value="pinzas" data-meses="72">Rasamiento de pinzas</option>
+          <option value="1med" data-meses="84">Rasamiento de 1.os medianos</option>
+          <option value="2med" data-meses="96">Rasamiento de 2.os medianos</option>
+          <option value="ext" data-meses="108">Rasamiento de extremos</option>
+          <option value="sin" data-meses="120">Sin dientes</option>
+        </select>
+        <span class="ayuda">Según la muda y el desgaste de los dientes. Solo aparecen los que corresponden a la categoría.</span>
+      </div>
+      <div class="campo oculto" id="c-edad-dientes">
+        <label for="edad-dientes">Edad estimada</label>
+        <input class="input" id="edad-dientes" value="4 años" readonly tabindex="-1" style="background:var(--gris-claro)">
+        <span class="ayuda">Sale del estado de los dientes y no se puede cambiar. Con el tiempo, la edad y los dientes se actualizan solos.</span>
+      </div>
+      <div class="completo aviso danger oculto" id="err-cat"><i data-ico="aviso"></i><div><span id="err-cat-txt"></span><div class="acciones" id="err-cat-btn" style="margin-top:.5rem"></div></div></div>
+
+      <p class="seccion-form completo">Raza y pelaje</p>
+
+      <div class="campo">
+        <label for="raza">Raza <span class="req">*</span></label>
+        <select class="input" id="raza"><option selected>Aberdeen Angus</option><option>Otra</option></select>
+        <span class="ayuda">Viene elegida la raza del establecimiento.</span>
+      </div>
+      <div class="campo">
+        <label for="pel">Pelaje <span class="req">*</span></label>
+        <select class="input" id="pel"><option value="">Elegí…</option><option selected>Negro</option><option>Colorado</option></select>
+      </div>
+
+      <p class="seccion-form completo">Origen y padres</p>
+
+      <div class="campo">
+        <label for="ori">Origen</label>
+        <input class="input" id="ori" value="Nacida en el campo" readonly tabindex="-1" style="background:var(--gris-claro)">
+        <span class="ayuda">No se edita: en el alta ya restó de los animales sin identificar.</span>
+      </div>
+
+      <div class="campo">
+        <label for="madre">Madre (caravana)</label>
+        <input class="input mono" id="madre" value="CD456 A033" readonly tabindex="-1" style="background:var(--gris-claro)">
+        <span class="ayuda">Para cambiarla, usá <a href="animal-ficha.html">Corregir</a> en la ficha: pide el motivo y recalcula los índices (RN-025).</span>
+      </div>
+      <div class="campo completo">
+        <span class="label">Nacimiento <span class="req">*</span></span>
+        <div class="opciones">
+          <label><input type="radio" name="tiponac" value="monta" checked onchange="tipoNac(this.value)"> Por servicio natural (toro del campo)</label>
+          <label><input type="radio" name="tiponac" value="insem" onchange="tipoNac(this.value)"> Por inseminación</label>
+        </div>
+      </div>
+      <div class="campo" id="c-monta">
+        <label for="padre">Padre (toro)</label>
+        <select class="input" id="padre">
+          <option selected>No se sabe</option>
+          <optgroup label="Toros del campo"><option>GH234 A007</option><option>GH234 A011</option><option>AB123 A102</option><option>AB123 A115</option></optgroup>
+        </select>
+        <span class="ayuda">Opcional. Con los toros en grupo, normalmente no se sabe.</span>
+      </div>
+      <div class="campo oculto" id="c-insem-toro">
+        <label for="insem-toro">Nombre del toro</label>
+        <input class="input" id="insem-toro" placeholder="Opcional. Ej.: Don Ramón 2210">
+      </div>
+      <div class="campo oculto" id="c-insem-establecimiento">
+        <label for="insem-establecimiento">Establecimiento</label>
+        <input class="input" id="insem-establecimiento" placeholder="Opcional. Ej.: Cabaña El Ombú">
+      </div>
+      <div class="campo completo oculto" id="c-insem-obs">
+        <label for="insem-obs">Observación de la inseminación</label>
+        <textarea class="input" id="insem-obs" placeholder="Opcional"></textarea>
+      </div>
+
+      <p class="seccion-form completo">Observaciones del animal</p>
+
+      <div class="campo completo">
+        <label for="obs">Observaciones</label>
+        <textarea class="input" id="obs" placeholder="Algo para recordar de este animal"></textarea>
+      </div>
+    </div>
+
+    <div class="form-pie">
+      <a class="btn" href="animal-ficha.html">Cancelar</a>
+      <button class="btn btn-primario btn-grande" type="button" data-guardar="Cambios guardados" data-ir="animal-ficha.html">GUARDAR CAMBIOS</button>
+    </div>
+  </form>
+
+</main>
+
+<script>
+  function tipoEdad(t) {
+    document.getElementById("c-nac").classList.toggle("oculto", t !== "fecha");
+    document.getElementById("c-aprox").classList.toggle("oculto", t !== "aprox");
+    document.getElementById("c-dientes").classList.toggle("oculto", t !== "dientes");
+    document.getElementById("c-edad-dientes").classList.toggle("oculto", t !== "dientes");
+  }
+  // Edad y dientes posibles de cada categoría (RN-036). min y max en meses; null = sin límite.
+  var LIMITES = {
+    ternero:    { nombre: "ternero",    min: 0,  max: 12,   rango: "hasta 12 meses",      dientes: ["leche1"] },
+    Vaquillona: { nombre: "vaquillona", min: 6,  max: 36,   rango: "de 6 meses a 3 años", dientes: ["leche1", "leche", "2", "4", "6"] },
+    Vaca:       { nombre: "vaca",       min: 24, max: null, rango: "2 años o más",        dientes: ["2", "4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] },
+    Novillito:  { nombre: "novillito",  min: 0,  max: 24,   rango: "hasta 24 meses",      dientes: ["leche1", "leche", "2"] },
+    Novillo:    { nombre: "novillo",    min: 25, max: null, rango: "más de 24 meses",     dientes: ["4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] },
+    Torito:     { nombre: "torito",     min: 12, max: 24,   rango: "de 12 a 24 meses",    dientes: ["leche"] },
+    Toro:       { nombre: "toro",       min: 24, max: null, rango: "24 meses o más",      dientes: ["2", "4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] }
+  };
+  function textoEdad(m) {
+    var a = Math.floor(m / 12), r = m % 12, t = [];
+    if (a) t.push(a + (a === 1 ? " año" : " años"));
+    if (r || !a) t.push(r + (r === 1 ? " mes" : " meses"));
+    return t.join(" y ");
+  }
+  function edadDientes() {
+    var m = +document.getElementById("dientes").selectedOptions[0].dataset.meses;
+    document.getElementById("edad-dientes").value = textoEdad(m);
+  }
+  function edadEnMeses() {
+    var t = document.querySelector("[name=tipoedad]:checked").value;
+    if (t === "aprox") {
+      var a = parseInt(document.getElementById("aprox-a").value, 10) || 0, m = parseInt(document.getElementById("aprox-m").value, 10) || 0;
+      return a || m ? a * 12 + m : null;
+    }
+    if (t === "fecha") {
+      var v = document.getElementById("nac").value;
+      if (!v) return null;
+      var n = new Date(v), h = new Date();
+      return (h.getFullYear() - n.getFullYear()) * 12 + h.getMonth() - n.getMonth() - (h.getDate() < n.getDate() ? 1 : 0);
+    }
+    return null; // por los dientes, el selector ya muestra solo los que corresponden
+  }
+  function sugeridas(c, m) {
+    var s = document.querySelector("[name=sexo]:checked");
+    if (c === "Novillito") return ["Novillo"];
+    if (c === "Novillo") return ["Novillito"];
+    if (c === "Vaca") return ["Vaquillona"];
+    if (c === "Vaquillona") return m < 6 ? ["ternero"] : ["Vaca"];
+    if (c === "Torito") return m < 12 ? ["ternero"] : ["Toro"];
+    if (c === "Toro") return ["Torito"];
+    if (c === "ternero") return s && s.value === "H" ? ["Vaquillona"] : ["Torito", "Novillito"];
+    return [];
+  }
+  function cambiarA(c) {
+    document.getElementById("cat").value = c;
+    categoria(c); validarCategoria();
+  }
+  function validarCategoria() {
+    var c = document.getElementById("cat").value, lim = LIMITES[c];
+    // Dientes: solo los de la categoría
+    var sel = document.getElementById("dientes"), primero = null;
+    Array.prototype.forEach.call(sel.options, function (o) {
+      var ok = lim.dientes.indexOf(o.value) >= 0;
+      o.hidden = !ok; o.disabled = !ok;
+      if (ok && !primero) primero = o;
+    });
+    if (sel.selectedOptions[0].disabled) sel.value = primero.value;
+    edadDientes();
+    // Edad (fecha o aproximada) dentro del rango
+    var m = edadEnMeses(), mal = m !== null && (m < lim.min || (lim.max !== null && m > lim.max));
+    document.getElementById("err-cat").classList.toggle("oculto", !mal);
+    if (mal) {
+      document.getElementById("err-cat-txt").innerHTML = "<strong>Con " + textoEdad(m) + " no puede ser " + lim.nombre + "</strong> (" + lim.nombre + ": " + lim.rango + "). Revisá la edad o cambiá la categoría.";
+      document.getElementById("err-cat-btn").innerHTML = sugeridas(c, m).map(function (s) {
+        var n = LIMITES[s].nombre;
+        return '<button class="btn btn-chico" type="button" onclick="cambiarA(\'' + s + '\')">Cambiar a ' + n.charAt(0).toUpperCase() + n.slice(1) + '</button>';
+      }).join(" ");
+    }
+    document.querySelectorAll(".form-pie [data-guardar]").forEach(function (b) { b.disabled = mal; });
+  }
+  function tipoNac(t) {
+    document.getElementById("c-monta").classList.toggle("oculto", t !== "monta");
+    ["c-insem-toro", "c-insem-establecimiento", "c-insem-obs"].forEach(function (id) {
+      document.getElementById(id).classList.toggle("oculto", t !== "insem");
+    });
+  }
+  function categoria(c) { document.getElementById("c-sexo").classList.toggle("oculto", c !== "ternero"); }
+  validarCategoria();
+</script>
+
+</body>
+</html>

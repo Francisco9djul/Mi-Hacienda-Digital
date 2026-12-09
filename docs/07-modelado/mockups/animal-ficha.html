@@ -28,8 +28,9 @@
       </div>
     </div>
     <div class="acciones">
-      <a class="btn" href="animal-nuevo.html?editar=AB123B081"><i data-ico="editar"></i> Editar</a>
+      <a class="btn" href="animal-editar.html"><i data-ico="editar"></i> Editar</a>
       <button class="btn btn-peligro" type="button" data-abrir="modal-baja"><i data-ico="baja"></i> Dar de baja</button>
+      <button class="btn btn-link" type="button" data-abrir="modal-anular-alta">Anular el alta</button>
       <div class="desplegable" data-desplegable>
         <button class="btn btn-primario" type="button"><i data-ico="mas"></i> Registrar evento ▾</button>
         <div class="desplegable-menu">
@@ -56,18 +57,21 @@
     <section class="card">
       <h2>Datos</h2>
       <dl class="datos">
-        <div class="dato"><dt>Caravana de número</dt><dd class="mono">AB123 B081</dd></div>
+        <div class="dato"><dt>Caravana de número</dt><dd><span class="mono">AB123 B081</span> <button class="btn-link btn" type="button" data-abrir="modal-caravana">Cambiar</button></dd></div>
         <div class="dato"><dt>Caravana electrónica</dt><dd>— <small>(todavía no tiene chip)</small> <button class="btn-link btn" type="button" data-abrir="modal-chip">Agregar caravana electrónica</button></dd></div>
         <div class="dato"><dt>Sexo</dt><dd>Hembra</dd></div>
         <div class="dato"><dt>Categoría</dt><dd>Vaca</dd></div>
-        <div class="dato"><dt>Nacimiento</dt><dd>14/08/2021</dd></div>
-        <div class="dato"><dt>Edad</dt><dd>5 años 1 mes</dd></div>
+        <div class="dato"><dt>Fecha de nacimiento</dt><dd>14/08/2021</dd></div>
+        <div class="dato"><dt>Edad</dt><dd>5 años 3 meses <small>(por la fecha de nacimiento)</small></dd></div>
         <div class="dato"><dt>Raza</dt><dd>Aberdeen Angus</dd></div>
         <div class="dato"><dt>Pelaje</dt><dd>Negro</dd></div>
         <div class="dato"><dt>Origen</dt><dd>Nacida en el campo</dd></div>
         <div class="dato"><dt>Madre</dt><dd><a href="animal-ficha.html" class="mono">CD456 A033</a> <button class="btn-link btn" type="button" data-abrir="modal-madre">Corregir</button></dd></div>
+        <div class="dato"><dt>Nació por</dt><dd>Servicio natural</dd></div>
         <div class="dato"><dt>Padre</dt><dd>Desconocido <small>(toros en grupo)</small></dd></div>
+        <div class="dato"><dt>Caravanas anteriores</dt><dd>Ninguna</dd></div>
       </dl>
+      <p class="chico mt">Si la edad se cargó aproximada o por los dientes, figura como estimada; por ejemplo: "≈ 5 años (estimada) · boca: rasamiento de pinzas (en el alta, boca llena)". Si nació por inseminación, se muestran el toro y el establecimiento. Al recaravanear, la caravana de número anterior aparece en "Caravanas anteriores" con sus fechas. Si tiene chip, al lado figura <strong>Corregir</strong>, solo para un número mal cargado.</p>
     </section>
 
     <section class="card">
@@ -140,8 +144,8 @@
     <div class="tab-panel" id="t-cat">
       <ul class="timeline">
         <li><strong>20/08/2023</strong> · Vaquillona → <strong>Vaca</strong> <span class="badge info">Sugerido y aceptado</span><br><small>Primer parto</small></li>
-        <li><strong>15/03/2022</strong> · Ternera → <strong>Vaquillona</strong> <span class="badge info">Sugerido y aceptado</span><br><small>Destete</small></li>
-        <li><strong>15/03/2022</strong> · Alta como <strong>Ternera</strong><br><small>Del campo (nacida el 14/08/2021), caravaneada en el destete. Restó 1 a los animales sin identificar. Madre cargada en el alta: CD456 A033</small></li>
+        <li><strong>15/08/2022</strong> · Ternera → <strong>Vaquillona</strong> <span class="badge">Automático</span><br><small>Cumplió 12 meses</small></li>
+        <li><strong>15/03/2022</strong> · Alta como <strong>Ternero</strong> (hembra)<br><small>Del campo (nacida el 14/08/2021), caravaneada en el destete. Restó 1 a los animales sin identificar. Madre cargada en el alta: CD456 A033</small></li>
       </ul>
     </div>
 
@@ -186,9 +190,65 @@
         <div class="campo"><label>Fecha</label><input class="input" type="date" value="2026-12-08"></div>
         <div class="campo"><label>Número del chip <span class="req">*</span></label><input class="input mono" inputmode="numeric" placeholder="15 números, por ejemplo 032000012345678"></div>
       </div>
-      <p class="chico mt">La caravana de número sigue igual. Si después le cambian el chip, el anterior queda en el historial con su fecha.</p>
+      <p class="chico mt">La caravana de número sigue igual. El chip es único del animal y no se cambia: si lo cargaste mal, lo corregís con <strong>Corregir</strong> al lado del número.</p>
     </div>
     <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Caravana electrónica agregada">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Modal: cambiar la caravana de número (RF-006, RN-013) -->
+<div class="modal-fondo" id="modal-caravana">
+  <div class="modal" role="dialog" style="max-width:540px">
+    <div class="modal-cab"><h2>Cambiar caravana — AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid">
+        <div class="campo completo"><span class="label">¿Por qué la cambiás? <span class="req">*</span></span>
+          <div class="opciones">
+            <label><input type="radio" name="motcar" value="error" checked onchange="motivoCaravana(this.value)"> Se cargó mal escrita</label>
+            <label><input type="radio" name="motcar" value="nueva" onchange="motivoCaravana(this.value)"> Le pusieron una caravana nueva (recaravaneo)</label>
+          </div>
+          <span class="ayuda" id="ayuda-error">Se corrige el número. La caravana mal escrita no queda como anterior.</span>
+          <span class="ayuda oculto" id="ayuda-nueva">Ej.: una vaca comprada que recaravaneás con la caravana del campo cuando se le vence la suya. La anterior queda en su historial con la fecha y se la sigue encontrando al buscarla.</span>
+        </div>
+        <div class="campo">
+          <label for="car-nueva">Caravana nueva <span class="req">*</span></label>
+          <div class="fila-inputs">
+            <strong class="mono" id="car-pref" title="Código del establecimiento (Configuración)">AB123</strong>
+            <input class="input mono oculto" id="car-pref-otro" placeholder="JK567" style="max-width:7rem" aria-label="Código del campo de origen">
+            <input class="input mono" id="car-nueva" placeholder="B081" aria-label="Número del animal">
+          </div>
+          <label class="chico"><input type="checkbox" onchange="caravanaOtroCampo(this.checked)"> Es de otro establecimiento</label>
+        </div>
+        <div class="campo oculto" id="c-car-fecha"><label for="car-fecha">Fecha en que se la pusieron <span class="req">*</span></label><input class="input" id="car-fecha" type="date" value="2026-12-09"></div>
+      </div>
+      <p class="chico mt">No puede ser la caravana de otro animal activo. La caravana electrónica sigue igual.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Caravana cambiada">Guardar</button></div>
+  </div>
+</div>
+<script>
+  function motivoCaravana(m) {
+    document.getElementById("c-car-fecha").classList.toggle("oculto", m !== "nueva");
+    document.getElementById("ayuda-error").classList.toggle("oculto", m !== "error");
+    document.getElementById("ayuda-nueva").classList.toggle("oculto", m !== "nueva");
+  }
+  function caravanaOtroCampo(si) {
+    document.getElementById("car-pref").classList.toggle("oculto", si);
+    document.getElementById("car-pref-otro").classList.toggle("oculto", !si);
+  }
+</script>
+
+<!-- Modal: anular el alta (RN-037, solo Administrador) -->
+<div class="modal-fondo" id="modal-anular-alta">
+  <div class="modal" role="dialog" style="max-width:540px">
+    <div class="modal-cab"><h2>Anular el alta de AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <p class="chico">Para un animal que no existe, por ejemplo uno cargado dos veces con caravanas distintas por un error de tipeo. Si el animal salió del rodeo, usá <strong>Dar de baja</strong>.</p>
+      <div class="aviso warn"><i data-ico="aviso"></i><div>Este animal tiene <strong>14 eventos vigentes</strong>. Para anular el alta, primero anulá sus eventos (o las jornadas en las que se cargaron).</div></div>
+      <p class="chico mt">Al anularlo, no cuenta en el stock ni en los reportes, su caravana queda libre y, si era del campo, vuelve +1 a los animales sin identificar. Queda en la auditoría con tu nombre, la fecha y el motivo.</p>
+      <div class="campo"><label>Motivo <span class="req">*</span></label><textarea class="input" placeholder="Ej.: Se cargó dos veces; la caravana correcta es AB123 B092"></textarea></div>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-peligro-lleno" disabled>Anular el alta</button></div>
   </div>
 </div>
 
@@ -202,7 +262,7 @@
         <div class="campo"><label>Fecha de baja <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"></div>
         <div class="campo"><label>Motivo <span class="req">*</span></label>
           <select class="input"><option selected>Venta</option><option>Muerte</option><option>Traslado a otro campo propio</option><option>Perdió la caravana</option><option>Otro</option></select>
-          <span class="ayuda">"Perdió la caravana": no sale del stock, pasa a los animales sin identificar (+1). Si la recaravaneás, dala de alta como un animal nuevo.</span></div>
+          <span class="ayuda">"Perdió la caravana": no sale del stock, pasa a los animales sin identificar (+1). Si sabés qué animal es, no la des de baja: usá <strong>Cambiar</strong> en su caravana. Si no sabés cuál es y después la recaravaneás, dala de alta como un animal nuevo.</span></div>
         <div class="campo"><label>Peso de venta (kg)</label><input class="input" inputmode="decimal" placeholder="Opcional"><span class="ayuda">Solo si el motivo es "Venta".</span></div>
         <div class="campo"><label>Causa de la muerte</label>
           <select class="input"><option>No se sabe</option><option>Parto difícil</option><option>Diarrea</option><option>Neumonía</option><option>Accidente</option><option>Otra</option></select>

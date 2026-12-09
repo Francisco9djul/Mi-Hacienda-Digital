@@ -16,6 +16,7 @@ El recorrido de todas las pantallas está descripto en `flujos-mockups.pdf`, que
 | P03 | Listado de animales | [animales.html](mockups/animales.html) | RF-008, RF-033 |
 | P04 | Ficha del animal (con modales de caravana electrónica, baja, anulación, pesada, enfermedad y categoría) | [animal-ficha.html](mockups/animal-ficha.html) | RF-007, RF-009, RF-010, RF-012, RF-013, RF-038, RF-049 |
 | P05 | Nuevo animal (se elige caravana de número, electrónica o las dos; en la de número solo el número del animal; de a uno, resta de los sin identificar, aviso de reingreso) | [animal-nuevo.html](mockups/animal-nuevo.html) | RF-005, RF-006, RF-042, RN-013, RN-034 |
+| P05b | Editar animal (corrige datos mal cargados; la caravana, el origen y la madre se cambian desde la ficha) | [animal-editar.html](mockups/animal-editar.html) | RF-006 |
 | P06 | Nueva jornada (asistente de 3 pasos, 12 tipos: vacunar, enfermos, desparasitar, análisis, tacto, servicio, castración, destete, venta, compra, pesar, alimentación) | [jornada-nueva.html](mockups/jornada-nueva.html) | RF-015, RF-016, RF-017, RF-022, RF-023, RF-026, RF-038, RF-040, RF-041, RF-043, RF-046, RN-014, RN-018, RN-020, RN-021, RN-023, RN-026, RN-034 |
 | P07 | Registrar parto (una o dos crías, que suman a los sin identificar) | [paricion.html](mockups/paricion.html) | RF-024, RN-005, RN-016, RN-034 |
 | P08 | Reportes: stock, índices y conteo de parición, terneros (mortalidad y enfermedades), ventas, compras y cobros en cuotas, bajas, cobertura | [reportes.html](mockups/reportes.html) | RF-028 a RF-033, RF-039, RF-041, RF-043 |
@@ -311,3 +312,27 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.39 | 2026-12-08 | Francisco Garcia Martinez | Ficha (P04): motivo de baja "Perdió la caravana" |
 | 0.40 | 2026-12-08 | Francisco Garcia Martinez | Los sin identificar ya no se presentan como terneros al pie (no se sabe qué son): sin categoría en el stock; la mancha del plan cuenta solo los terneros con caravana (72) |
 | 0.41 | 2026-12-08 | Francisco Garcia Martinez | P15: el historial de los sin identificar muestra las altas de a una (−1 cada una), sin altas en grupo; botón "Dar de alta un animal" |
+| 0.42 | 2026-12-08 | Francisco Garcia Martinez | P02 (Inicio): el acceso rápido "Buscar animal" pasa a "Registrar animal" (Nuevo animal) y va antes de "Registrar parto" |
+| 0.43 | 2026-12-08 | Francisco Garcia Martinez | P06 (vacunación): la casilla pasa a "Es una vacuna extra, por ejemplo por un brote (no cuenta para el plan)", con una ayuda más corta |
+| 0.44 | 2026-12-08 | Francisco Garcia Martinez | P05: primero la categoría; el sexo aparece solo con "Ternero o ternera"; se quita "Castrado". P06: los castrados sin identificar se dan de alta como novillitos. P16: sexo solo en terneros |
+| 0.45 | 2026-12-08 | Francisco Garcia Martinez | Una sola categoría Ternero (el sexo dice si es ternero o ternera): P02, P03, P04, P05, P06, P08, P13, P14 y P16 |
+| 0.46 | 2026-12-08 | Francisco Garcia Martinez | P05: la categoría y el sexo van en su propia sección, "Categoría y sexo", separada de la identificación |
+| 0.47 | 2026-12-08 | Francisco Garcia Martinez | P16: la ternera pasa a vaquillona según la edad, no al destete |
+| 0.48 | 2026-12-08 | Francisco Garcia Martinez | P16: la ternera vuelve a pasar a vaquillona al destete |
+| 0.49 | 2026-12-08 | Francisco Garcia Martinez | P05: "¿Cómo sabés la edad?" con fecha de nacimiento, edad aproximada o por los dientes (RN-035) |
+| 0.50 | 2026-12-08 | Francisco Garcia Martinez | P05: por los dientes arranca con la edad más alta del estado y la edad y los dientes se actualizan solos; P03: ejemplo de edad estimada por los dientes |
+| 0.51 | 2026-12-08 | Francisco Garcia Martinez | P05: la raza y el pelaje van en su propia sección, "Raza y pelaje", separada de "Edad" |
+| 0.52 | 2026-12-08 | Francisco Garcia Martinez | P05: por los dientes, el selector muestra solo el estado y un campo "Edad estimada" de solo lectura muestra la edad más alta del estado (RN-035) |
+| 0.53 | 2026-12-08 | Francisco Garcia Martinez | P05 (juego completo): debajo de la madre, "Nacimiento" por monta (padre opcional) o por inseminación (toro y cabaña obligatorios, observación opcional) |
+| 0.54 | 2026-12-08 | Francisco Garcia Martinez | P05 del MVP: también tiene "Nacimiento" por monta o por inseminación |
+| 0.55 | 2026-12-08 | Francisco Garcia Martinez | P05: las observaciones van en su propia sección, "Observaciones del animal" |
+| 0.56 | 2026-12-08 | Francisco Garcia Martinez | P05: los dientes se filtran por la categoría y, si la edad no coincide con la categoría, error con "Cambiar a…" y no deja guardar (RN-036). P16: columnas Edad y Dientes en las categorías |
+| 0.57 | 2026-12-09 | Francisco Garcia Martinez | P04 (Ficha): botón "Cambiar" en la caravana de número (se cargó mal escrita o recaravaneo, con fecha); P05: toro y establecimiento (antes "cabaña") de la inseminación opcionales y "Diente de leche (hasta 1 año)" para terneros; P16: dientes del ternero |
+| 0.58 | 2026-12-09 | Francisco Garcia Martinez | P05: nueva categoría Torito (macho entero de 12 a 24 meses, leche o 2 dientes) y Toro desde los 24 meses con 4 dientes o más; P16: fila Torito; P03: filtro con Novillos y Toritos |
+| 0.59 | 2026-12-09 | Francisco Garcia Martinez | P05 y P16: el torito solo con diente de leche; con 2 dientes ya es toro |
+| 0.60 | 2026-12-09 | Francisco Garcia Martinez | P16: el aviso separa los cambios automáticos por edad (ternero → vaquillona o torito a los 12 meses; novillito → novillo y torito → toro a los 24) de los sugeridos; P04: el paso a vaquillona figura como automático a los 12 meses |
+| 0.61 | 2026-12-09 | Francisco Garcia Martinez | Nueva P05b (Editar animal, RF-006); P04: edad con su forma de carga, cómo nació y caravanas anteriores, y Editar apunta a P05b; P06 (compra): edad aproximada, por dientes o fecha, todas las categorías y fila con error de RN-036; P09: columnas de edad, nacimiento e inseminación; Torito en los selectores de P06, P13 y P14; Toro desde los 24 meses en P05 y P16; se corrigen las filas 0.57 y 0.60 (la ficha es P04) |
+| 0.62 | 2026-12-09 | Francisco Garcia Martinez | P04: la caravana electrónica es única del animal, solo se corrige (no se reemplaza); P05b: ayuda de la electrónica |
+| 0.63 | 2026-12-09 | Francisco Garcia Martinez | P04: "Anular el alta" (solo si no tiene eventos vigentes, RN-037); P08 (bajas): "Deshacer" la baja con motivo (RN-037) |
+| 0.64 | 2026-12-09 | Francisco Garcia Martinez | P05, P05b y P06 (compra): edad, raza, pelaje y cómo nació obligatorios, y "servicio natural" en vez de "monta"; P04: "Nació por: Servicio natural"; P09: la planilla explica cada columna (obligatoria u opcional, valores y reglas) y los errores de ejemplo incluyen edad que no coincide con la categoría y datos obligatorios faltantes |
+| 0.65 | 2026-12-09 | Francisco Garcia Martinez | Estilos: el contenido de cada pantalla queda centrado; P09: la zona para subir el archivo y la explicación de las columnas van una debajo de la otra, a todo el ancho |
