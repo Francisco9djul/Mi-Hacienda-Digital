@@ -51,7 +51,7 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Desbaste** | Descuento porcentual del peso del lote en la venta, por lo que pierde el animal entre el campo y la balanza (por ejemplo, 3 %). |
 | **Comisión** | Porcentaje que cobra la consignataria sobre la venta (por ejemplo, 4 %). |
 | **Ternero al pie** | Ternero que todavía está con la madre, sin destetar. En Los Álamos no tiene caravana hasta el destete o la venta, salvo si se lo compró ya caravaneado. En el sistema no se registra uno por uno: cuenta en los **animales sin identificar** hasta que se lo da de alta con su caravana. |
-| **Animales sin identificar** | Cantidad de animales del campo que no tienen caravana (en general, terneros al pie). Es un único número, sin categoría: lo fija el productor y lo mueven la parición, la compra de vacas con ternero, las altas y las muertes sin identificar (RN-034). Lo que se les hace (vacunas, tratamientos) queda en la jornada, sin ficha. |
+| **Animales sin identificar** | Cantidad de animales del campo que no tienen caravana (en general, terneros al pie). Es un único número, sin categoría: sale del **conteo de cabezas** que carga el productor (total contado − animales con caravana) y entre conteos lo mueven la parición, la compra de vacas con ternero, las altas y las muertes sin identificar (RN-034). Lo que se les hace (vacunas, tratamientos) queda en la jornada, sin ficha. |
 | **Aborto** | Pérdida de la preñez antes del término. |
 | **Período de retiro / carencia** | Días después de un tratamiento en los que el animal no puede ir a faena ni su leche al consumo. |
 | **Serie** | Identificación de la tanda de fabricación de un producto (lo que en otros productos se llama lote), junto con su laboratorio y vencimiento. El productor la anota en cada vacunación y desparasitación, para saber con qué vacunó. La misma vacuna puede venir de laboratorios distintos: el laboratorio va con la serie. |
@@ -136,3 +136,4 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | 0.30 | 2026-12-09 | Francisco Garcia Martinez | Ternero, Vaquillona y Torito: el paso a vaquillona o torito es a los 12 meses |
 | 0.31 | 2026-12-09 | Francisco Garcia Martinez | Toro desde los 24 meses |
 | 0.32 | 2026-12-09 | Francisco Garcia Martinez | Servicio: "monta natural" pasa a "servicio natural" |
+| 0.33 | 2026-12-10 | Francisco Garcia Martinez | Animales sin identificar: salen del conteo del total de cabezas |

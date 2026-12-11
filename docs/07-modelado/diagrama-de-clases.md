@@ -36,13 +36,14 @@ classDiagram
         +int sinIdentificar
         +sumarSinIdentificar(cantidad, motivo, origen)
         +restarSinIdentificar(cantidad, motivo, origen) bool
-        +corregirSinIdentificar(cantidad, motivo, usuario)
+        +cargarConteo(fecha, cabezasContadas, usuario)
     }
     class MovimientoSinIdentificar {
         +Date fecha
         +int cambio
         +int cantidadResultante
         +MotivoSinIdentificar motivo
+        +int cabezasContadas
         +string observacion
         +Usuario usuario
         +bool anulado
@@ -54,7 +55,7 @@ classDiagram
         ALTA
         MUERTE
         CARAVANA_PERDIDA
-        CORRECCION
+        CONTEO
     }
     Establecimiento "1" *-- "*" MovimientoSinIdentificar : historial
     MovimientoSinIdentificar --> MotivoSinIdentificar
@@ -429,7 +430,7 @@ Clases que concentran la lógica que cruza varias entidades.
 classDiagram
     class ServicioAnimales {
         +alta(datos) Animal
-        +corregirSinIdentificar(cantidad, motivo) MovimientoSinIdentificar
+        +cargarConteo(fecha, cabezasContadas) MovimientoSinIdentificar
         +importar(planilla) ResultadoImportacion
         +buscar(filtros) List~Animal~
         +sugerirCambiosCategoria() List~CambioSugerido~
@@ -477,7 +478,7 @@ classDiagram
 - `Animal.categoriaSugerida()` implementa la RN-006 y `Tacto.calcularFechaProbableParto()` la RN-008.
 - La `Paricion` implementa la RN-005: guarda sexo, pelaje y estado de cada `Cria` (un valor del evento, no un `Animal`) y suma `criasVivas()` a `Establecimiento.sinIdentificar`.
 - `Caravana` implementa la RN-001 y la RN-013. Un animal tiene **al menos una** caravana vigente (`hasta` vacío) y **como mucho una de cada tipo**: la de número (`VISUAL`, por ejemplo AB123 B081) y la electrónica (`ELECTRONICA`, el chip). En el alta, el productor elige qué caravana tiene (de número, electrónica o las dos). `Animal.agregarCaravana()` cierra solo la vigente **del mismo tipo** (le pone `hasta`) y abre la nueva: así se agrega el chip a una vaca vieja sin perder su caravana de número, o se recaravanea la de número. El chip es único del animal y no se reemplaza: si se cargó mal, se usa `corregirCaravana()`. Las cerradas quedan en el historial y se pueden buscar. `identificacion()` muestra la de número vigente y, si no tiene, la electrónica. `ServicioJornadas.resolverCaravanas()` y `ServicioAnimales.buscar()` buscan en las vigentes de los dos tipos (la electrónica también por sus últimos dígitos). `Establecimiento.cuig` es el código del establecimiento (AB123): al cargar la caravana de número de un animal del campo, el productor escribe solo el número del animal y el servicio completa el código. `Caravana.numero` guarda el número completo, así que cambiar `cuig` no modifica las caravanas ya cargadas. `Animal.agregarCaravana()` también se usa al recaravanear (cierra la vigente del mismo tipo con la fecha) y `Animal.corregirCaravana()` corrige una mal escrita sin dejar caravana anterior (queda en la auditoría).
-- `Establecimiento.sinIdentificar` implementa la RN-034: un único número de animales sin caravana, sin categoría. Cada cambio crea un `MovimientoSinIdentificar` (parición, compra con terneros al pie, alta de un animal del campo, baja por caravana perdida, muerte sin identificar o corrección del administrador). `Animal.darDeBaja()` con el motivo `CARAVANA_PERDIDA` cierra sus caravanas y suma 1 a `sinIdentificar`, sin bajar el stock total (RN-021). `restarSinIdentificar()` devuelve `false` si el número quedaría negativo: el servicio avisa y lo deja en 0. Los animales sin identificar de una vacunación, desparasitación o castración solo se guardan como cantidad en `Jornada.sinIdentificar`.
+- `Establecimiento.sinIdentificar` implementa la RN-034: un único número de animales sin caravana, sin categoría. Cada cambio crea un `MovimientoSinIdentificar` (parición, compra con terneros al pie, alta de un animal del campo, baja por caravana perdida, muerte sin identificar o conteo del administrador). `cargarConteo()` calcula `sinIdentificar` como las cabezas contadas menos los animales con caravana activos y rechaza un conteo menor que estos. `Animal.darDeBaja()` con el motivo `CARAVANA_PERDIDA` cierra sus caravanas y suma 1 a `sinIdentificar`, sin bajar el stock total (RN-021). `restarSinIdentificar()` devuelve `false` si el número quedaría negativo: el servicio avisa y lo deja en 0. Los animales sin identificar de una vacunación, desparasitación o castración solo se guardan como cantidad en `Jornada.sinIdentificar`.
 - `Evento.validar()` aplica la RN-002 (animal activo), la RN-003 (solo hembras en eventos reproductivos) y la RN-007 (fechas válidas).
 - `Evento.anular()` implementa la RNF-014 y la RN-011 (solo el administrador, con auditoría).
 - Un `EventoSanitario` de tratamiento pertenece a su `caso` de enfermedad y toma de él el animal; la evolución es del caso (RN-030). En un caso sin identificar, `animal` queda vacío (RN-021). Si muere, resta 1 a `Establecimiento.sinIdentificar` (RN-028).
@@ -532,3 +533,4 @@ classDiagram
 | 0.38 | 2026-12-09 | Francisco Garcia Martinez | `Caravana`: el chip no se reemplaza, solo se corrige (RN-013) |
 | 0.39 | 2026-12-09 | Francisco Garcia Martinez | `EstadoAnimal.ANULADO`, `Animal.anularAlta()` y `deshacerBaja()` (RN-037) |
 | 0.40 | 2026-12-09 | Francisco Garcia Martinez | `TipoNacimiento.MONTA` pasa a `SERVICIO_NATURAL` |
+| 0.41 | 2026-12-10 | Francisco Garcia Martinez | `Establecimiento.cargarConteo()` reemplaza a `corregirSinIdentificar()`; `MotivoSinIdentificar.CONTEO` (RN-034) |

@@ -23,8 +23,8 @@
 | RF-013 | Genealogía | OE-01, OE-03 | M2 | HU-13 | CP-013 | S | 3 | Pendiente |
 | RF-014 | Importar desde planilla | OE-01 | M2 | HU-14 | CP-014, CP-014b | M | 3 | Pendiente |
 | RF-015 | Jornada: evento para varios animales | OE-01, OE-06 | M2 | HU-15 | CP-015 | M | 3 | Pendiente |
-| RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d, CP-016e, CP-016f, CP-016g, CP-016h | M | 4 | Pendiente |
-| RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-017d, CP-017e, CP-016d, CP-038f | M | 4 | Pendiente |
+| RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d, CP-016e, CP-016f, CP-016g, CP-016h, CP-016i | M | 4 | Pendiente |
+| RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-017d, CP-017e, CP-016d, CP-016i, CP-038f | M | 4 | Pendiente |
 | RF-018 | Plan sanitario anual | OE-02 | M3 | HU-18 | CP-018, CP-018d, CP-018e, CP-018f, CP-018g | M | 4 | Pendiente |
 | RF-019 | Alertas sanitarias | OE-02 | M3 | HU-19 | CP-019, CP-016b | M | 4 | Pendiente |
 | RF-020 | Historial sanitario | OE-02 | M3 | HU-20 | CP-020 | M | 4 | Pendiente |
@@ -111,7 +111,7 @@
 | RN-024 | RF-044 | CP-044 |
 | RN-025 | RF-013 | CP-013b |
 | RN-026 | RF-041 | CP-041b |
-| RN-027 | RF-016, RF-017, RF-019, RF-031, RF-047 | CP-016b, CP-016c, CP-016d, CP-017b, CP-047 |
+| RN-027 | RF-016, RF-017, RF-019, RF-031, RF-047 | CP-016b, CP-016c, CP-016d, CP-016i, CP-017b, CP-047 |
 | RN-028 | RF-030, RF-038 | CP-038d |
 | RN-029 | RF-038, RF-048 | CP-038e |
 | RN-030 | RF-017, RF-038 | CP-038f |
@@ -182,3 +182,4 @@
 | 0.42 | 2026-12-09 | Francisco Garcia Martinez | CP-006d, CP-014b y CP-043c; RN-035 y RN-036 también en RF-006, RF-014 y RF-043 |
 | 0.43 | 2026-12-09 | Francisco Garcia Martinez | Nueva RN-037; CP-049b y CP-049c en RF-049 |
 | 0.44 | 2026-12-09 | Francisco Garcia Martinez | CP-005k en RF-005 |
+| 0.45 | 2026-12-10 | Francisco Garcia Martinez | CP-016i en RF-016, RF-017 y RN-027 |

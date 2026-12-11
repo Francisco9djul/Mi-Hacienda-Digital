@@ -63,7 +63,7 @@
   - El registro anulado sigue visible en el historial, tachado y con su motivo, pero no cuenta en stock, alertas ni reportes.
   - Solo el administrador puede anular (RN-011), y cada anulación queda en la auditoría con usuario, fecha y motivo.
   - Antes de anular una jornada veo a cuántos animales afecta y tengo que confirmar.
-  - Desde la ficha puedo **anular el alta** de un animal que no existe (por ejemplo, cargado dos veces con caravanas distintas por error de tipeo): solo si no tiene eventos vigentes. Deja de contar en stock y reportes, su caravana queda libre y, si era del campo, vuelve +1 a los sin identificar (RN-037).
+  - Desde **Dar de baja**, con el motivo "Se cargó por error (anular el alta)", puedo **anular el alta** de un animal que no existe (por ejemplo, cargado dos veces con caravanas distintas por error de tipeo): si tiene eventos, se anulan con él (solo su registro en cada jornada). Deja de contar en stock y reportes, su caravana queda libre y, si era del campo, vuelve +1 a los sin identificar. No cuenta como baja ni aparece en los reportes de bajas (RN-037).
   - Puedo **deshacer una baja** mal hecha: el animal vuelve a activo y la baja queda anulada en su historial. Si el animal volvió de otro campo propio, uso el reingreso (RN-037).
 
 ### HU-50 — Trabajar según los permisos de mi rol
@@ -98,9 +98,10 @@
 **Como** productor, **quiero** corregir los datos de un animal, **para** mantener la información correcta.
 - RF-006 · Prioridad **M** · 1 pt
 - **Criterios de aceptación:**
-  - Desde **Editar** en la ficha corrijo los datos mal cargados: categoría (solo si se cargó mal; si el animal cambió de categoría, uso Cambiar categoría), sexo del ternero, edad, raza, pelaje, cómo nació y observaciones. El control de edad y categoría es el mismo que en el alta (RN-036). No edito el historial de eventos, y la caravana, el origen (ya restó de los sin identificar) y la madre (RN-025) se cambian desde la ficha. Cada cambio queda en la auditoría.
-  - Desde la ficha, con **Cambiar** en la caravana de número, elijo por qué: **se cargó mal escrita** (se corrige el número y no queda como anterior) o **le pusieron una caravana nueva** (recaravaneo, por ejemplo una vaca comprada a la que le pongo la caravana del campo cuando se le vence la suya: cargo la fecha y la anterior queda en su historial). En los dos casos se valida que no la tenga otro animal activo (RN-001, RN-013).
-  - Desde la ficha puedo **agregarle la caravana electrónica** a un animal que solo tenía la de número, con la fecha en que se la puse: queda con las dos. El chip es único del animal y no se reemplaza: si lo cargué mal escrito, lo corrijo con **Corregir** al lado del número, y el cambio queda en la auditoría (RN-013).
+  - La ficha solo muestra los datos: todas las modificaciones se hacen en **Editar**, para no confundir ver con cambiar.
+  - En **Editar** corrijo los datos mal cargados: categoría (solo si se cargó mal; si el animal cambió de categoría, uso Cambiar categoría), sexo del ternero, edad, raza, pelaje, cómo nació y observaciones. El control de edad y categoría es el mismo que en el alta (RN-036). No edito el historial de eventos ni el origen (ya restó de los sin identificar). La caravana y la madre (RN-025) se cambian con su botón, en la misma pantalla. Cada cambio queda en la auditoría.
+  - En Editar, con **Cambiar** en la caravana de número, elijo por qué: **se cargó mal escrita** (se corrige el número y no queda como anterior) o **le pusieron una caravana nueva** (recaravaneo, por ejemplo una vaca comprada a la que le pongo la caravana del campo cuando se le vence la suya: cargo la fecha y la anterior queda en su historial). En los dos casos se valida que no la tenga otro animal activo (RN-001, RN-013).
+  - En Editar puedo **agregarle la caravana electrónica** a un animal que solo tenía la de número, con la fecha en que se la puse: queda con las dos. El chip es único del animal y no se reemplaza: si lo cargué mal escrito, lo corrijo con **Corregir** al lado del número, y el cambio queda en la auditoría (RN-013).
   - Un animal dado de baja no puede editarse; si la baja estuvo mal, el administrador la deshace (RN-037).
 
 ### HU-07 — Dar de baja un animal
@@ -118,7 +119,7 @@
 **Como** productor, **quiero** encontrar rápido un animal o un grupo, **para** consultar o cargar datos.
 - RF-008 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Busco por caravana (total o parcial) desde un buscador visible en todas las pantallas.
+  - Busco por caravana (total o parcial), de número o electrónica (por ejemplo, el final del chip), desde un buscador visible en todas las pantallas.
   - Filtro por categoría, sexo, raza y estado (activo o baja).
   - El listado muestra la cantidad de resultados y se puede exportar (RF-033).
 
@@ -231,14 +232,16 @@
   - El sistema descuenta los rollos del stock y muestra cuántos quedan ("quedan 9 rollos").
   - Puedo cargar la entrada de rollos o silo al stock.
 
-### HU-52 — Ver y corregir los animales sin identificar
-**Como** productor, **quiero** ver cuántos animales sin caravana tengo y corregir el número cuando cuento la hacienda, **para** que el total del sistema coincida con el que cuento en el campo.
+### HU-52 — Ver los animales sin identificar y cargar el conteo de cabezas
+**Como** productor, **quiero** ver cuántos animales sin caravana tengo y cargar el total cuando cuento la hacienda, **para** que el total del sistema coincida con el que cuento en el campo.
 - RF-052 · Prioridad **M** · 2 pts
-- Decisión del alumno (2026-12-08). ⚠️ Supuesto — a validar con el productor.
+- Decisión del alumno (2026-12-08; conteo del total, 2026-12-10). ⚠️ Supuesto — a validar con el productor.
 - **Criterios de aceptación:**
-  - Veo un único número de animales sin identificar, sin categoría, en el tablero y en el stock (RN-034).
-  - Veo el historial de cambios: fecha, cambio (+1, −3…), motivo (parición, alta, compra, muerte, corrección) y quién lo hizo.
-  - Si soy administrador, lo corrijo escribiendo la cantidad real (por ejemplo, conté 90 cabezas y tengo 80 con caravana: escribo 10) con un motivo. Queda en la auditoría.
+  - Veo un único número de animales sin identificar, sin categoría, en el tablero, en el stock y en la pestaña **Sin identificar** de Animales, junto con el total de cabezas, los que tienen caravana y el último conteo (RN-034).
+  - Veo el historial de cambios: fecha, cambio (+1, −3…), motivo (parición, alta, compra, muerte, conteo) y quién lo hizo.
+  - Si soy administrador, cargo el **total de cabezas que conté**, con la fecha, y el sistema calcula los sin identificar (por ejemplo, conté 191 y hay 174 con caravana: quedan 17, y me muestra la diferencia con lo que esperaba). Queda en la auditoría.
+  - Si cargo menos cabezas que las que tienen caravana, no me deja guardar y me avisa que revise si falta cargar alguna baja.
+  - Entre un conteo y otro, el número se ajusta solo con los partos, las compras, las altas y las muertes.
   - Nunca queda en negativo: si una carga lo dejaría por debajo de 0, el sistema avisa y queda en 0.
 
 ## M3 — Sanidad
@@ -257,7 +260,7 @@
   - Si no me acuerdo de la caravana, cargo el animal por **categoría** y, si quiero, con **pelaje**, **observación** y **cantidad** (1 por defecto), para reconocerlo después; por ejemplo, "vaca, colorada, la que estaba renga" (RN-027). No puedo poner más de los que hay en esa categoría.
   - Si faltaron varios sin ningún dato, cargo una sola fila (por ejemplo, "3 vacas") y más adelante le agrego el detalle a cada una.
   - Todo animal que no se vacunó me queda con un **aviso**, esté identificado o no, hasta que lo resuelvo (HU-47).
-  - No se carga la dosis. A un animal suelto lo puedo vacunar desde su ficha.
+  - No se carga la dosis. No vacuno animales sueltos desde la ficha: si uno no pasó por la manga (estaba apartado, enfermo) y lo vacuno después, lo **sumo a la jornada** ya cargada, con la fecha en que se le aplicó y la serie de la jornada u otra, y cuenta para el plan (RN-027). Lo mismo con las desparasitaciones.
   - No elijo la dosis: el sistema sabe si a cada animal le toca la 1.ª o la 2.ª y me muestra cuántos de cada una (RN-015).
   - Si la fecha está fuera de la ventana del plan, la vacuna igual cuenta para esa campaña y queda marcada como adelantada o fuera de término (RN-031). Si es una vacuna extra (por ejemplo, por un brote), marco "Es una vacuna extra (no cuenta para el plan)": queda anotada y el plan me sigue avisando cuando toque.
   - Si la serie ya estaba vencida a la fecha de vacunación, el sistema me avisa; si guardo igual, queda marcada como "serie vencida" en el historial (RN-033).
@@ -604,3 +607,9 @@
 | 0.54 | 2026-12-09 | Francisco Garcia Martinez | HU-06: la caravana electrónica solo se corrige; el cambio por recaravaneo es solo para la de número |
 | 0.55 | 2026-12-09 | Francisco Garcia Martinez | HU-49: anular el alta de un animal y deshacer una baja; HU-06 lo referencia (RN-037) |
 | 0.56 | 2026-12-09 | Francisco Garcia Martinez | HU-05: edad, raza, pelaje y cómo nació obligatorios; "servicio natural"; HU-14: la planilla explica cada columna y sus errores |
+| 0.57 | 2026-12-09 | Francisco Garcia Martinez | HU-06: la ficha es solo de lectura; caravana, chip y madre se modifican en Editar |
+| 0.58 | 2026-12-10 | Francisco Garcia Martinez | HU-49: anular el alta desde Dar de baja, con el motivo "Se cargó por error" |
+| 0.59 | 2026-12-10 | Francisco Garcia Martinez | HU-49: anular el alta anula también los eventos del animal |
+| 0.60 | 2026-12-10 | Francisco Garcia Martinez | HU-16: el animal que faltó se suma a la jornada ya cargada; sin vacunas sueltas desde la ficha |
+| 0.61 | 2026-12-10 | Francisco Garcia Martinez | HU-08: búsqueda por caravana de número o electrónica |
+| 0.62 | 2026-12-10 | Francisco Garcia Martinez | HU-52: cargar el conteo del total de cabezas en vez de escribir los sin identificar; pestaña en Animales |

@@ -25,13 +25,13 @@
 
       <div class="campo">
         <label for="car">Caravana de número</label>
-        <input class="input mono" id="car" value="AB123 B081" readonly tabindex="-1" style="background:var(--gris-claro)">
-        <span class="ayuda">Para corregirla o recaravanear, usá <a href="animal-ficha.html">Cambiar</a> en la ficha: así queda el historial de caravanas.</span>
+        <div class="fila-inputs"><input class="input mono" id="car" value="AB123 B081" readonly tabindex="-1" style="background:var(--gris-claro)"><button class="btn btn-chico" type="button" data-abrir="modal-caravana">Cambiar</button></div>
+        <span class="ayuda">Por un error de carga o porque le pusieron una nueva (recaravaneo). La anterior queda en el historial de caravanas.</span>
       </div>
       <div class="campo">
         <label for="care">Caravana electrónica</label>
-        <input class="input" id="care" value="— (no tiene)" readonly tabindex="-1" style="background:var(--gris-claro)">
-        <span class="ayuda">Se agrega o se corrige desde la ficha.</span>
+        <div class="fila-inputs"><input class="input" id="care" value="— (no tiene)" readonly tabindex="-1" style="background:var(--gris-claro)"><button class="btn btn-chico" type="button" data-abrir="modal-chip">Agregar</button></div>
+        <span class="ayuda">El chip es único del animal: no se cambia. Si se cargó mal, acá aparece <strong>Corregir</strong>.</span>
       </div>
 
       <p class="seccion-form completo">Categoría y sexo</p>
@@ -118,8 +118,8 @@
 
       <div class="campo">
         <label for="madre">Madre (caravana)</label>
-        <input class="input mono" id="madre" value="CD456 A033" readonly tabindex="-1" style="background:var(--gris-claro)">
-        <span class="ayuda">Para cambiarla, usá <a href="animal-ficha.html">Corregir</a> en la ficha: pide el motivo y recalcula los índices (RN-025).</span>
+        <div class="fila-inputs"><input class="input mono" id="madre" value="CD456 A033" readonly tabindex="-1" style="background:var(--gris-claro)"><button class="btn btn-chico" type="button" data-abrir="modal-madre">Corregir</button></div>
+        <span class="ayuda">Pide el motivo y recalcula los índices (RN-025).</span>
       </div>
       <div class="campo completo">
         <span class="label">Nacimiento <span class="req">*</span></span>
@@ -153,7 +153,7 @@
 
       <div class="campo completo">
         <label for="obs">Observaciones</label>
-        <textarea class="input" id="obs" placeholder="Algo para recordar de este animal"></textarea>
+        <textarea class="input" id="obs" placeholder="Algo para recordar de este animal">Mansa en la manga. Tuvo un parto difícil en 2023.</textarea>
       </div>
     </div>
 
@@ -253,6 +253,79 @@
   function categoria(c) { document.getElementById("c-sexo").classList.toggle("oculto", c !== "ternero"); }
   validarCategoria();
 </script>
+
+<!-- Modal: agregar caravana electrónica (RN-013) -->
+<div class="modal-fondo" id="modal-chip">
+  <div class="modal" role="dialog" style="max-width:500px">
+    <div class="modal-cab"><h2>Caravana electrónica — AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid">
+        <div class="campo"><label>Fecha</label><input class="input" type="date" value="2026-12-08"></div>
+        <div class="campo"><label>Número del chip <span class="req">*</span></label><input class="input mono" inputmode="numeric" placeholder="15 números, por ejemplo 032000012345678"></div>
+      </div>
+      <p class="chico mt">La caravana de número sigue igual. El chip es único del animal y no se cambia: si lo cargaste mal, lo corregís con <strong>Corregir</strong> al lado del número.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Caravana electrónica agregada">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Modal: cambiar la caravana de número (RF-006, RN-013) -->
+<div class="modal-fondo" id="modal-caravana">
+  <div class="modal" role="dialog" style="max-width:540px">
+    <div class="modal-cab"><h2>Cambiar caravana — AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid">
+        <div class="campo completo"><span class="label">¿Por qué la cambiás? <span class="req">*</span></span>
+          <div class="opciones">
+            <label><input type="radio" name="motcar" value="error" checked onchange="motivoCaravana(this.value)"> Se cargó mal escrita</label>
+            <label><input type="radio" name="motcar" value="nueva" onchange="motivoCaravana(this.value)"> Le pusieron una caravana nueva (recaravaneo)</label>
+          </div>
+          <span class="ayuda" id="ayuda-error">Se corrige el número. La caravana mal escrita no queda como anterior.</span>
+          <span class="ayuda oculto" id="ayuda-nueva">Ej.: una vaca comprada que recaravaneás con la caravana del campo cuando se le vence la suya. La anterior queda en su historial con la fecha y se la sigue encontrando al buscarla.</span>
+        </div>
+        <div class="campo">
+          <label for="car-nueva">Caravana nueva <span class="req">*</span></label>
+          <div class="fila-inputs">
+            <strong class="mono" id="car-pref" title="Código del establecimiento (Configuración)">AB123</strong>
+            <input class="input mono oculto" id="car-pref-otro" placeholder="JK567" style="max-width:7rem" aria-label="Código del campo de origen">
+            <input class="input mono" id="car-nueva" placeholder="B081" aria-label="Número del animal">
+          </div>
+          <label class="chico"><input type="checkbox" onchange="caravanaOtroCampo(this.checked)"> Es de otro establecimiento</label>
+        </div>
+        <div class="campo oculto" id="c-car-fecha"><label for="car-fecha">Fecha en que se la pusieron <span class="req">*</span></label><input class="input" id="car-fecha" type="date" value="2026-12-09"></div>
+      </div>
+      <p class="chico mt">No puede ser la caravana de otro animal activo. La caravana electrónica sigue igual.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Caravana cambiada">Guardar</button></div>
+  </div>
+</div>
+<script>
+  function motivoCaravana(m) {
+    document.getElementById("c-car-fecha").classList.toggle("oculto", m !== "nueva");
+    document.getElementById("ayuda-error").classList.toggle("oculto", m !== "error");
+    document.getElementById("ayuda-nueva").classList.toggle("oculto", m !== "nueva");
+  }
+  function caravanaOtroCampo(si) {
+    document.getElementById("car-pref").classList.toggle("oculto", si);
+    document.getElementById("car-pref-otro").classList.toggle("oculto", !si);
+  }
+</script>
+
+<!-- Modal: corregir la madre (RF-013, RN-025) -->
+<div class="modal-fondo" id="modal-madre">
+  <div class="modal" role="dialog" style="max-width:480px">
+    <div class="modal-cab"><h2>Corregir la madre</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid">
+        <div class="campo"><label>Madre actual</label><input class="input mono" value="CD456 A033" disabled></div>
+        <div class="campo"><label>Madre correcta <span class="req">*</span></label><input class="input mono" value="CD456 A040"></div>
+        <div class="campo completo"><label>Motivo <span class="req">*</span></label><input class="input" value="Se anotó mal: el ternero era de otra vaca"></div>
+      </div>
+      <p class="chico mt">El cambio queda en la auditoría y los índices se recalculan.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Madre corregida">Guardar</button></div>
+  </div>
+</div>
 
 </body>
 </html>

@@ -413,6 +413,15 @@ textarea.input { min-height: 96px; resize: vertical; }
 
 /* ---------- Ficha del animal ---------- */
 .ficha-cab { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.ficha-cab.apilada { flex-direction: column; align-items: flex-start; gap: .6rem; }
+.ficha-etiquetas { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 0; }
+/* Siempre primero la categoría; después la caravana de número (amarilla) y, si tiene chip, la electrónica (azul). Sin caravana de número, solo la azul. */
+.categoria-grande {
+  background: var(--verde-osc); color: #fff; border-radius: 14px;
+  padding: .7rem 1.2rem; font-weight: 800; font-size: 2rem; line-height: 1;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12);
+}
+.caravana-grande.electronica { background: var(--azul); color: #fff; }
 .caravana-grande {
   background: #f2c14e; color: #3b2a00; border-radius: 14px 14px 14px 30px;
   padding: .7rem 1.2rem; font-family: Consolas, monospace; font-weight: 800; font-size: 2rem; line-height: 1;

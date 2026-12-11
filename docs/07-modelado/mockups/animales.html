@@ -14,7 +14,7 @@
   <div class="encabezado">
     <div>
       <h1>Animales</h1>
-      <p>174 animales con caravana · además, <a href="reproduccion.html#sin-identificar">15 sin identificar</a>, que no se listan uno por uno · 3 apartados</p>
+      <p>174 animales con caravana · además, <a href="#sin-identificar" onclick="document.querySelector('[data-tab=sin-identificar]').click()">15 sin identificar</a>, que no se listan uno por uno · 3 apartados</p>
     </div>
     <div class="acciones">
       <a class="btn" href="importar.html"><i data-ico="importar"></i> Importar planilla</a>
@@ -22,10 +22,17 @@
     </div>
   </div>
 
+  <div data-tabs-ambito>
+  <div class="tabs">
+    <button data-tab="con-caravana" class="activo">Con caravana (174)</button>
+    <button data-tab="sin-identificar">Sin identificar (15)</button>
+  </div>
+
+  <div class="tab-panel activo" id="con-caravana">
   <form class="filtros">
     <div class="campo">
-      <label for="f-car">Caravana</label>
-      <input class="input" id="f-car" placeholder="Ej: AB123 B081 o el final del chip">
+      <label for="f-car">Caravana de número o electrónica</label>
+      <input class="input" id="f-car" placeholder="Ej: B081, AB123 B081 o 0123456789 (el chip)" title="Busca en las dos caravanas, entera o una parte (por ejemplo, el final)">
     </div>
     <div class="campo">
       <label for="f-cat">Categoría</label>
@@ -60,7 +67,7 @@
       </thead>
       <tbody>
         <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B081</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">5a 1m</td><td data-label="Estado"><span class="badge warn">Preñada · sin parir</span></td><td data-label="Último peso" class="num">—</td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B094</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 3m</td><td data-label="Estado"><span class="badge ok">Parida 12/08</span></td><td data-label="Último peso" class="num">—</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B094</a><br><small class="mono">Chip 982 000123456789</small></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 3m</td><td data-label="Estado"><span class="badge ok">Parida 12/08</span></td><td data-label="Último peso" class="num">—</td></tr>
         <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B102</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Colorado</td><td data-label="Edad" class="num" title="Estimada por los dientes: hoy, rasamiento de pinzas (en el alta, boca llena)">≈ 6a 0m <small>(dientes)</small></td><td data-label="Estado"><span class="badge ok">Parida 03/08</span></td><td data-label="Último peso" class="num">—</td></tr>
         <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C015</a></td><td data-label="Categoría">Vaquillona</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 2m</td><td data-label="Estado"><span class="badge info">En servicio</span></td><td data-label="Último peso" class="num">212 kg</td></tr>
         <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C022</a></td><td data-label="Categoría">Novillito</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 1m</td><td data-label="Estado"><span class="badge danger">Carbunclo pendiente</span></td><td data-label="Último peso" class="num">205 kg</td></tr>
@@ -81,8 +88,79 @@
     </div>
   </div>
 
+  </div>
+
+    <div class="tab-panel mt" id="sin-identificar">
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>Los animales sin caravana <strong>no se cargan uno por uno</strong>: son un solo número, sin categoría. Cuando contás la hacienda, cargá <strong>cuántas cabezas contaste</strong> y el sistema calcula los sin identificar (total − con caravana). Entre un conteo y otro se ajusta solo: cada cría viva suma 1 y cada animal del campo que caravaneás y das de alta resta 1. Lo que se les hace (vacunas, castración, tratamientos) queda en la jornada, no en una ficha.</div></div>
+      <div class="grilla g-4">
+        <div class="card kpi"><div class="etiqueta">Total de cabezas</div><div class="valor">189</div><div class="detalle">174 con caravana + 15 sin identificar</div></div>
+        <div class="card kpi"><div class="etiqueta">Sin identificar hoy</div><div class="valor">15</div><div class="detalle">sin caravana ni categoría</div></div>
+        <div class="card kpi"><div class="etiqueta">Último conteo</div><div class="valor" style="font-size:1.5rem;margin:.9rem 0">05/08/2026</div><div class="detalle">181 cabezas · se esperaban 179 (+2)</div></div>
+        <div class="card kpi"><div class="etiqueta">Parición 2026</div><div class="valor">+88</div><div class="detalle">90 nacidos · 2 muertos al nacer</div></div>
+              </div>
+      <h3 class="mt">Historial de cambios</h3>
+      <div class="tabla-wrap responsive">
+        <table class="tabla">
+          <thead><tr><th>Fecha</th><th>Motivo</th><th>Detalle</th><th class="num">Cambio</th><th class="num">Quedan</th><th>Cargó</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Fecha">01/10/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B087</a> · macho negro</td><td data-label="Cambio" class="num">+1</td><td data-label="Quedan" class="num">15</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">30/09/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B140</a> · hembra colorada</td><td data-label="Cambio" class="num">+1</td><td data-label="Quedan" class="num">14</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">25/09/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternero <a class="mono" href="animal-ficha.html">AB123 C120</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">13</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">25/09/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternero <a class="mono" href="animal-ficha.html">AB123 C119</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">14</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">12/09/2026</td><td data-label="Motivo"><span class="badge danger">Muerte</span></td><td data-label="Detalle">Ternero colorado, diarrea (caso sin identificar)</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">30</td><td data-label="Cargó">Pedro</td></tr>
+            <tr><td data-label="Fecha">05/08/2026</td><td data-label="Motivo"><span class="badge">Conteo</span></td><td data-label="Detalle">181 cabezas contadas · se esperaban 179 · "Conteo en la manga"</td><td data-label="Cambio" class="num">+2</td><td data-label="Quedan" class="num">8</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">21/07/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B121</a> · mellizos, 2 colorados</td><td data-label="Cambio" class="num">+2</td><td data-label="Quedan" class="num">6</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">10/05/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternera <a class="mono" href="animal-ficha.html">AB123 C051</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">0</td><td data-label="Cargó">Juan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chico mt">Mostrando los últimos 8 de 214 movimientos. Cada animal que caravaneás y das de alta en <a href="animal-nuevo.html">Nuevo animal</a> resta 1 y queda como un movimiento aparte.</p>
+      <div class="form-pie"><a class="btn" href="jornada-nueva.html?tipo=castrar">Castrar</a><a class="btn" href="animal-nuevo.html">Dar de alta un animal</a><button class="btn btn-primario" type="button" data-abrir="modal-conteo">Cargar un conteo</button></div>
+    </div>
+  </div>
+
 </main>
 
+
+<div class="modal-fondo" id="modal-conteo">
+  <div class="modal" role="dialog" aria-labelledby="t-conteo" style="max-width:560px">
+    <div class="modal-cab"><h2 id="t-conteo">Cargar un conteo de cabezas</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <p>Hoy figuran <strong>174</strong> con caravana y <strong>15</strong> sin identificar: <strong>189</strong> cabezas en total.</p>
+      <div class="form-grid">
+        <div class="campo"><label>Fecha del conteo <span class="req">*</span></label><input class="input" type="date" value="2026-12-10"></div>
+        <div class="campo"><label for="conteo-total">¿Cuántas cabezas contaste en total? <span class="req">*</span></label><input class="input" id="conteo-total" type="number" min="0" value="191" oninput="calcularConteo()"></div>
+        <div class="campo completo"><label>Observación</label><input class="input" placeholder="Ej.: Conteo en la manga, al vacunar"></div>
+      </div>
+      <div class="aviso info mt" id="conteo-resultado"></div>
+      <p class="chico mt">Solo el administrador puede cargarlo. La diferencia con lo que esperaba el sistema queda en el historial y en la auditoría.</p>
+    </div>
+    <div class="modal-pie">
+      <button class="btn" data-cerrar>Cancelar</button>
+      <button class="btn btn-primario" id="conteo-guardar" data-guardar="Conteo guardado. Quedó en el historial.">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function calcularConteo() {
+  const conCaravana = 174, hoy = 15;
+  const total = parseInt(document.getElementById("conteo-total").value, 10);
+  const caja = document.getElementById("conteo-resultado");
+  const boton = document.getElementById("conteo-guardar");
+  if (isNaN(total)) { caja.className = "aviso info mt"; caja.innerHTML = "Escribí cuántas cabezas contaste."; boton.disabled = true; return; }
+  if (total < conCaravana) {
+    caja.className = "aviso danger mt";
+    caja.innerHTML = "Contaste <strong>" + total + "</strong>, menos que los <strong>" + conCaravana + "</strong> que tienen caravana: revisá si falta cargar alguna baja.";
+    boton.disabled = true; return;
+  }
+  const sinId = total - conCaravana, dif = sinId - hoy;
+  caja.className = "aviso info mt";
+  caja.innerHTML = total + " contadas − " + conCaravana + " con caravana = <strong>" + sinId + " sin identificar</strong> (hoy figuran " + hoy + ": " + (dif > 0 ? "+" + dif : dif === 0 ? "sin cambios" : dif) + ").";
+  boton.disabled = false;
+}
+calcularConteo();
+</script>
 
 </body>
 </html>

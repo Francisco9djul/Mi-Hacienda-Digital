@@ -13,20 +13,20 @@ El recorrido de todas las pantallas está descripto en `flujos-mockups.pdf`, que
 | P01 | Inicio de sesión | [login.html](mockups/login.html) | RF-001 |
 | P01b | Recuperar contraseña | [recuperar.html](mockups/recuperar.html) | RF-002 |
 | P02 | Tablero de inicio (con los animales sin identificar) | [inicio.html](mockups/inicio.html) | RF-034, RF-019, RF-027, RF-052 |
-| P03 | Listado de animales | [animales.html](mockups/animales.html) | RF-008, RF-033 |
-| P04 | Ficha del animal (con modales de caravana electrónica, baja, anulación, pesada, enfermedad y categoría) | [animal-ficha.html](mockups/animal-ficha.html) | RF-007, RF-009, RF-010, RF-012, RF-013, RF-038, RF-049 |
+| P03 | Listado de animales (con la pestaña Sin identificar: total de cabezas, conteo e historial) | [animales.html](mockups/animales.html) | RF-008, RF-033, RF-052 |
+| P04 | Ficha del animal (datos solo de lectura; modales de baja (con el motivo "Se cargó por error", que anula el alta), anulación, pesada, enfermedad y categoría) | [animal-ficha.html](mockups/animal-ficha.html) | RF-007, RF-009, RF-010, RF-012, RF-013, RF-038, RF-049 |
 | P05 | Nuevo animal (se elige caravana de número, electrónica o las dos; en la de número solo el número del animal; de a uno, resta de los sin identificar, aviso de reingreso) | [animal-nuevo.html](mockups/animal-nuevo.html) | RF-005, RF-006, RF-042, RN-013, RN-034 |
-| P05b | Editar animal (corrige datos mal cargados; la caravana, el origen y la madre se cambian desde la ficha) | [animal-editar.html](mockups/animal-editar.html) | RF-006 |
+| P05b | Editar animal (único lugar donde se modifican los datos: corrige lo mal cargado, cambia la caravana, agrega o corrige el chip y corrige la madre; el origen no se edita) | [animal-editar.html](mockups/animal-editar.html) | RF-006 |
 | P06 | Nueva jornada (asistente de 3 pasos, 12 tipos: vacunar, enfermos, desparasitar, análisis, tacto, servicio, castración, destete, venta, compra, pesar, alimentación) | [jornada-nueva.html](mockups/jornada-nueva.html) | RF-015, RF-016, RF-017, RF-022, RF-023, RF-026, RF-038, RF-040, RF-041, RF-043, RF-046, RN-014, RN-018, RN-020, RN-021, RN-023, RN-026, RN-034 |
 | P07 | Registrar parto (una o dos crías, que suman a los sin identificar) | [paricion.html](mockups/paricion.html) | RF-024, RN-005, RN-016, RN-034 |
 | P08 | Reportes: stock, índices y conteo de parición, terneros (mortalidad y enfermedades), ventas, compras y cobros en cuotas, bajas, cobertura | [reportes.html](mockups/reportes.html) | RF-028 a RF-033, RF-039, RF-041, RF-043 |
 | P09 | Importar planilla | [importar.html](mockups/importar.html) | RF-014 |
 | P10 | Jornadas | [jornadas.html](mockups/jornadas.html) | RF-015, RF-020 |
-| P11 | Detalle de jornada | [jornada-detalle.html](mockups/jornada-detalle.html) | RF-020, RF-047, RF-049 |
+| P11 | Detalle de jornada (con "Sumar un animal que faltó") | [jornada-detalle.html](mockups/jornada-detalle.html) | RF-020, RF-047, RF-049 |
 | P12 | Pendientes (alertas) | [alertas.html](mockups/alertas.html) | RF-019, RF-027, RF-038, RF-047, RF-048 |
 | P13 | Sanidad (con animales enfermos y análisis) | [sanidad.html](mockups/sanidad.html) | RF-016, RF-017, RF-019, RF-020, RF-038, RF-040 |
 | P14 | Plan sanitario anual | [plan-sanitario.html](mockups/plan-sanitario.html) | RF-018 |
-| P15 | Reproducción (con los animales sin identificar y su historial) | [reproduccion.html](mockups/reproduccion.html) | RF-021 a RF-027, RF-052 |
+| P15 | Reproducción | [reproduccion.html](mockups/reproduccion.html) | RF-021 a RF-027 |
 | P16 | Catálogos | [catalogos.html](mockups/catalogos.html) | RF-035 |
 | P17 | Usuarios y auditoría | [usuarios.html](mockups/usuarios.html) | RF-003, RF-004, RF-050 |
 | P18 | Establecimiento y respaldo | [configuracion.html](mockups/configuracion.html) | RF-036, RF-037 |
@@ -336,3 +336,11 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.63 | 2026-12-09 | Francisco Garcia Martinez | P04: "Anular el alta" (solo si no tiene eventos vigentes, RN-037); P08 (bajas): "Deshacer" la baja con motivo (RN-037) |
 | 0.64 | 2026-12-09 | Francisco Garcia Martinez | P05, P05b y P06 (compra): edad, raza, pelaje y cómo nació obligatorios, y "servicio natural" en vez de "monta"; P04: "Nació por: Servicio natural"; P09: la planilla explica cada columna (obligatoria u opcional, valores y reglas) y los errores de ejemplo incluyen edad que no coincide con la categoría y datos obligatorios faltantes |
 | 0.65 | 2026-12-09 | Francisco Garcia Martinez | Estilos: el contenido de cada pantalla queda centrado; P09: la zona para subir el archivo y la explicación de las columnas van una debajo de la otra, a todo el ancho |
+| 0.66 | 2026-12-09 | Francisco Garcia Martinez | P04: los datos de la ficha son solo de lectura (se quitan Cambiar caravana, Agregar caravana electrónica y Corregir madre); P05b: esas tres acciones y sus modales pasan a Editar |
+| 0.67 | 2026-12-10 | Francisco Garcia Martinez | P04: sin botón "Anular el alta"; se anula desde Dar de baja con el motivo "Se cargó por error" (no cuenta como baja, RN-037) |
+| 0.68 | 2026-12-10 | Francisco Garcia Martinez | P04, Dar de baja: aviso con lo que implica cada motivo; el peso aparece solo en Venta y la causa solo en Muerte; observaciones en todos |
+| 0.69 | 2026-12-10 | Francisco Garcia Martinez | P04, Dar de baja: "Se cargó por error" anula también los eventos del animal (antes bloqueaba) |
+| 0.70 | 2026-12-10 | Francisco Garcia Martinez | P04: encabezado con etiquetas (primero la categoría, después la caravana de número en amarillo y la electrónica en azul; sin caravana de número, solo la azul); Datos con todos los datos (caravanas incluidas, categoría antes que sexo) y las observaciones |
+| 0.71 | 2026-12-10 | Francisco Garcia Martinez | P04: sin "Vacuna" en Registrar evento; P11: "Sumar un animal que faltó" (fecha propia, serie de la jornada u otra); P12: al resolver un faltante identificado se suma a la jornada (RN-027) |
+| 0.72 | 2026-12-10 | Francisco Garcia Martinez | P03: el buscador dice "Caravana de número o electrónica" y la lista muestra el chip debajo de la caravana |
+| 0.73 | 2026-12-10 | Francisco Garcia Martinez | P03: pestaña "Sin identificar" con total de cabezas, último conteo, historial y "Cargar un conteo" (calcula conteo − con caravana); sale de P15 (RN-034, RF-052) |
