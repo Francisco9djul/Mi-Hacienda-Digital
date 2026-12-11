@@ -344,3 +344,28 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.71 | 2026-12-10 | Francisco Garcia Martinez | P04: sin "Vacuna" en Registrar evento; P11: "Sumar un animal que faltó" (fecha propia, serie de la jornada u otra); P12: al resolver un faltante identificado se suma a la jornada (RN-027) |
 | 0.72 | 2026-12-10 | Francisco Garcia Martinez | P03: el buscador dice "Caravana de número o electrónica" y la lista muestra el chip debajo de la caravana |
 | 0.73 | 2026-12-10 | Francisco Garcia Martinez | P03: pestaña "Sin identificar" con total de cabezas, último conteo, historial y "Cargar un conteo" (calcula conteo − con caravana); sale de P15 (RN-034, RF-052) |
+| 0.74 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): si el conteo es menor que lo esperado, una ventana pregunta si contó bien y pide por qué hay menos (RN-034) |
+| 0.75 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): aviso en "Cargar un conteo" que explica cuándo contar (RN-034) |
+| 0.76 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): "Cargar un conteo" más ancho, campos uno debajo del otro (cabezas, fecha con la de hoy y observación) y cálculo de los sin identificar como una cuenta |
+| 0.77 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): la ventana "¿Las contaste bien?" muestra la misma cuenta de los sin identificar |
+| 0.78 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): aviso rojo del conteo menor que los animales con caravana como cuenta, con qué revisar |
+| 0.79 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): el conteo muestra en grande cuántos sin identificar suma o resta ("+2", "−3") |
+| 0.80 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): el aviso del conteo pide registrar antes partos, caravaneos, ventas, compras, traslados y muertes (RN-034) |
+| 0.81 | 2026-12-11 | Francisco Garcia Martinez | MVP (sin jornada de compra): P05 con origen "Comprado" pregunta si vino con un ternero al pie sin caravana, que suma 1 a los sin identificar; el aviso del conteo de P03 nombra los animales comprados (RN-034) |
+| 0.82 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): las tarjetas de total de cabezas, con caravana, sin identificar y último conteo pasan a la pestaña "Con caravana", arriba del listado; en "Sin identificar" queda la parición y el historial (RF-052) |
+| 0.83 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita la tarjeta de parición de la pestaña "Sin identificar" (es de Reproducción) |
+| 0.84 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): tarjetas de arriba del listado más chicas y sin descripción |
+| 0.85 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita del subtítulo la cantidad de animales con caravana y sin identificar (ya está en las tarjetas) |
+| 0.86 | 2026-12-11 | Francisco Garcia Martinez | Mockups y MVP: títulos de los módulos con la tipografía Bitter, más grandes (2.1rem; 1.7rem en el celular) |
+| 0.87 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): aviso de la pestaña "Sin identificar" más corto y simple |
+| 0.88 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): las tarjetas de total de cabezas, con caravana, sin identificar y último conteo también en la pestaña "Sin identificar" |
+| 0.89 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): el aviso de "Sin identificar" suma la compra con ternero al pie |
+| 0.90 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita la nota de debajo del historial de "Sin identificar" |
+| 0.91 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): "Cargar un conteo" pasa al encabezado, al lado de "Nuevo animal"; se quitan "Castrar" y "Dar de alta un animal" de la pestaña "Sin identificar" |
+| 0.92 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): botón "Cargar un conteo" en azul (nueva clase `btn-azul`) |
+| 0.93 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita del aviso del conteo la frase sobre lo que queda sin cargar |
+| 0.94 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): filtros por raza y pelaje (RF-008) |
+| 0.95 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): filtros de pelaje y estado más angostos y botón "Limpiar" en rojo (nueva clase `btn-rojo`) |
+| 0.96 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): filtros del listado en una sola fila (caravana con etiqueta corta, sexo, pelaje y estado angostos) |
+| 0.97 | 2026-12-11 | Francisco Garcia Martinez | Mockups y MVP: hover del botón rojo (`btn-rojo`) en rojo oscuro |
+| 0.98 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): los botones del encabezado cambian con la pestaña: "Importar planilla" y "Nuevo animal" en "Con caravana"; "Cargar un conteo" en "Sin identificar" (`data-solo-tab` en `app.js`) |

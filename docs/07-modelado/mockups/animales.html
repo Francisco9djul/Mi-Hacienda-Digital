@@ -14,11 +14,12 @@
   <div class="encabezado">
     <div>
       <h1>Animales</h1>
-      <p>174 animales con caravana · además, <a href="#sin-identificar" onclick="document.querySelector('[data-tab=sin-identificar]').click()">15 sin identificar</a>, que no se listan uno por uno · 3 apartados</p>
+      <p>3 apartados</p>
     </div>
     <div class="acciones">
-      <a class="btn" href="importar.html"><i data-ico="importar"></i> Importar planilla</a>
-      <a class="btn btn-primario" href="animal-nuevo.html"><i data-ico="mas"></i> Nuevo animal</a>
+      <a class="btn" href="importar.html" data-solo-tab="con-caravana"><i data-ico="importar"></i> Importar planilla</a>
+      <a class="btn btn-primario" href="animal-nuevo.html" data-solo-tab="con-caravana"><i data-ico="mas"></i> Nuevo animal</a>
+      <button class="btn btn-azul oculto" type="button" data-abrir="modal-conteo" data-solo-tab="sin-identificar">Cargar un conteo</button>
     </div>
   </div>
 
@@ -29,24 +30,38 @@
   </div>
 
   <div class="tab-panel activo" id="con-caravana">
-  <form class="filtros">
-    <div class="campo">
-      <label for="f-car">Caravana de número o electrónica</label>
-      <input class="input" id="f-car" placeholder="Ej: B081, AB123 B081 o 0123456789 (el chip)" title="Busca en las dos caravanas, entera o una parte (por ejemplo, el final)">
+  <div class="grilla g-4" style="margin-bottom:1rem;gap:.75rem">
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Total de cabezas</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">189</div></div>
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Con caravana</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">174</div></div>
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Sin identificar</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">15</div></div>
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Último conteo</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">05/08/2026</div></div>
+  </div>
+  <form class="filtros filtros-animales">
+    <div class="campo ancho">
+      <label for="f-car">Caravana</label>
+      <input class="input" id="f-car" placeholder="Número o chip" title="Busca en las dos caravanas, entera o una parte (por ejemplo, el final)">
     </div>
     <div class="campo">
       <label for="f-cat">Categoría</label>
       <select class="input" id="f-cat"><option>Todas</option><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Novillitos</option><option>Novillos</option><option>Toritos</option><option>Toros</option></select>
     </div>
-    <div class="campo">
+    <div class="campo angosto">
       <label for="f-sexo">Sexo</label>
       <select class="input" id="f-sexo"><option>Todos</option><option>Hembra</option><option>Macho</option></select>
     </div>
     <div class="campo">
+      <label for="f-raza">Raza</label>
+      <select class="input" id="f-raza"><option>Todas</option><option>Aberdeen Angus</option><option>Otra</option></select>
+    </div>
+    <div class="campo angosto">
+      <label for="f-pel">Pelaje</label>
+      <select class="input" id="f-pel"><option>Todos</option><option>Negro</option><option>Colorado</option></select>
+    </div>
+    <div class="campo angosto">
       <label for="f-est">Estado</label>
       <select class="input" id="f-est"><option>Activos</option><option>Apartados para vender o descartar</option><option>Dados de baja</option><option>Todos</option></select>
     </div>
-    <button class="btn" type="reset">Limpiar</button>
+    <button class="btn btn-rojo" type="reset">Limpiar</button>
   </form>
 
   <div class="pie-tabla" style="margin:0 0 .75rem">
@@ -91,13 +106,13 @@
   </div>
 
     <div class="tab-panel mt" id="sin-identificar">
-      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>Los animales sin caravana <strong>no se cargan uno por uno</strong>: son un solo número, sin categoría. Cuando contás la hacienda, cargá <strong>cuántas cabezas contaste</strong> y el sistema calcula los sin identificar (total − con caravana). Entre un conteo y otro se ajusta solo: cada cría viva suma 1 y cada animal del campo que caravaneás y das de alta resta 1. Lo que se les hace (vacunas, castración, tratamientos) queda en la jornada, no en una ficha.</div></div>
-      <div class="grilla g-4">
-        <div class="card kpi"><div class="etiqueta">Total de cabezas</div><div class="valor">189</div><div class="detalle">174 con caravana + 15 sin identificar</div></div>
-        <div class="card kpi"><div class="etiqueta">Sin identificar hoy</div><div class="valor">15</div><div class="detalle">sin caravana ni categoría</div></div>
-        <div class="card kpi"><div class="etiqueta">Último conteo</div><div class="valor" style="font-size:1.5rem;margin:.9rem 0">05/08/2026</div><div class="detalle">181 cabezas · se esperaban 179 (+2)</div></div>
-        <div class="card kpi"><div class="etiqueta">Parición 2026</div><div class="valor">+88</div><div class="detalle">90 nacidos · 2 muertos al nacer</div></div>
-              </div>
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div><strong>Acá están los animales que todavía no tienen caravana.</strong><ul style="margin:.3rem 0 .3rem 1.2rem;padding:0"><li>Nace un ternero: <strong>suma 1</strong>.</li><li>Comprás una vaca con un ternero al pie: el ternero <strong>suma 1</strong>.</li><li>Le ponés la caravana y lo das de alta: <strong>resta 1</strong>.</li><li>Se muere uno: <strong>resta 1</strong>.</li></ul>Si el número no coincide con lo que ves en el campo, contá la hacienda y cargá el conteo.</div></div>
+      <div class="grilla g-4" style="margin-bottom:1rem;gap:.75rem">
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Total de cabezas</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">189</div></div>
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Con caravana</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">174</div></div>
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Sin identificar</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">15</div></div>
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Último conteo</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">05/08/2026</div></div>
+      </div>
       <h3 class="mt">Historial de cambios</h3>
       <div class="tabla-wrap responsive">
         <table class="tabla">
@@ -114,8 +129,6 @@
           </tbody>
         </table>
       </div>
-      <p class="chico mt">Mostrando los últimos 8 de 214 movimientos. Cada animal que caravaneás y das de alta en <a href="animal-nuevo.html">Nuevo animal</a> resta 1 y queda como un movimiento aparte.</p>
-      <div class="form-pie"><a class="btn" href="jornada-nueva.html?tipo=castrar">Castrar</a><a class="btn" href="animal-nuevo.html">Dar de alta un animal</a><button class="btn btn-primario" type="button" data-abrir="modal-conteo">Cargar un conteo</button></div>
     </div>
   </div>
 
@@ -123,14 +136,15 @@
 
 
 <div class="modal-fondo" id="modal-conteo">
-  <div class="modal" role="dialog" aria-labelledby="t-conteo" style="max-width:560px">
+  <div class="modal" role="dialog" aria-labelledby="t-conteo" style="max-width:640px">
     <div class="modal-cab"><h2 id="t-conteo">Cargar un conteo de cabezas</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
     <div class="modal-cuerpo">
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div><strong>Antes de cargar el conteo, registrá todo lo que pasó hasta hoy:</strong><ul style="margin:.3rem 0 .5rem 1.2rem;padding:0"><li>los partos,</li><li>los animales que caravaneaste,</li><li>las ventas, compras y traslados,</li><li>las muertes.</li></ul><div style="margin-top:.5rem"><strong>Cuándo cargar el conteo:</strong> cuando el total que muestra el sistema no coincide con los animales que tenés en el campo.</div></div></div>
       <p>Hoy figuran <strong>174</strong> con caravana y <strong>15</strong> sin identificar: <strong>189</strong> cabezas en total.</p>
-      <div class="form-grid">
-        <div class="campo"><label>Fecha del conteo <span class="req">*</span></label><input class="input" type="date" value="2026-12-10"></div>
+      <div class="form-grid" style="grid-template-columns:1fr">
         <div class="campo"><label for="conteo-total">¿Cuántas cabezas contaste en total? <span class="req">*</span></label><input class="input" id="conteo-total" type="number" min="0" value="191" oninput="calcularConteo()"></div>
-        <div class="campo completo"><label>Observación</label><input class="input" placeholder="Ej.: Conteo en la manga, al vacunar"></div>
+        <div class="campo"><label for="conteo-fecha">Fecha del conteo <span class="req">*</span></label><input class="input" id="conteo-fecha" type="date"><span class="ayuda">Viene con la fecha de hoy. Cambiala si contaste otro día.</span></div>
+        <div class="campo"><label for="conteo-obs">Observación</label><input class="input" id="conteo-obs" placeholder="Ej.: Conteo en la manga, al vacunar"></div>
       </div>
       <div class="aviso info mt" id="conteo-resultado"></div>
       <p class="chico mt">Solo el administrador puede cargarlo. La diferencia con lo que esperaba el sistema queda en el historial y en la auditoría.</p>
@@ -138,6 +152,22 @@
     <div class="modal-pie">
       <button class="btn" data-cerrar>Cancelar</button>
       <button class="btn btn-primario" id="conteo-guardar" data-guardar="Conteo guardado. Quedó en el historial.">Guardar</button>
+      <button class="btn btn-primario" id="conteo-seguir" type="button" data-abrir="modal-menos" style="display:none">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-fondo" id="modal-menos">
+  <div class="modal" role="alertdialog" aria-labelledby="t-menos" style="max-width:560px">
+    <div class="modal-cab"><h2 id="t-menos">¿Las contaste bien?</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="aviso warn" id="menos-texto"></div>
+      <p class="mt">Si no estás seguro, volvé a contar. Si las contaste bien, contá por qué hay menos.</p>
+      <div class="campo completo"><label for="menos-obs">¿Por qué hay menos? <span class="req">*</span></label><textarea class="input" id="menos-obs" placeholder="Ej.: Murieron 2 terneros y no los cargué; faltan 2 vacas, hay que buscarlas" oninput="revisarMenos()"></textarea></div>
+    </div>
+    <div class="modal-pie">
+      <button class="btn" data-cerrar>Volver a contar</button>
+      <button class="btn btn-primario" id="menos-guardar" disabled onclick="document.getElementById('modal-conteo').classList.remove('abierto')" data-guardar="Conteo guardado con la observación. Quedó en el historial y en la auditoría.">Sí, las conté bien</button>
     </div>
   </div>
 </div>
@@ -148,17 +178,60 @@ function calcularConteo() {
   const total = parseInt(document.getElementById("conteo-total").value, 10);
   const caja = document.getElementById("conteo-resultado");
   const boton = document.getElementById("conteo-guardar");
+  const seguir = document.getElementById("conteo-seguir");
+  const esperado = conCaravana + hoy;
+  boton.style.display = ""; seguir.style.display = "none";
   if (isNaN(total)) { caja.className = "aviso info mt"; caja.innerHTML = "Escribí cuántas cabezas contaste."; boton.disabled = true; return; }
+  const fila = (texto, numero, extra) => '<div style="display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0;' + (extra || "") + '"><span>' + texto + '</span><span class="num">' + numero + '</span></div>';
   if (total < conCaravana) {
     caja.className = "aviso danger mt";
-    caja.innerHTML = "Contaste <strong>" + total + "</strong>, menos que los <strong>" + conCaravana + "</strong> que tienen caravana: revisá si falta cargar alguna baja.";
+    caja.innerHTML = '<div style="width:100%">'
+      + '<div style="font-weight:700;margin-bottom:.35rem">No puede haber menos cabezas que animales con caravana</div>'
+      + fila("Cabezas que contaste", total)
+      + fila("Animales con caravana en el sistema", conCaravana)
+      + fila("<strong>Faltan</strong>", "<strong>" + (conCaravana - total) + "</strong>", "border-top:2px solid currentColor;margin-top:.25rem;font-size:1.1rem")
+      + '<div style="margin-top:.5rem">Antes de guardar, fijate si:</div>'
+      + '<ul style="margin:.25rem 0 0 1.2rem;padding:0">'
+      + '<li>falta dar de baja algún animal vendido, muerto o llevado a otro campo,</li>'
+      + '<li>algún animal perdió la caravana, o</li>'
+      + '<li>te salteaste animales al contar.</li></ul></div>';
     boton.disabled = true; return;
   }
   const sinId = total - conCaravana, dif = sinId - hoy;
+  const n = Math.abs(dif), animales = n === 1 ? "animal" : "animales";
+  const color = dif > 0 ? "var(--verde-osc)" : dif < 0 ? "#9a4a00" : "var(--gris)";
+  const cambio = '<div style="display:flex;align-items:center;gap:.75rem;margin-top:.6rem;padding:.6rem .8rem;border-radius:8px;background:#fff;border:2px solid ' + color + ';color:' + color + '">'
+    + '<span style="font-size:1.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums">' + (dif > 0 ? "+" + dif : dif < 0 ? "−" + n : "0") + '</span>'
+    + '<span><strong>' + (dif > 0 ? "Vas a sumar " + n + " " + animales + " sin identificar"
+                       : dif < 0 ? "Vas a restar " + n + " " + animales + " sin identificar"
+                       : "No cambia la cantidad de sin identificar") + '</strong><br>'
+    + '<span style="font-size:.9rem">De ' + hoy + ' pasan a ' + sinId + '.</span></span></div>';
   caja.className = "aviso info mt";
-  caja.innerHTML = total + " contadas − " + conCaravana + " con caravana = <strong>" + sinId + " sin identificar</strong> (hoy figuran " + hoy + ": " + (dif > 0 ? "+" + dif : dif === 0 ? "sin cambios" : dif) + ").";
+  caja.innerHTML = '<div style="width:100%">'
+    + fila("Cabezas que contaste", total)
+    + fila("Menos los que tienen caravana", "− " + conCaravana)
+    + fila("<strong>Animales sin identificar</strong>", "<strong>" + sinId + "</strong>", "border-top:2px solid currentColor;margin-top:.25rem;font-size:1.1rem")
+    + cambio + '</div>';
   boton.disabled = false;
+  if (total < esperado) {
+    const faltan = esperado - total;
+    const menos = '<div class="chico">Contaste <strong>' + faltan + ' cabezas menos</strong> de las ' + esperado + ' que tenía el sistema.';
+    const popup = document.getElementById("menos-texto");
+    popup.innerHTML = caja.innerHTML;
+    popup.firstChild.insertAdjacentHTML("beforeend", menos + '</div>');
+    caja.className = "aviso warn mt";
+    caja.firstChild.insertAdjacentHTML("beforeend", menos + ' Al guardar te va a preguntar por qué.</div>');
+    boton.style.display = "none"; seguir.style.display = "";
+  }
 }
+function revisarMenos() {
+  document.getElementById("menos-guardar").disabled = !document.getElementById("menos-obs").value.trim();
+}
+(function () {
+  const d = new Date(), dos = n => String(n).padStart(2, "0");
+  const fecha = document.getElementById("conteo-fecha");
+  fecha.value = fecha.max = d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
+})();
 calcularConteo();
 </script>
 

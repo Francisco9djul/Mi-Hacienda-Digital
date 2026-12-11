@@ -59,7 +59,7 @@
 | RF-049 | Anular registros y jornadas | OE-05 | M1 | HU-49 | CP-049, CP-049b, CP-049c | M | 3 | Pendiente |
 | RF-051 | Productos guardados y su vencimiento | OE-02 | M3 | HU-51 | CP-051, CP-051b | M | 4 | Pendiente |
 | RF-050 | Permisos por rol | OE-05 | M1 | HU-50 | CP-050 | M | 3 | Pendiente |
-| RF-052 | Animales sin identificar: ver y corregir | OE-01, OE-04 | M2 | HU-52 | CP-052 | M | 3 | Pendiente |
+| RF-052 | Animales sin identificar: ver y corregir | OE-01, OE-04 | M2 | HU-52 | CP-052, CP-052b, CP-052c | M | 3 | Pendiente |
 
 ## Requisitos no funcionales
 
@@ -118,7 +118,7 @@
 | RN-031 | RF-016, RF-017, RF-018, RF-019, RF-031 | CP-018d, CP-018e, CP-018f |
 | RN-032 | RF-018, RF-019 | CP-018g |
 | RN-033 | RF-016, RF-017, RF-020, RF-051 | CP-016f, CP-017d |
-| RN-034 | RF-005, RF-007, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-007b |
+| RN-034 | RF-005, RF-007, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-052b, CP-052c, CP-007b |
 | RN-035 | RF-005, RF-014, RF-043 | CP-005h, CP-005i, CP-014b, CP-043c |
 | RN-036 | RF-005, RF-006, RF-010, RF-014, RF-043 | CP-005j, CP-006d, CP-010b, CP-010c, CP-010d, CP-014b, CP-043c |
 | RN-037 | RF-049 | CP-049b, CP-049c |
@@ -183,3 +183,4 @@
 | 0.43 | 2026-12-09 | Francisco Garcia Martinez | Nueva RN-037; CP-049b y CP-049c en RF-049 |
 | 0.44 | 2026-12-09 | Francisco Garcia Martinez | CP-005k en RF-005 |
 | 0.45 | 2026-12-10 | Francisco Garcia Martinez | CP-016i en RF-016, RF-017 y RN-027 |
+| 0.46 | 2026-12-11 | Francisco Garcia Martinez | CP-052b y CP-052c en RF-052 y RN-034 |

@@ -131,12 +131,21 @@
         <span class="label">Origen</span>
         <div class="opciones">
           <label><input type="radio" name="ori" onchange="origen(true)"> Del campo (estaba sin identificar)</label>
-          <label><input type="radio" name="ori" checked onchange="origen(false)"> Comprado</label>
+          <label><input type="radio" name="ori" checked onchange="origen(false, true)"> Comprado</label>
           <label><input type="radio" name="ori" onchange="origen(false)"> Viene de otro campo propio</label>
           <label><input type="radio" name="ori" onchange="origen(false)"> Otro</label>
         </div>
       </div>
       <div class="aviso info completo oculto" id="aviso-sin-id"><i data-ico="info"></i><div>Resta de los <strong>animales sin identificar</strong>: hoy hay 15 y quedan <strong id="quedan">14</strong>. El animal empieza su historial hoy: no se le pasan las vacunas que recibió cuando no tenía caravana.</div></div>
+      <div class="campo completo" id="c-al-pie">
+        <span class="label">¿Vino con un ternero al pie sin caravana?</span>
+        <div class="opciones">
+          <label><input type="radio" name="alpie" checked onchange="alPie(false)"> No</label>
+          <label><input type="radio" name="alpie" onchange="alPie(true)"> Sí</label>
+        </div>
+        <span class="ayuda">Si el ternero ya tiene caravana, dalo de alta aparte, como otro animal comprado.</span>
+      </div>
+      <div class="aviso info completo oculto" id="aviso-al-pie"><i data-ico="info"></i><div>El ternero suma 1 a los <strong>animales sin identificar</strong>: hoy hay 15 y pasan a <strong>16</strong>. Cuando lo caravanees, lo das de alta como "Del campo".</div></div>
 
       <div class="campo">
         <label for="madre">Madre (caravana)</label>
@@ -305,9 +314,13 @@
     });
   }
   function categoria(c) { document.getElementById("c-sexo").classList.toggle("oculto", c !== "ternero"); }
-  function origen(campo) { delCampo = campo; actualizar(); }
+  var comprado = true, conTernero = false;
+  function origen(campo, compra) { delCampo = campo; comprado = !!compra; actualizar(); }
+  function alPie(si) { conTernero = si; actualizar(); }
   function actualizar() {
     document.getElementById("aviso-sin-id").classList.toggle("oculto", !delCampo);
+    document.getElementById("c-al-pie").classList.toggle("oculto", !comprado);
+    document.getElementById("aviso-al-pie").classList.toggle("oculto", !(comprado && conTernero));
     document.getElementById("quedan").textContent = 15 - 1;
   }
   validarCategoria();

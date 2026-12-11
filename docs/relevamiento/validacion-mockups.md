@@ -133,8 +133,11 @@
   - Fecha OK: ____ · Observaciones:
 - [ ] **F33 — Vacías** · [vacías](../07-modelado/mockups/reproduccion.html#vacias) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F34 — Animales sin identificar** (cuántos hay y su historial) · [sin identificar](../07-modelado/mockups/reproduccion.html#sin-identificar) — `MVP`
+- [ ] **F34 — Animales sin identificar** (cuántos hay, su historial y el conteo de cabezas) · [Animales → sin identificar](../07-modelado/mockups/animales.html#sin-identificar) — `MVP`
+  - Mostrar "Cargar un conteo": la cuenta (contadas − con caravana), el aviso si contó menos de lo esperado y la observación de por qué.
   - Preguntar: ¿le sirve un solo número de animales sin caravana? ¿Sabe siempre cuántas cabezas tiene para corregirlo? *(pregunta 63, RN-034)*
+  - Preguntar: ¿cuántos terneros sin caravana tiene en la temporada (los caravanea al destete o antes)? ¿Cuenta el total de cabezas o solo los que no tienen caravana? *(pregunta 63)*
+  - Preguntar: ¿vende o lleva a otro campo vacas con el ternero al pie? ¿En el campo hay hacienda ajena (pastaje o capitalización)? *(pregunta 63)*
   - Fecha OK: ____ · Observaciones:
 
 ## 6. Reportes
@@ -224,3 +227,4 @@
 | 0.28 | 2026-12-08 | Francisco Garcia Martinez | P05: un solo campo de caravana que reconoce el tipo |
 | 0.29 | 2026-12-08 | Francisco Garcia Martinez | P05: elegir el tipo de caravana y escribir solo el número del animal |
 | 0.30 | 2026-12-08 | Francisco Garcia Martinez | P05: sin alta de varios animales a la vez |
+| 0.31 | 2026-12-11 | Francisco Garcia Martinez | F34: el link pasa a la pestaña "Sin identificar" de Animales; se muestra el conteo de cabezas y se suman dudas para el encuentro (pregunta 63) |

@@ -120,7 +120,7 @@
 - RF-008 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
   - Busco por caravana (total o parcial), de número o electrónica (por ejemplo, el final del chip), desde un buscador visible en todas las pantallas.
-  - Filtro por categoría, sexo, raza y estado (activo o baja).
+  - Filtro por categoría, sexo, raza, pelaje y estado (activo o baja).
   - El listado muestra la cantidad de resultados y se puede exportar (RF-033).
 
 ### HU-09 — Ver la ficha completa de un animal
@@ -237,11 +237,14 @@
 - RF-052 · Prioridad **M** · 2 pts
 - Decisión del alumno (2026-12-08; conteo del total, 2026-12-10). ⚠️ Supuesto — a validar con el productor.
 - **Criterios de aceptación:**
-  - Veo un único número de animales sin identificar, sin categoría, en el tablero, en el stock y en la pestaña **Sin identificar** de Animales, junto con el total de cabezas, los que tienen caravana y el último conteo (RN-034).
+  - Veo un único número de animales sin identificar, sin categoría, en el tablero, en el stock y arriba del listado de Animales, junto con el total de cabezas, los que tienen caravana y el último conteo (RN-034). En la pestaña **Sin identificar** del listado veo su historial.
   - Veo el historial de cambios: fecha, cambio (+1, −3…), motivo (parición, alta, compra, muerte, conteo) y quién lo hizo.
+  - Al cargar el conteo, el sistema me recuerda registrar antes todo lo que pasó hasta ese día (partos, caravaneos, ventas, compras, traslados y muertes), y que lo cargue cuando el total del sistema no coincide con el del campo.
   - Si soy administrador, cargo el **total de cabezas que conté**, con la fecha, y el sistema calcula los sin identificar (por ejemplo, conté 191 y hay 174 con caravana: quedan 17, y me muestra la diferencia con lo que esperaba). Queda en la auditoría.
   - Si cargo menos cabezas que las que tienen caravana, no me deja guardar y me avisa que revise si falta cargar alguna baja.
+  - Si cargo menos cabezas que las que esperaba el sistema, me avisa cuántas faltan y me pregunta si las conté bien. Si no, vuelvo a contar; si las conté bien, tengo que escribir por qué hay menos para poder guardar.
   - Entre un conteo y otro, el número se ajusta solo con los partos, las compras, las altas y las muertes.
+  - Si cargo un parto, una compra o una muerte con fecha igual o anterior al último conteo, el número no cambia, porque ese conteo ya lo incluía: queda en el historial como "ya incluido en el conteo".
   - Nunca queda en negativo: si una carga lo dejaría por debajo de 0, el sistema avisa y queda en 0.
 
 ## M3 — Sanidad
@@ -613,3 +616,7 @@
 | 0.60 | 2026-12-10 | Francisco Garcia Martinez | HU-16: el animal que faltó se suma a la jornada ya cargada; sin vacunas sueltas desde la ficha |
 | 0.61 | 2026-12-10 | Francisco Garcia Martinez | HU-08: búsqueda por caravana de número o electrónica |
 | 0.62 | 2026-12-10 | Francisco Garcia Martinez | HU-52: cargar el conteo del total de cabezas en vez de escribir los sin identificar; pestaña en Animales |
+| 0.63 | 2026-12-11 | Francisco Garcia Martinez | HU-52: aviso y observación obligatoria si cuento menos que lo esperado; los eventos con fecha anterior al último conteo no cambian el número |
+| 0.64 | 2026-12-11 | Francisco Garcia Martinez | HU-52: aviso de qué registrar antes del conteo y de cuándo cargarlo |
+| 0.65 | 2026-12-11 | Francisco Garcia Martinez | HU-52: los números de cabezas, con caravana, sin identificar y último conteo, arriba del listado de Animales |
+| 0.66 | 2026-12-11 | Francisco Garcia Martinez | HU-08: filtro por pelaje |

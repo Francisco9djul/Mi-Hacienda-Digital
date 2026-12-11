@@ -5,6 +5,9 @@
    pantalla, pensado para PC primero y adaptable a celular (RNF-002).
    ========================================================================== */
 
+/* Tipografía de los títulos de cada módulo (con internet; sin conexión usa Georgia) */
+@import url("https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&display=swap");
+
 :root {
   --verde: #2e6b3f;
   --verde-osc: #1f4d2c;
@@ -158,6 +161,10 @@ small, .chico { font-size: .88rem; color: var(--gris); }
   display: flex; align-items: flex-start; justify-content: space-between;
   gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
 }
+.encabezado h1 {
+  font-family: "Bitter", Georgia, "Times New Roman", serif;
+  font-size: 2.1rem; font-weight: 800; letter-spacing: -.01em; color: var(--verde-osc);
+}
 .encabezado p { color: var(--gris); margin: 0; }
 .acciones { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
 .volver {
@@ -178,6 +185,10 @@ small, .chico { font-size: .88rem; color: var(--gris); }
 .btn:hover { border-color: #b9b3a3; background: #faf9f5; }
 .btn-primario { background: var(--verde); border-color: var(--verde); color: #fff; font-size: 1.05rem; }
 .btn-primario:hover { background: var(--verde-osc); border-color: var(--verde-osc); }
+.btn-azul { background: var(--azul); border-color: var(--azul); color: #fff; font-size: 1.05rem; }
+.btn-azul:hover { background: #134478; border-color: #134478; }
+.btn-rojo { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn-rojo:hover { background: #8c1d17; border-color: #8c1d17; color: #fff; }
 .btn-grande { font-size: 1.1rem; padding: .85rem 1.6rem; min-height: 54px; }
 .btn-peligro { color: var(--rojo); border-color: #e7b9b5; }
 .btn-peligro:hover { background: var(--rojo-claro); border-color: var(--rojo); }
@@ -360,6 +371,14 @@ textarea.input { min-height: 96px; resize: vertical; }
   padding: 1rem 1.2rem; margin-bottom: 1.25rem;
 }
 .filtros .campo { min-width: 160px; }
+.filtros .campo.angosto { min-width: 115px; }
+/* Filtros del listado de animales: todos en una fila */
+.filtros-animales { gap: .6rem; }
+.filtros-animales .campo { flex: 1 1 0; min-width: 115px; }
+.filtros-animales .campo.ancho { flex-grow: 2; min-width: 170px; }
+.filtros-animales .campo.angosto { min-width: 95px; }
+.filtros-animales .input { width: 100%; padding-left: .6rem; padding-right: .6rem; }
+.filtros-animales .btn { flex: none; }
 .filtros .campo label { font-size: .88rem; }
 .filtros .input { min-height: 44px; padding: .5rem .75rem; font-size: 1rem; }
 
@@ -608,13 +627,14 @@ textarea.input { min-height: 96px; resize: vertical; }
 @media (max-width: 640px) {
   html { font-size: 16px; }
   h1 { font-size: 1.4rem; }
+  .encabezado h1 { font-size: 1.7rem; }
   .g-4 { grid-template-columns: 1fr 1fr; }
   .tipos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .buscador { padding: .4rem .75rem; }
   .barra-der .campana { width: 40px; height: 40px; }
   .encabezado .acciones { width: 100%; }
   .encabezado .acciones .btn-primario { flex: 1; }
-  .filtros .campo { min-width: calc(50% - .5rem); flex: 1; }
+  .filtros .campo, .filtros .campo.angosto, .filtros-animales .campo.ancho, .filtros-animales .campo.angosto { min-width: calc(50% - .5rem); flex: 1; }
   .barras-h .fila { grid-template-columns: 90px 1fr 46px; }
   .grafico-v { gap: .75rem; padding: 0 .25rem; }
   .etiquetas-v { gap: .75rem; padding: .5rem .25rem 0; font-size: .8rem; }

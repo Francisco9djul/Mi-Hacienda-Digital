@@ -143,6 +143,10 @@
     var ambito = boton.closest("[data-tabs-ambito]") || document;
     ambito.querySelectorAll(".tabs [data-tab]").forEach(function (b) { b.classList.toggle("activo", b === boton); });
     ambito.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.toggle("activo", p.id === boton.dataset.tab); });
+    // Elementos fuera de las pestañas (por ejemplo, botones del encabezado) que se ven solo con una pestaña
+    document.querySelectorAll("[data-solo-tab]").forEach(function (el) {
+      if (ambito.querySelector('.tabs [data-tab="' + el.dataset.soloTab + '"]')) el.classList.toggle("oculto", el.dataset.soloTab !== boton.dataset.tab);
+    });
   }
 
   function iniciarTabs() {
