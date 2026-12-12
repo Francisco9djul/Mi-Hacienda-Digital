@@ -20,6 +20,8 @@
         <p>Aberdeen Angus · Negra · 5 años</p>
         <div style="display:flex;gap:.4rem;margin-top:.4rem;flex-wrap:wrap">
           <span class="badge ok">● Activa</span>
+          <span class="badge danger oculto" data-trasladado>Dado de baja · llevado a otro campo el 10/07/2026</span>
+          <span class="badge danger oculto" data-perdio>Perdió la caravana</span>
           <span class="badge ok">Preñada</span>
           <span class="badge warn">Sin parir · la parición termina el 21/10</span>
           <span class="badge warn">Sin desparasitar contra piojo</span>
@@ -28,6 +30,7 @@
     </div>
     <div class="acciones">
       <a class="btn" href="animal-editar.html"><i data-ico="editar"></i> Editar</a>
+      <button class="btn" type="button" id="btn-perdio" data-abrir="modal-perdio">Perdió la caravana</button>
       <button class="btn btn-peligro" type="button" data-abrir="modal-baja"><i data-ico="baja"></i> Dar de baja</button>
       <div class="desplegable" data-desplegable>
         <button class="btn btn-primario" type="button"><i data-ico="mas"></i> Registrar evento ▾</button>
@@ -36,13 +39,22 @@
           <a href="#" data-abrir="modal-evento">🩺 Tacto</a>
           <a href="paricion.html">🍼 Parto</a>
           <a href="#" data-abrir="modal-evento">⚠️ Aborto</a>
-          <a href="#" data-abrir="modal-evento">❤️ Celo (si lo viste)</a>
           <div class="chico" style="padding:.4rem .85rem">Sanidad</div>
           <a href="#" data-abrir="modal-enfermedad">🤒 Animal enfermo</a>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="aviso warn oculto" data-trasladado style="margin-bottom:1rem"><i data-ico="aviso"></i><div>
+    <strong>Dado de baja el 10/07/2026: lo llevaste a otro campo.</strong> Su historia se conserva, pero no admite eventos nuevos. ¿Volvió? Registrá el reingreso: vuelve a estar activo con la misma caravana y toda su historia.
+    <div class="acciones mt"><button class="btn btn-primario btn-chico" type="button" data-abrir="modal-reingreso">Registrar el reingreso</button></div>
+  </div></div>
+
+  <div class="aviso warn oculto" data-perdio style="margin-bottom:1rem"><i data-ico="aviso"></i><div>
+    <strong>Perdió la caravana el 12/12/2026.</strong> Sigue en el stock con toda su historia. Reconocela por sus señas: <em>Mansa en la manga. Tuvo un parto difícil en 2023.</em>
+    <div class="acciones mt"><a class="btn btn-primario btn-chico" href="animal-editar.html#caravana-nueva">Ponerle caravana nueva</a><button class="btn btn-chico" type="button" onclick="caravanaEncontrada()">La encontré</button></div>
+  </div></div>
 
   <div class="grilla g-7-5">
     <section class="card">
@@ -137,6 +149,40 @@
 </main>
 
 <!-- Modal: dar de baja (RF-007, solo Administrador) -->
+<!-- Modal: perdió la caravana (RN-021). No es una baja: el animal sigue activo con su historia -->
+<!-- Modal: reingreso de un animal trasladado (RF-042, RN-019) -->
+<div class="modal-fondo" id="modal-reingreso">
+  <div class="modal" role="dialog" aria-labelledby="t-reingreso" style="max-width:560px">
+    <div class="modal-cab"><h2 id="t-reingreso">Reingreso del novillito AB123 A120</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <p>Lo llevaste a otro campo el <strong>10/07/2026</strong>. Vuelve a estar activo con la misma caravana y toda su historia (vacunas, pesadas, eventos). La baja por traslado queda en su historial.</p>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="campo"><label for="reing-fecha">Fecha en que volvió <span class="req">*</span></label><input class="input" id="reing-fecha" type="date" value="2026-12-11"></div>
+        <div class="campo"><label for="reing-obs">Observación</label><input class="input" id="reing-obs" placeholder="Opcional. Ej.: Volvió con el lote de novillos"></div>
+      </div>
+      <p class="chico mt">No cambia los animales sin identificar. Si cambió de categoría mientras estuvo afuera, corregila después desde Editar.</p>
+    </div>
+    <div class="modal-pie">
+      <button class="btn" data-cerrar>Cancelar</button>
+      <button class="btn btn-primario" data-guardar="Reingreso registrado: AB123 A120 vuelve a estar activo" data-ir="animal-ficha.html">Registrar el reingreso</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-fondo" id="modal-perdio">
+  <div class="modal" role="dialog" aria-labelledby="t-perdio">
+    <div class="modal-cab"><h2 id="t-perdio">La vaca AB123 B081 perdió la caravana</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid">
+        <div class="campo"><label for="perdio-fecha">¿Cuándo te diste cuenta? <span class="req">*</span></label><input class="input" id="perdio-fecha" type="date" value="2026-12-12" max="2026-12-12"></div>
+        <div class="campo completo"><label for="perdio-obs">Observación</label><input class="input" id="perdio-obs" placeholder="Opcional. Ej.: No tenía la caravana en la manga"></div>
+      </div>
+      <div class="aviso info mt"><i data-ico="info"></i><div><strong>No es una baja.</strong> Sigue en el stock con toda su historia y no cambia el número de animales sin identificar. Cuando le pongas una caravana nueva, cambiala en <strong>Editar</strong> y vuelve a la normalidad.</div></div>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" type="button" onclick="marcarPerdida(true)" data-guardar="Marcada: perdió la caravana">Guardar</button></div>
+  </div>
+</div>
+
 <div class="modal-fondo" id="modal-baja">
   <div class="modal" role="dialog" aria-labelledby="t-baja">
     <div class="modal-cab"><h2 id="t-baja">Dar de baja a la vaca AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
@@ -144,7 +190,7 @@
       <div class="form-grid">
         <div class="campo"><label>Fecha de baja <span class="req">*</span></label><input class="input" type="date" value="2026-10-10"></div>
         <div class="campo"><label>Motivo <span class="req">*</span></label>
-          <select class="input" id="baja-motivo" onchange="motivoBaja()"><option value="venta" selected>Venta</option><option value="muerte">Muerte</option><option value="traslado">Traslado a otro campo propio</option><option value="caravana">Perdió la caravana</option><option value="otro">Otro</option><option value="anular">Se cargó por error (anular el alta)</option></select></div>
+          <select class="input" id="baja-motivo" onchange="motivoBaja()"><option value="venta" selected>Venta</option><option value="muerte">Muerte</option><option value="traslado">Traslado a otro campo propio</option><option value="otro">Otro</option><option value="anular">Se cargó por error (anular el alta)</option></select></div>
         <div class="campo completo"><div class="aviso info" id="baja-info"><i data-ico="info"></i><div id="baja-info-texto"></div></div></div>
         <div class="campo completo oculto" id="baja-anular">
           <div class="aviso warn"><i data-ico="aviso"></i><div>Este animal tiene <strong>14 eventos</strong>. Al anular el alta se anulan también sus 14 eventos, con el mismo motivo, sin tocar al resto de los animales de esas jornadas.</div></div>
@@ -166,8 +212,7 @@
 const INFO_BAJA = {
   venta: 'El animal sale del stock y no admite eventos nuevos; <strong>su historia se conserva</strong> y cuenta en el reporte de ventas. Para vender varios juntos usá la <a href="jornada-nueva.html?tipo=venta">jornada de venta</a>.',
   muerte: 'El animal sale del stock y no admite eventos nuevos; <strong>su historia se conserva</strong> y cuenta en el reporte de mortandad. Si sabés la causa, cargala.',
-  traslado: 'El animal sale del stock de este campo; su historia se conserva. Si vuelve, se registra el <strong>reingreso</strong> (no se deshace la baja).',
-  caravana: '<strong>No sale del stock</strong>: pasa a los animales sin identificar (+1). Si sabés qué animal es, no lo des de baja: usá <strong>Cambiar</strong> en su caravana, desde <strong>Editar</strong>. Si no sabés cuál es y después lo recaravaneás, dalo de alta como un animal nuevo.',
+  traslado: 'El animal sale del stock de este campo; su historia se conserva. Si vuelve, registrá el <strong>reingreso</strong> desde su ficha (buscalo en Animales con el estado "Dados de baja") o escribiendo su caravana en <strong>Nuevo animal</strong>: vuelve a estar activo con su historia (no se deshace la baja).',
   otro: 'El animal sale del stock y no admite eventos nuevos; su historia se conserva. Contá en las observaciones qué pasó.',
   anular: 'Para un animal que no existe (por ejemplo, cargado dos veces). <strong>No cuenta como baja</strong> ni aparece en los reportes: se borra del stock como si no se hubiera cargado, su caravana queda libre y, si era del campo, vuelve +1 a los animales sin identificar. Queda en la auditoría con tu nombre, la fecha y el motivo (RN-037).'
 };
@@ -228,7 +273,7 @@ motivoBaja();
   </div>
 </div>
 
-<!-- Modal: evento genérico (tacto, aborto, celo) -->
+<!-- Modal: evento genérico (tacto, aborto) -->
 <div class="modal-fondo" id="modal-evento">
   <div class="modal" role="dialog">
     <div class="modal-cab"><h2>Tacto — AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
@@ -247,5 +292,21 @@ motivoBaja();
   </div>
 </div>
 
+<script>
+  // Perdió la caravana: solo cambia el estado del animal (RN-021)
+  function marcarPerdida(si) {
+    document.querySelectorAll("[data-perdio]").forEach(function (el) { el.classList.toggle("oculto", !si); });
+    document.getElementById("btn-perdio").classList.toggle("oculto", si);
+  }
+  // Animal dado de baja por traslado (animal-ficha.html#trasladado): solo admite el reingreso (RF-042, RN-019)
+  if (location.hash === "#trasladado") {
+    document.querySelector(".ficha-etiquetas").innerHTML = '<span class="categoria-grande">Novillito</span><span class="caravana-grande">AB123 A120</span>';
+    document.querySelector(".ficha-cab p").textContent = "Aberdeen Angus · Negro · 1 año y 9 meses";
+    document.querySelectorAll(".ficha-cab .badge").forEach(function (b) { b.classList.toggle("oculto", !b.hasAttribute("data-trasladado")); });
+    document.querySelector(".encabezado > .acciones").classList.add("oculto");
+    document.querySelectorAll("[data-trasladado]").forEach(function (el) { el.classList.remove("oculto"); });
+  }
+  function caravanaEncontrada() { marcarPerdida(false); MiHacienda.toast("Listo: la caravana sigue siendo la misma"); }
+</script>
 </body>
 </html>

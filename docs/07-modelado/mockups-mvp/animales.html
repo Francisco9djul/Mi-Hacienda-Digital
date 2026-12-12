@@ -42,7 +42,7 @@
     </div>
     <div class="campo">
       <label for="f-cat">Categoría</label>
-      <select class="input" id="f-cat"><option>Todas</option><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Novillitos</option><option>Novillos</option><option>Toritos</option><option>Toros</option></select>
+      <select class="input" id="f-cat"><option>Todas</option><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Terneros capados</option><option>Novillitos</option><option>Novillos</option><option>Toritos</option><option>Toros</option></select>
     </div>
     <div class="campo angosto">
       <label for="f-sexo">Sexo</label>
@@ -58,13 +58,17 @@
     </div>
     <div class="campo angosto">
       <label for="f-est">Estado</label>
-      <select class="input" id="f-est"><option>Activos</option><option>Dados de baja</option><option>Todos</option></select>
+      <select class="input" id="f-est"><option>Activos</option><option>Perdieron la caravana</option><option>Dados de baja</option><option>Todos</option></select>
     </div>
     <button class="btn btn-rojo" type="reset">Limpiar</button>
+    <div class="campo fila-entera">
+      <label for="f-obs">Buscar por observaciones</label>
+      <input class="input" id="f-obs" type="search" placeholder="Escribí una parte de la observación. Ej.: blanca, oreja, renguea" title="Busca en las observaciones de cada animal, aunque escribas solo una parte de una palabra" autocomplete="off">
+    </div>
   </form>
 
   <div class="pie-tabla" style="margin:0 0 .75rem">
-    <strong>174 animales</strong>
+    <strong id="cuenta-animales">174 animales</strong>
   </div>
 
   <div class="tabla-wrap responsive">
@@ -72,17 +76,19 @@
       <thead>
         <tr>
           <th class="centro"><input type="checkbox" aria-label="Seleccionar todos"></th>
-          <th>Caravana</th><th>Categoría</th><th>Sexo</th><th>Pelaje</th><th class="num">Edad</th><th>Estado</th>
+          <th>Caravana</th><th>Categoría</th><th>Sexo</th><th>Pelaje</th><th class="num">Edad</th><th>Estado</th><th>Observaciones</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B081</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">5a 1m</td><td data-label="Estado"><span class="badge warn">Preñada · sin parir</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B094</a><br><small class="mono">Chip 982 000123456789</small></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 3m</td><td data-label="Estado"><span class="badge ok">Parida 12/08</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B102</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Colorado</td><td data-label="Edad" class="num" title="Estimada por los dientes: hoy, rasamiento de pinzas (en el alta, boca llena)">≈ 6a 0m <small>(dientes)</small></td><td data-label="Estado"><span class="badge ok">Parida 03/08</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C015</a></td><td data-label="Categoría">Vaquillona</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 2m</td><td data-label="Estado"><span class="badge info">En servicio</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C022</a></td><td data-label="Categoría">Novillito</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 1m</td><td data-label="Estado"><span class="badge danger">Carbunclo pendiente</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">GH234 A007</a></td><td data-label="Categoría">Toro</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 6m</td><td data-label="Estado"><span class="badge info">En servicio</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">CD456 A033</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">9a 4m</td><td data-label="Estado"><span class="badge info">Vacía</span></td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B081</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">5a 1m</td><td data-label="Estado"><span class="badge warn">Preñada · sin parir</span></td><td data-label="Observaciones" class="obs-corta" title="Mansa en la manga. Tuvo un parto difícil en 2023.">Mansa en la manga. Tuvo un parto difícil en 2023.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B094</a><br><small class="mono">Chip 982 000123456789</small></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 3m</td><td data-label="Estado"><span class="badge ok">Parida 12/08</span></td><td data-label="Observaciones" class="obs-corta" title="Oreja izquierda cortada en la punta y mancha blanca en la ubre.">Oreja izquierda cortada en la punta y mancha blanca en la ubre.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B102</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Colorado</td><td data-label="Edad" class="num" title="Estimada por los dientes: hoy, rasamiento de pinzas (en el alta, boca llena)">≈ 6a 0m <small>(dientes)</small></td><td data-label="Estado"><span class="badge danger">Perdió la caravana</span> <span class="badge ok">Parida 03/08</span></td><td data-label="Observaciones" class="obs-corta" title="Cara blanca, cuerno izquierdo despuntado. La más brava del rodeo: entrarla última a la manga.">Cara blanca, cuerno izquierdo despuntado. La más brava del rodeo: entrarla última a la manga.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C015</a></td><td data-label="Categoría">Vaquillona</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 2m</td><td data-label="Estado"><span class="badge info">En servicio</span></td><td data-label="Observaciones" class="obs-corta"><span class="chico">—</span></td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C022</a></td><td data-label="Categoría">Novillito</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 1m</td><td data-label="Estado"><span class="badge danger">Carbunclo pendiente</span></td><td data-label="Observaciones" class="obs-corta" title="Cola cortada a la mitad.">Cola cortada a la mitad.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">GH234 A007</a></td><td data-label="Categoría">Toro</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 6m</td><td data-label="Estado"><span class="badge info">En servicio</span></td><td data-label="Observaciones" class="obs-corta" title="Comprado en cabaña. Muy manso, lomo largo.">Comprado en cabaña. Muy manso, lomo largo.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">CD456 A033</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">9a 4m</td><td data-label="Estado"><span class="badge info">Vacía</span></td><td data-label="Observaciones" class="obs-corta" title="Le faltan dientes, candidata a descarte. Renguea de la mano derecha.">Le faltan dientes, candidata a descarte. Renguea de la mano derecha.</td></tr>
+        <tr class="oculto" data-baja><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html#trasladado">AB123 A120</a></td><td data-label="Categoría">Novillito</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 9m</td><td data-label="Estado"><span class="badge">Dado de baja · otro campo 10/07/2026</span></td><td data-label="Observaciones" class="obs-corta" title="Lo llevamos al otro campo con el lote de recría.">Lo llevamos al otro campo con el lote de recría.</td></tr>
+        <tr class="oculto" id="sin-coincidencias"><td colspan="20" class="sin-label" style="text-align:center;padding:1.25rem">Ningún animal tiene esas señas en las observaciones.</td></tr>
       </tbody>
     </table>
   </div>
@@ -186,8 +192,7 @@ function calcularConteo() {
       + fila("<strong>Faltan</strong>", "<strong>" + (conCaravana - total) + "</strong>", "border-top:2px solid currentColor;margin-top:.25rem;font-size:1.1rem")
       + '<div style="margin-top:.5rem">Antes de guardar, fijate si:</div>'
       + '<ul style="margin:.25rem 0 0 1.2rem;padding:0">'
-      + '<li>falta dar de baja algún animal vendido, muerto o llevado a otro campo,</li>'
-      + '<li>algún animal perdió la caravana, o</li>'
+      + '<li>falta dar de baja algún animal vendido, muerto o llevado a otro campo, o</li>'
       + '<li>te salteaste animales al contar.</li></ul></div>';
     boton.disabled = true; return;
   }
@@ -229,5 +234,43 @@ function revisarMenos() {
 calcularConteo();
 </script>
 
+<script>
+  // Búsqueda por señas: filtra el listado por cualquier parte del texto de la observación,
+  // sin importar mayúsculas ni tildes, y resalta lo que coincide (RF-008)
+  (function () {
+    var campo = document.getElementById("f-obs");
+    if (!campo) return;
+    var cuenta = document.getElementById("cuenta-animales"), vacio = document.getElementById("sin-coincidencias");
+    var textoCuenta = cuenta.textContent;
+    var filas = Array.prototype.slice.call(document.querySelectorAll("td.obs-corta")).map(function (td) {
+      return { tr: td.closest("tr"), td: td, texto: td.getAttribute("title") || "" };
+    });
+    function normalizar(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+    function escapar(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function resaltar(texto, buscado) {
+      var i = normalizar(texto).indexOf(buscado);
+      if (i < 0) return escapar(texto);
+      return escapar(texto.slice(0, i)) + "<mark>" + escapar(texto.slice(i, i + buscado.length)) + "</mark>" + escapar(texto.slice(i + buscado.length));
+    }
+    function filtrar() {
+      var buscado = normalizar(campo.value.trim()), n = 0;
+      var est = document.getElementById("f-est").value;
+      filas.forEach(function (f) {
+        var baja = f.tr.hasAttribute("data-baja");
+        var porEstado = est === "Todos" || (est === "Dados de baja" ? baja : !baja && (est !== "Perdieron la caravana" || f.tr.textContent.indexOf("Perdió la caravana") >= 0));
+        var coincide = porEstado && (!buscado || normalizar(f.texto).indexOf(buscado) >= 0);
+        f.tr.classList.toggle("oculto", !coincide);
+        if (f.texto) f.td.innerHTML = buscado && coincide ? resaltar(f.texto, buscado) : escapar(f.texto);
+        if (coincide) n++;
+      });
+      vacio.classList.toggle("oculto", n > 0);
+      vacio.closest("table").classList.toggle("buscando", !!buscado);
+      cuenta.textContent = buscado ? (n === 1 ? "1 animal" : n + " animales") + " con «" + campo.value.trim() + "» en las observaciones" : textoCuenta;
+    }
+    campo.addEventListener("input", filtrar);
+    document.getElementById("f-est").addEventListener("change", filtrar);
+    campo.form.addEventListener("reset", function () { setTimeout(filtrar, 0); });
+  })();
+</script>
 </body>
 </html>

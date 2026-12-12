@@ -38,8 +38,8 @@
 
       <div class="campo">
         <label for="cat">Categoría <span class="req">*</span></label>
-        <select class="input" id="cat" onchange="categoria(this.value); validarCategoria()"><option selected>Vaca</option><option>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option value="ternero">Ternero</option></select>
-        <span class="ayuda">La categoría ya dice el sexo, y en los machos si está castrado: novillito y novillo están castrados; el torito y el toro, no. Cambiala acá solo si se cargó mal: si el animal cambió de categoría (por ejemplo, lo castraste), usá <a href="animal-ficha.html">Cambiar categoría</a> en la ficha.</span>
+        <select class="input" id="cat" onchange="categoria(this.value); validarCategoria()"><option selected>Vaca</option><option>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option value="ternero">Ternero</option><option>Ternero capado</option></select>
+        <span class="ayuda">Cambiala acá solo si se cargó mal: si el animal cambió de categoría (por ejemplo, lo castraste), usá <a href="animal-ficha.html">Cambiar categoría</a> en la ficha.</span>
       </div>
       <div class="campo oculto" id="c-sexo">
         <span class="label">Sexo <span class="req">*</span></span>
@@ -47,7 +47,7 @@
           <label><input type="radio" name="sexo" value="M" onchange="validarCategoria()"> Macho</label>
           <label><input type="radio" name="sexo" value="H" onchange="validarCategoria()"> Hembra</label>
         </div>
-        <span class="ayuda">Solo en los terneros. Un ternero todavía no está castrado: si ya lo castraste, elegí Novillito.</span>
+        <span class="ayuda">Solo en los terneros. Un ternero todavía no está castrado: si ya lo castraste, elegí Ternero capado.</span>
       </div>
 
       <p class="seccion-form completo">Edad</p>
@@ -101,7 +101,6 @@
       <div class="campo">
         <label for="raza">Raza <span class="req">*</span></label>
         <select class="input" id="raza"><option selected>Aberdeen Angus</option><option>Otra</option></select>
-        <span class="ayuda">Viene elegida la raza del establecimiento.</span>
       </div>
       <div class="campo">
         <label for="pel">Pelaje <span class="req">*</span></label>
@@ -129,12 +128,11 @@
         </div>
       </div>
       <div class="campo" id="c-monta">
-        <label for="padre">Padre (toro)</label>
+        <label for="padre">Padre (toro, opcional)</label>
         <select class="input" id="padre">
           <option selected>No se sabe</option>
           <optgroup label="Toros del campo"><option>GH234 A007</option><option>GH234 A011</option><option>AB123 A102</option><option>AB123 A115</option></optgroup>
         </select>
-        <span class="ayuda">Opcional. Con los toros en grupo, normalmente no se sabe.</span>
       </div>
       <div class="campo oculto" id="c-insem-toro">
         <label for="insem-toro">Nombre del toro</label>
@@ -177,7 +175,8 @@
     ternero:    { nombre: "ternero",    min: 0,  max: 12,   rango: "hasta 12 meses",      dientes: ["leche1"] },
     Vaquillona: { nombre: "vaquillona", min: 6,  max: 36,   rango: "de 6 meses a 3 años", dientes: ["leche1", "leche", "2", "4", "6"] },
     Vaca:       { nombre: "vaca",       min: 24, max: null, rango: "2 años o más",        dientes: ["2", "4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] },
-    Novillito:  { nombre: "novillito",  min: 0,  max: 24,   rango: "hasta 24 meses",      dientes: ["leche1", "leche", "2"] },
+    "Ternero capado": { nombre: "ternero capado", min: 0, max: 12, rango: "hasta 12 meses", dientes: ["leche1"] },
+    Novillito:  { nombre: "novillito",  min: 12, max: 24,   rango: "de 12 a 24 meses",    dientes: ["leche", "2"] },
     Novillo:    { nombre: "novillo",    min: 25, max: null, rango: "más de 24 meses",     dientes: ["4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] },
     Torito:     { nombre: "torito",     min: 12, max: 24,   rango: "de 12 a 24 meses",    dientes: ["leche"] },
     Toro:       { nombre: "toro",       min: 24, max: null, rango: "24 meses o más",      dientes: ["2", "4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] }
@@ -208,7 +207,8 @@
   }
   function sugeridas(c, m) {
     var s = document.querySelector("[name=sexo]:checked");
-    if (c === "Novillito") return ["Novillo"];
+    if (c === "Ternero capado") return ["Novillito"];
+    if (c === "Novillito") return m < 12 ? ["Ternero capado"] : ["Novillo"];
     if (c === "Novillo") return ["Novillito"];
     if (c === "Vaca") return ["Vaquillona"];
     if (c === "Vaquillona") return m < 6 ? ["ternero"] : ["Vaca"];
@@ -281,7 +281,7 @@
             <label><input type="radio" name="motcar" value="nueva" onchange="motivoCaravana(this.value)"> Le pusieron una caravana nueva (recaravaneo)</label>
           </div>
           <span class="ayuda" id="ayuda-error">Se corrige el número. La caravana mal escrita no queda como anterior.</span>
-          <span class="ayuda oculto" id="ayuda-nueva">Ej.: una vaca comprada que recaravaneás con la caravana del campo cuando se le vence la suya. La anterior queda en su historial con la fecha y se la sigue encontrando al buscarla.</span>
+          <span class="ayuda oculto" id="ayuda-nueva">Ej.: una vaca comprada que recaravaneás con la caravana del campo cuando se le vence la suya. La anterior queda en su historial con la fecha y se la sigue encontrando al buscarla. Si el animal había <strong>perdido la caravana</strong>, vuelve a la normalidad.</span>
         </div>
         <div class="campo">
           <label for="car-nueva">Caravana nueva <span class="req">*</span></label>
@@ -318,14 +318,65 @@
     <div class="modal-cuerpo">
       <div class="form-grid">
         <div class="campo"><label>Madre actual</label><input class="input mono" value="CD456 A033" disabled></div>
-        <div class="campo"><label>Madre correcta <span class="req">*</span></label><input class="input mono" value="CD456 A040"></div>
+        <div class="campo"><label for="madre-nueva">Madre correcta <span class="req">*</span></label><input class="input mono" id="madre-nueva" value="CD456 A040" placeholder="Caravana (B081) o chip" oninput="madreModal()"><span class="error-txt oculto" id="err-madre"></span><span class="ayuda oculto" id="ok-madre" style="color:var(--verde);font-weight:600"></span><span class="ayuda">Tiene que ser una hembra ya cargada, activa o dada de baja.</span></div>
         <div class="campo completo"><label>Motivo <span class="req">*</span></label><input class="input" value="Se anotó mal: el ternero era de otra vaca"></div>
       </div>
       <p class="chico mt">Los índices se recalculan.</p>
     </div>
-    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Madre corregida">Guardar</button></div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" id="btn-madre" data-guardar="Madre corregida">Guardar</button></div>
   </div>
 </div>
 
+<script>
+  // Viene de la ficha con "Ponerle caravana nueva": abre el cambio de caravana
+  if (location.hash === "#caravana-nueva") {
+    document.getElementById("modal-caravana").classList.add("abierto");
+    var nueva = document.querySelector('[name=motcar][value=nueva]');
+    if (nueva) { nueva.checked = true; if (window.motivoCaravana) motivoCaravana("nueva"); }
+  }
+
+  // Madre (RF-013): tiene que existir y ser hembra, activa o dada de baja. Se busca por la caravana de número o por el chip.
+  var ANIMALES = {
+    "AB123 B081": { cat: "vaca", hembra: true },
+    "AB123 B094": { cat: "vaca", hembra: true },
+    "AB123 B102": { cat: "vaca", hembra: true },
+    "CD456 A033": { cat: "vaca", hembra: true },
+    "CD456 A040": { cat: "vaca", hembra: true },
+    "AB123 C015": { cat: "vaquillona", hembra: true },
+    "AB123 B047": { cat: "vaca", hembra: true, baja: "murió el 20/04/2026" },
+    "AB123 C022": { cat: "novillito", hembra: false },
+    "GH234 A007": { cat: "toro", hembra: false }
+  };
+  var CHIPS_MADRE = { "032000000000081": "AB123 B081", "032000000000094": "AB123 B094" };
+  function buscarMadre(texto) {
+    var t = texto.toUpperCase().replace(/\s/g, "");
+    if (t === "") return { vacio: true };
+    if (/^\d{15}$/.test(t)) return CHIPS_MADRE[t] ? { caravana: CHIPS_MADRE[t], chip: true } : { error: "No hay ningún animal con el chip " + t + ". Revisá el número." };
+    if (/^\d+$/.test(t)) return { error: "El chip tiene 15 números." };
+    if (/^[A-Z]\d{3}$/.test(t)) t = "AB123" + t;
+    var m = t.match(/^([A-Z]{2}\d{3})([A-Z]\d{3})$/);
+    if (!m) return { error: "Escribí la caravana (por ejemplo B081) o el chip de 15 números." };
+    var c = m[1] + " " + m[2];
+    return ANIMALES[c] ? { caravana: c } : { error: "No hay ningún animal con la caravana " + c + ". La madre tiene que estar cargada." };
+  }
+  function validarMadre(input, err, ok) {
+    var r = buscarMadre(input.value), msj = "", bien = "";
+    if (r.error) msj = "⚠ " + r.error;
+    else if (!r.vacio) {
+      var a = ANIMALES[r.caravana];
+      if (!a.hembra) msj = "⚠ " + r.caravana + " es un " + a.cat + ": la madre tiene que ser una hembra.";
+      else bien = "✔ " + (r.chip ? "Chip de " : "") + r.caravana + " · " + a.cat.charAt(0).toUpperCase() + a.cat.slice(1) + (a.baja ? " (dada de baja: " + a.baja + ")" : "");
+    }
+    input.classList.toggle("con-error", msj !== "");
+    err.textContent = msj; err.classList.toggle("oculto", msj === "");
+    ok.textContent = bien; ok.classList.toggle("oculto", bien === "");
+    return msj === "";
+  }
+  function madreModal() {
+    var ok = validarMadre(document.getElementById("madre-nueva"), document.getElementById("err-madre"), document.getElementById("ok-madre"));
+    document.getElementById("btn-madre").disabled = !ok || document.getElementById("madre-nueva").value.trim() === "";
+  }
+  madreModal();
+</script>
 </body>
 </html>

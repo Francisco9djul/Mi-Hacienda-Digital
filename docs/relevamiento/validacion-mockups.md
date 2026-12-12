@@ -44,11 +44,11 @@
 - [ ] **F04 — Listado de animales** · [animales](../07-modelado/mockups/animales.html) — `MVP` (adicional: exportar a PDF y Excel)
   - Mostrar: buscar por caravana, filtros, solo animales con caravana (los terneros al pie suman a "sin identificar"), exportar a PDF y Excel.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F05 — Ficha del animal** · [ficha](../07-modelado/mockups/animal-ficha.html) *(pregunta 42)* — `MVP` (adicional: pesadas, genealogía, cambios de categoría y servicio individual)
+- [ ] **F05 — Ficha del animal** · [ficha](../07-modelado/mockups/animal-ficha.html) *(pregunta 42)* — `MVP` (adicional: pesadas, genealogía, cambios de categoría, servicio individual y celo)
   - Mostrar: datos, resumen, pestañas de reproducción, sanidad, pesadas, categorías, crías y genealogía; corregir la madre; servicio individual con toro conocido.
   - Preguntar: ¿es la información que busca de una vaca?
   - Fecha OK: ____ · Observaciones:
-- [ ] **F06 — Nuevo animal y reingreso** · [nuevo animal](../07-modelado/mockups/animal-nuevo.html) — `MVP` (adicional: reingreso)
+- [ ] **F06 — Nuevo animal y reingreso** · [nuevo animal](../07-modelado/mockups/animal-nuevo.html) — `MVP` (el reingreso entra simple: desde Nuevo animal, al escribir la caravana de un animal trasladado, o desde su ficha, buscándolo en Animales con el estado "Dados de baja")
   - Mostrar: elegir qué caravana tiene (de número, electrónica o las dos) y escribir solo el número del animal, con el código del establecimiento de la configuración, raza preseleccionada, carga de a un animal (también los terneros caravaneados en el destete), aviso de que cada animal del campo resta 1 a los sin identificar, aviso de reingreso de un animal que vuelve de otro campo.
   - Fecha OK: ____ · Observaciones:
 - [ ] **F07 — Dar de baja** · [ficha → Dar de baja](../07-modelado/mockups/animal-ficha.html) — `MVP`
@@ -79,7 +79,8 @@
   - Fecha OK: ____ · Observaciones:
 - [ ] **F15 — Servicio** (entrada y salida de los 4 toros) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=servicio) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F16 — Castración** (por cantidad, terneros sin identificar) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=castrar) — `MVP`
+- [ ] **F16 — Yerra** (castración: terneros con y sin caravana, y cantidad de vaquillonas) · [abrir](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=castrar) — `MVP`
+  - [ ] ¿Qué cuenta como vaquillonas en la yerra: las terneras hembras o todas las vaquillonas del campo?
   - Fecha OK: ____ · Observaciones:
 - [ ] **F17 — Destete** (terneros ya dados de alta, por caravana) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=destete) — `MVP`
   - Fecha OK: ____ · Observaciones:
@@ -129,7 +130,7 @@
 - [ ] **F31 — Registrar un parto (y mellizos)** · [parto](../07-modelado/mockups/paricion.html) — `MVP`
   - Mostrar: la cría no se da de alta; suma 1 a los animales sin identificar.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F32 — Temporada de servicio y servicio individual** · [temporada](../07-modelado/mockups/reproduccion.html#temporada) — `MVP`
+- [ ] **F32 — Temporada de servicio y servicio individual** · [temporada](../07-modelado/mockups/reproduccion.html#temporada) — `MVP` (adicional: servicio individual)
   - Fecha OK: ____ · Observaciones:
 - [ ] **F33 — Vacías** · [vacías](../07-modelado/mockups/reproduccion.html#vacias) — `MVP`
   - Fecha OK: ____ · Observaciones:
@@ -228,3 +229,7 @@
 | 0.29 | 2026-12-08 | Francisco Garcia Martinez | P05: elegir el tipo de caravana y escribir solo el número del animal |
 | 0.30 | 2026-12-08 | Francisco Garcia Martinez | P05: sin alta de varios animales a la vez |
 | 0.31 | 2026-12-11 | Francisco Garcia Martinez | F34: el link pasa a la pestaña "Sin identificar" de Animales; se muestra el conteo de cabezas y se suman dudas para el encuentro (pregunta 63) |
+| 0.32 | 2026-12-11 | Francisco Garcia Martinez | F06: el reingreso simple pasa al MVP (decisión del alumno) |
+| 0.33 | 2026-12-11 | Francisco Garcia Martinez | F05 y F32: el celo y el servicio individual quedan fuera del MVP (decisión del alumno) |
+| 0.34 | 2026-12-12 | Francisco Garcia Martinez | F16: la castración pasa a llamarse yerra y registra las vaquillonas; pregunta sobre qué se cuenta |
+| 0.35 | 2026-12-12 | Francisco Garcia Martinez | F06: el reingreso también desde la ficha del animal |

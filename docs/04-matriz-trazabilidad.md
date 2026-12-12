@@ -13,8 +13,8 @@
 | RF-003 | Gestionar usuarios y roles | OE-05 | M1 | HU-03 | CP-003 | M | 3 | Pendiente |
 | RF-004 | Auditoría de operaciones críticas | OE-05 | M1 | HU-04 | CP-004 | S | 3 | Pendiente |
 | RF-005 | Alta de animal (con caravana, de a uno) | OE-01 | M2 | HU-05 | CP-005, CP-005d, CP-005e, CP-005f, CP-005g, CP-005h, CP-005i, CP-005j, CP-005k | M | 3 | Pendiente |
-| RF-006 | Modificar animal | OE-01 | M2 | HU-06 | CP-006, CP-006b, CP-006c, CP-006d | M | 3 | Pendiente |
-| RF-007 | Baja de animal con motivo | OE-01, OE-04 | M2 | HU-07 | CP-007, CP-007b | M | 3 | Pendiente |
+| RF-006 | Modificar animal | OE-01 | M2 | HU-06 | CP-006, CP-006b, CP-006c, CP-006d, CP-007b | M | 3 | Pendiente |
+| RF-007 | Baja de animal con motivo | OE-01, OE-04 | M2 | HU-07 | CP-007 | M | 3 | Pendiente |
 | RF-008 | Buscar y filtrar animales | OE-01, OE-06 | M2 | HU-08 | CP-008 | M | 3 | Pendiente |
 | RF-009 | Ficha con historial completo | OE-01 | M2 | HU-09 | CP-009 | M | 3 | Pendiente |
 | RF-010 | Cambio de categoría (manual y sugerido) | OE-01, OE-04 | M2 | HU-10 | CP-010, CP-010b, CP-010c, CP-010d | S | 3 | Pendiente |
@@ -105,7 +105,7 @@
 | RN-018 | RF-015, RF-026 | CP-026, CP-026b |
 | RN-019 | RF-042 | CP-042 |
 | RN-020 | RF-015, RF-041 | CP-041 |
-| RN-021 | RF-007, RF-017, RF-038 | CP-007b, CP-017c, CP-038b, CP-038c |
+| RN-021 | RF-006, RF-017, RF-038 | CP-007b, CP-017c, CP-038b, CP-038c |
 | RN-022 | RF-018, RF-019 | CP-018c |
 | RN-023 | RF-016, RF-017 | CP-016, CP-016e, CP-016h |
 | RN-024 | RF-044 | CP-044 |
@@ -118,7 +118,7 @@
 | RN-031 | RF-016, RF-017, RF-018, RF-019, RF-031 | CP-018d, CP-018e, CP-018f |
 | RN-032 | RF-018, RF-019 | CP-018g |
 | RN-033 | RF-016, RF-017, RF-020, RF-051 | CP-016f, CP-017d |
-| RN-034 | RF-005, RF-007, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-052b, CP-052c, CP-007b |
+| RN-034 | RF-005, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-052b, CP-052c |
 | RN-035 | RF-005, RF-014, RF-043 | CP-005h, CP-005i, CP-014b, CP-043c |
 | RN-036 | RF-005, RF-006, RF-010, RF-014, RF-043 | CP-005j, CP-006d, CP-010b, CP-010c, CP-010d, CP-014b, CP-043c |
 | RN-037 | RF-049 | CP-049b, CP-049c |
@@ -184,3 +184,4 @@
 | 0.44 | 2026-12-09 | Francisco Garcia Martinez | CP-005k en RF-005 |
 | 0.45 | 2026-12-10 | Francisco Garcia Martinez | CP-016i en RF-016, RF-017 y RN-027 |
 | 0.46 | 2026-12-11 | Francisco Garcia Martinez | CP-052b y CP-052c en RF-052 y RN-034 |
+| 0.47 | 2026-12-12 | Francisco Garcia Martinez | CP-007b pasa de RF-007 a RF-006 ("Perdió la caravana" ya no es una baja); RN-034 sin RF-007 |

@@ -30,6 +30,7 @@
 | R-10 | Falta de mantenimiento después de la PS | El alumno termina la práctica | El sistema queda desactualizado o sin soporte ante fallas | Operativo |
 | R-11 | Elección de un stack poco adecuado | Decisión apresurada en la etapa 2 | Lentitud de desarrollo, problemas de rendimiento o de PWA futura | Técnico |
 | R-12 | Acceso no autorizado a los datos | Contraseñas débiles, vulnerabilidades | Exposición de información del establecimiento | Seguridad |
+| R-13 | No llegar a la beta del 22/12/2026 o a la v1.0 del 01/02/2027 | Plazos cortos (9 días para la beta), un solo desarrollador, 2 a 4 hs por día y el desarrollo arranca el 12/12/2026 | Beta incompleta para la demo, recorte del MVP | Cronograma |
 
 ## 3. Análisis cualitativo
 
@@ -47,13 +48,14 @@
 | R-09 | 3 | 4 | 12 | 🔴 Alta |
 | R-11 | 2 | 3 | 6 | 🟡 Media |
 | R-12 | 1 | 4 | 4 | 🟢 Baja |
+| R-13 | 4 | 4 | 16 | 🔴 Alta |
 
 ### Matriz de probabilidad e impacto
 
 | Prob. \ Impacto | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | **5** | | | | | |
-| **4** | | | R-03 | R-02 | |
+| **4** | | | R-03 | R-02, R-13 | |
 | **3** | | | R-04, R-05, R-07, R-10 | R-09 | R-01 |
 | **2** | | | R-11 | | |
 | **1** | | | | R-06, R-12 | R-08 |
@@ -74,6 +76,7 @@
 | R-10 | **Mitigar** | Código y documentación claros; manual técnico de despliegue y respaldo; acordar con el productor un esquema de soporte después de la PS | Cierre de la PS | Alumno + Productor |
 | R-11 | **Mitigar** | Decisión con criterios ponderados (plan, sección 9); prototipo mínimo ("hola mundo" desplegado) antes de cerrar H2 | El prototipo no cumple RNF-009 o RNF-012 | Alumno |
 | R-12 | **Mitigar** | HTTPS, hash de contraseñas, control de acceso por rol en el servidor, bloqueo por intentos fallidos, dependencias actualizadas | Alerta de vulnerabilidad en una dependencia | Alumno |
+| R-13 | **Mitigar** | Solo el MVP; mockups congelados desde el 13/12/2026; la beta incluye solo Animales; la v1.0 corre en local, sin despliegue; seguimiento diario de lo hecho contra el [cronograma](06-cronograma.md); si hay atraso, primero se sube la dedicación a 6 a 8 hs por día y, si no alcanza, se recortan las HU Should y Could | Al 19/12/2026 no funcionan el alta y el listado de animales | Alumno |
 
 ## 5. Seguimiento
 
@@ -95,3 +98,4 @@
 | 0.8 | 2026-11-03 | Francisco Garcia Martinez | R-03 y R-07 ajustados con el cuaderno del productor (más alcance, rodeo más grande) |
 | 0.9 | 2026-11-03 | Francisco Garcia Martinez | Datos del productor reemplazados por datos ficticios (nombre, establecimiento, ubicación, códigos SENASA y montos) para publicar el repositorio |
 | 0.10 | 2026-11-06 | Francisco Garcia Martinez | R-08: los respaldos diarios salen del proveedor, por los límites del plan gratuito de Neon |
+| 0.11 | 2026-12-11 | Francisco Garcia Martinez | Nuevo R-13: plazos de la beta (22/12/2026) y de la v1.0 en local (01/02/2027) |

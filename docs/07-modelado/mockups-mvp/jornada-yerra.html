@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yerra — Mi Hacienda Digital</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-layout="app" data-nav="jornadas" data-codigo="P11">
+
+<main class="contenido">
+
+  <a class="volver" href="jornadas.html"><i data-ico="volver"></i> Volver a Jornadas</a>
+
+  <div class="encabezado">
+    <div>
+      <h1>Yerra</h1>
+    </div>
+    <div class="acciones">
+      <button class="btn" type="button" data-abrir="modal-editar"><i data-ico="editar"></i> Corregir</button>
+      <button class="btn btn-peligro" type="button" data-abrir="modal-anular">Anular jornada</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Datos</h2>
+    <dl class="datos" style="grid-template-columns:1fr">
+      <div class="dato"><dt>Fecha de la yerra</dt><dd>25/09/2026</dd></div>
+      <div class="dato"><dt>Terneros castrados</dt><dd>17</dd></div>
+      <div class="dato"><dt>Con caravana</dt><dd><a class="mono" href="animal-ficha.html">AB123 C061</a> y <a class="mono" href="animal-ficha.html">AB123 C062</a> <small>(pasaron a ternero capado)</small></dd></div>
+      <div class="dato"><dt>Sin caravana</dt><dd>15</dd></div>
+      <div class="dato"><dt>Vaquillonas</dt><dd>20</dd></div>
+      <div class="dato"><dt>Observación</dt><dd>Segunda yerra de la temporada</dd></div>
+      <div class="dato"><dt>Cargó</dt><dd>Juan · 25/09/2026 18:10</dd></div>
+    </dl>
+    <p class="chico mt" style="margin-bottom:0">Los terneros con caravana tienen la castración en su ficha. Los que no tienen caravana quedan solo en este registro: cuando los caravanees, los das de alta como terneros capados (o novillitos, si ya tienen un año).</p>
+  </section>
+
+</main>
+
+<div class="modal-fondo" id="modal-editar">
+  <div class="modal" role="dialog" aria-labelledby="t-editar" style="max-width:640px">
+    <div class="modal-cab"><h2 id="t-editar">Corregir la yerra</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="campo"><label for="ed-fecha">Fecha de la yerra <span class="req">*</span></label><input class="input" id="ed-fecha" type="date" value="2026-09-25"></div>
+        <div class="campo"><label for="ed-cant">Terneros castrados <span class="req">*</span></label><input class="input" id="ed-cant" type="number" min="2" value="17"></div>
+        <div class="campo"><label for="ed-vaq">Vaquillonas <span class="req">*</span></label><input class="input" id="ed-vaq" type="number" min="0" value="20"></div>
+        <div class="campo"><label for="ed-obs">Observación</label><input class="input" id="ed-obs" value="Segunda yerra de la temporada"></div>
+        <div class="campo">
+          <label>De los terneros castrados, ¿alguno tenía caravana? Agregalo o sacalo acá</label>
+          <div data-castrados>
+            <div data-castrado style="margin-bottom:.5rem">
+              <div class="fila-inputs"><input class="input mono" placeholder="Ej: C061 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 C061"><button class="btn-link btn" type="button" data-quitar-castrado>Quitar</button></div>
+              <span class="ayuda" data-castrado-estado></span>
+            </div>
+            <div data-castrado style="margin-bottom:.5rem">
+              <div class="fila-inputs"><input class="input mono" placeholder="Ej: C061 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 C062"><button class="btn-link btn" type="button" data-quitar-castrado>Quitar</button></div>
+              <span class="ayuda" data-castrado-estado></span>
+            </div>
+          </div>
+          <button class="btn btn-chico" type="button" data-agregar-castrado>+ Agregar otra caravana</button>
+          <span class="ayuda">Para probar: C063 es otro ternero macho y C015 es una vaquillona.</span>
+        </div>
+      </div>
+      <div class="aviso info mt"><i data-ico="info"></i><div data-castrados-cuenta></div></div>
+      <p class="chico mt">Si agregás un ternero, pasa a ternero capado; si sacás uno, vuelve a ternero. Todos los cambios quedan en la auditoría.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Yerra corregida">Guardar</button></div>
+  </div>
+</div>
+
+<div class="modal-fondo" id="modal-anular">
+  <div class="modal" role="dialog" aria-labelledby="t-anular" style="max-width:520px">
+    <div class="modal-cab"><h2 id="t-anular">Anular la yerra</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="aviso danger" style="margin-bottom:1rem"><i data-ico="aviso"></i><div>La jornada queda en el historial, tachada, y los terneros con caravana vuelven a ternero.</div></div>
+      <div class="campo"><label for="an-motivo">Motivo <span class="req">*</span></label><textarea class="input" id="an-motivo" placeholder="Ej.: Se cargó dos veces"></textarea></div>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-peligro-lleno" data-guardar="Jornada anulada">Anular jornada</button></div>
+  </div>
+</div>
+
+<script>
+  // Corregir la yerra: las caravanas de los castrados se agregan o se sacan (RN-006)
+  (function () {
+    var TERNEROS = { "AB123 C061": "ternero", "AB123 C062": "ternero", "AB123 C063": "ternero", "AB123 C015": "una vaquillona", "AB123 B081": "una vaca" };
+    var CHIPS = { "032000000000062": "AB123 C062", "032000000000063": "AB123 C063" };
+    var ANTES = ["AB123 C061", "AB123 C062"];
+    var lista = document.querySelector("[data-castrados]"), total = document.getElementById("ed-cant");
+    function identificar(texto) {
+      var c = texto.trim().toUpperCase().replace(/\s+/g, " ");
+      if (!c) return { vacio: true };
+      var digitos = c.replace(/ /g, "");
+      if (/^\d+$/.test(digitos)) {
+        if (digitos.length !== 15) return { error: "⚠ El chip tiene 15 números (escribiste " + digitos.length + ")." };
+        if (!CHIPS[digitos]) return { error: "⚠ Ningún animal tiene este chip." };
+        return { caravana: CHIPS[digitos], chip: true };
+      }
+      return { caravana: c.indexOf("AB123") === 0 ? c : "AB123 " + c };
+    }
+    function revisar() {
+      var vistas = {}, ok = [], filas = lista.querySelectorAll("[data-castrado]");
+      filas.forEach(function (fila) {
+        fila.querySelector("[data-quitar-castrado]").classList.toggle("oculto", filas.length < 2);
+        var id = identificar(fila.querySelector("input").value), c = id.caravana, estado = fila.querySelector("[data-castrado-estado]"), msj = "", bien = false;
+        if (id.vacio) msj = "";
+        else if (id.error) msj = id.error;
+        else if (vistas[c]) msj = "⚠ Ya cargaste este animal.";
+        else if (!TERNEROS[c]) msj = "⚠ No está dada de alta.";
+        else if (TERNEROS[c] !== "ternero") msj = "⚠ Es " + TERNEROS[c] + ": solo se castran terneros machos.";
+        else { msj = ANTES.indexOf(c) >= 0 ? "✔ Ya estaba en la yerra · Ternero capado" : "✔ " + (id.chip ? "Chip de " + c + " · " : "") + "Ternero macho → pasa a Ternero capado"; bien = true; }
+        if (c) vistas[c] = true;
+        if (bien) ok.push(c);
+        estado.textContent = msj;
+        estado.style.color = bien ? "var(--verde)" : "var(--rojo)";
+      });
+      var sacados = ANTES.filter(function (c) { return ok.indexOf(c) < 0; });
+      var n = parseInt(total.value, 10) || 0, sin = n - ok.length, cuenta = document.querySelector("[data-castrados-cuenta]");
+      cuenta.innerHTML = (ok.length > n
+        ? "<strong>Hay " + ok.length + " caravanas y " + n + " castrados en total.</strong> Corregí el total o sacá caravanas."
+        : "<strong>" + n + " castrados = " + ok.length + " con caravana + " + sin + " sin caravana.</strong>")
+        + (sacados.length ? "<br>Vuelve" + (sacados.length > 1 ? "n" : "") + " a ternero: " + sacados.join(", ") + "." : "");
+    }
+    function agregar() {
+      var fila = lista.querySelector("[data-castrado]").cloneNode(true);
+      fila.querySelector("input").value = "";
+      lista.appendChild(fila); revisar(); fila.querySelector("input").focus();
+    }
+    lista.addEventListener("input", revisar);
+    total.addEventListener("input", revisar);
+    lista.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); agregar(); } });
+    lista.addEventListener("click", function (e) {
+      var q = e.target.closest("[data-quitar-castrado]");
+      if (q) { q.closest("[data-castrado]").remove(); revisar(); }
+    });
+    document.querySelector("[data-agregar-castrado]").addEventListener("click", agregar);
+    revisar();
+  })();
+</script>
+
+</body>
+</html>

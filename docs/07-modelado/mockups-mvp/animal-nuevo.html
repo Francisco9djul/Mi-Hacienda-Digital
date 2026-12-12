@@ -19,7 +19,7 @@
     </div>
   </div>
 
-  <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Nació un ternero? No lo cargues acá: registrá el <a href="paricion.html">parto</a> desde la madre y el ternero suma a los <strong>animales sin identificar</strong> (hoy 15). Cuando lo caravanees, lo das de alta acá, de a uno.</div></div>
+  <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Nació un ternero? No lo cargues acá: registrá el <a href="paricion.html">parto</a> desde la madre y el ternero suma a los <strong>animales sin identificar</strong> (hoy 15). Cuando lo caravanees, lo das de alta acá, de a uno.<br>¿Vuelve un animal de otro de tus campos? Escribí su caravana: si lo habías dado de baja por traslado, el sistema te ofrece <strong>registrar el reingreso</strong> con toda su historia.</div></div>
 
   <form class="card">
     <div class="form-grid">
@@ -43,7 +43,12 @@
         <span class="ayuda" id="ayuda-propio">AB123 es el código de tu establecimiento (se configura en <a href="configuracion.html">Configuración</a>): escribí solo el número del animal. <a href="#" onclick="otroCampo(true); return false">¿Viene de otro campo?</a></span>
         <span class="ayuda oculto" id="ayuda-otro">Escribí el código del campo de origen y el número del animal, como dice su caravana. <a href="#" onclick="otroCampo(false); return false">Es de mi campo</a></span>
         <span class="error-txt oculto" id="err-car"></span>
+        <span class="ayuda">Para probar el reingreso, escribí <strong>A120</strong>.</span>
       </div>
+      <div class="aviso warn completo oculto" id="aviso-reingreso"><i data-ico="aviso"></i><div>
+        <strong>La caravana AB123 A120 es de un novillito que llevaste a otro campo el 10/07/2026.</strong> ¿Volvió? No lo cargues como un animal nuevo: registrá el reingreso y vuelve a estar activo con toda su historia.
+        <div class="mt"><button class="btn btn-azul" type="button" data-abrir="modal-reingreso">Registrar el reingreso</button></div>
+      </div></div>
       <div class="campo oculto" id="c-care">
         <label for="care">Caravana electrónica <span class="req">*</span></label>
         <input class="input mono" id="care" inputmode="numeric" placeholder="15 números, por ejemplo 032000012345678" oninput="validar()">
@@ -55,8 +60,7 @@
 
       <div class="campo">
         <label for="cat">Categoría <span class="req">*</span></label>
-        <select class="input" id="cat" onchange="categoria(this.value); validarCategoria()"><option selected>Vaca</option><option>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option value="ternero">Ternero</option></select>
-        <span class="ayuda">La categoría ya dice el sexo, y en los machos si está castrado: novillito y novillo están castrados; el torito y el toro, no.</span>
+        <select class="input" id="cat" onchange="categoria(this.value); validarCategoria()"><option selected>Vaca</option><option>Vaquillona</option><option>Torito</option><option>Toro</option><option>Novillito</option><option>Novillo</option><option value="ternero">Ternero</option><option>Ternero capado</option></select>
       </div>
       <div class="campo oculto" id="c-sexo">
         <span class="label">Sexo <span class="req">*</span></span>
@@ -64,7 +68,7 @@
           <label><input type="radio" name="sexo" value="M" onchange="validarCategoria()"> Macho</label>
           <label><input type="radio" name="sexo" value="H" onchange="validarCategoria()"> Hembra</label>
         </div>
-        <span class="ayuda">Solo en los terneros. Un ternero todavía no está castrado: si ya lo castraste, elegí Novillito.</span>
+        <span class="ayuda">Solo en los terneros. Un ternero todavía no está castrado: si ya lo castraste, elegí Ternero capado.</span>
       </div>
 
       <p class="seccion-form completo">Edad</p>
@@ -118,7 +122,6 @@
       <div class="campo">
         <label for="raza">Raza <span class="req">*</span></label>
         <select class="input" id="raza"><option selected>Aberdeen Angus</option><option>Otra</option></select>
-        <span class="ayuda">Viene elegida la raza del establecimiento.</span>
       </div>
       <div class="campo">
         <label for="pel">Pelaje <span class="req">*</span></label>
@@ -149,8 +152,9 @@
 
       <div class="campo">
         <label for="madre">Madre (caravana)</label>
-        <input class="input" id="madre" placeholder="Opcional">
-        <span class="ayuda">Solo si la sabés. A un ternero caravaneado en el destete normalmente no se le sabe la madre.</span>
+        <input class="input mono" id="madre" placeholder="Opcional: caravana (B081) o chip" oninput="malMadre = !validarMadre(this, document.getElementById('err-madre'), document.getElementById('ok-madre')); bloquear()">
+        <span class="error-txt oculto" id="err-madre"></span>
+        <span class="ayuda oculto" id="ok-madre" style="color:var(--verde);font-weight:600"></span>
       </div>
       <div class="campo completo">
         <span class="label">Nacimiento <span class="req">*</span></span>
@@ -160,12 +164,11 @@
         </div>
       </div>
       <div class="campo" id="c-monta">
-        <label for="padre">Padre (toro)</label>
+        <label for="padre">Padre (toro, opcional)</label>
         <select class="input" id="padre">
           <option selected>No se sabe</option>
           <optgroup label="Toros del campo"><option>GH234 A007</option><option>GH234 A011</option><option>AB123 A102</option><option>AB123 A115</option></optgroup>
         </select>
-        <span class="ayuda">Opcional. Con los toros en grupo, normalmente no se sabe.</span>
       </div>
       <div class="campo oculto" id="c-insem-toro">
         <label for="insem-toro">Nombre del toro</label>
@@ -197,6 +200,25 @@
 
 </main>
 
+<!-- Modal: reingreso de un animal trasladado (RF-042, RN-019) -->
+<div class="modal-fondo" id="modal-reingreso">
+  <div class="modal" role="dialog" aria-labelledby="t-reingreso" style="max-width:560px">
+    <div class="modal-cab"><h2 id="t-reingreso">Reingreso del novillito AB123 A120</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <p>Lo llevaste a otro campo el <strong>10/07/2026</strong>. Vuelve a estar activo con la misma caravana y toda su historia (vacunas, pesadas, eventos). La baja por traslado queda en su historial.</p>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="campo"><label for="reing-fecha">Fecha en que volvió <span class="req">*</span></label><input class="input" id="reing-fecha" type="date" value="2026-12-11"></div>
+        <div class="campo"><label for="reing-obs">Observación</label><input class="input" id="reing-obs" placeholder="Opcional. Ej.: Volvió con el lote de novillos"></div>
+      </div>
+      <p class="chico mt">No cambia los animales sin identificar. Si cambió de categoría mientras estuvo afuera, corregila después desde Editar.</p>
+    </div>
+    <div class="modal-pie">
+      <button class="btn" data-cerrar>Cancelar</button>
+      <button class="btn btn-primario" data-guardar="Reingreso registrado: AB123 A120 vuelve a estar activo" data-ir="animal-ficha.html">Registrar el reingreso</button>
+    </div>
+  </div>
+</div>
+
 <script>
   var delCampo = false;
   var tipo = "numero", deOtroCampo = false;
@@ -227,6 +249,7 @@
     error("car", pref, malNumero ? "⚠ El número del animal es 1 letra y 3 números, por ejemplo B081."
       : malCodigo ? "⚠ El código del campo es 2 letras y 3 números, por ejemplo JK567." : "");
     pref.classList.toggle("con-error", malCodigo);
+    document.getElementById("aviso-reingreso").classList.toggle("oculto", deOtroCampo || n !== "A120");
     error("care", care, c !== "" && !/^\d{15}$/.test(c) ? "⚠ El número del chip tiene 15 números, por ejemplo 032000012345678." : "");
   }
   function tipoEdad(t) {
@@ -240,7 +263,8 @@
     ternero:    { nombre: "ternero",    min: 0,  max: 12,   rango: "hasta 12 meses",      dientes: ["leche1"] },
     Vaquillona: { nombre: "vaquillona", min: 6,  max: 36,   rango: "de 6 meses a 3 años", dientes: ["leche1", "leche", "2", "4", "6"] },
     Vaca:       { nombre: "vaca",       min: 24, max: null, rango: "2 años o más",        dientes: ["2", "4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] },
-    Novillito:  { nombre: "novillito",  min: 0,  max: 24,   rango: "hasta 24 meses",      dientes: ["leche1", "leche", "2"] },
+    "Ternero capado": { nombre: "ternero capado", min: 0, max: 12, rango: "hasta 12 meses", dientes: ["leche1"] },
+    Novillito:  { nombre: "novillito",  min: 12, max: 24,   rango: "de 12 a 24 meses",    dientes: ["leche", "2"] },
     Novillo:    { nombre: "novillo",    min: 25, max: null, rango: "más de 24 meses",     dientes: ["4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] },
     Torito:     { nombre: "torito",     min: 12, max: 24,   rango: "de 12 a 24 meses",    dientes: ["leche"] },
     Toro:       { nombre: "toro",       min: 24, max: null, rango: "24 meses o más",      dientes: ["2", "4", "6", "llena", "pinzas", "1med", "2med", "ext", "sin"] }
@@ -271,7 +295,8 @@
   }
   function sugeridas(c, m) {
     var s = document.querySelector("[name=sexo]:checked");
-    if (c === "Novillito") return ["Novillo"];
+    if (c === "Ternero capado") return ["Novillito"];
+    if (c === "Novillito") return m < 12 ? ["Ternero capado"] : ["Novillo"];
     if (c === "Novillo") return ["Novillito"];
     if (c === "Vaca") return ["Vaquillona"];
     if (c === "Vaquillona") return m < 6 ? ["ternero"] : ["Vaca"];
@@ -305,8 +330,50 @@
         return '<button class="btn btn-chico" type="button" onclick="cambiarA(\'' + s + '\')">Cambiar a ' + n.charAt(0).toUpperCase() + n.slice(1) + '</button>';
       }).join(" ");
     }
-    document.querySelectorAll(".form-pie [data-guardar]").forEach(function (b) { b.disabled = mal; });
+    malCat = mal; bloquear();
   }
+  var malCat = false, malMadre = false;
+  function bloquear() {
+    document.querySelectorAll(".form-pie [data-guardar]").forEach(function (b) { b.disabled = malCat || malMadre; });
+  }
+  // Madre (RF-013): tiene que existir y ser hembra, activa o dada de baja. Se busca por la caravana de número o por el chip.
+  var ANIMALES = {
+    "AB123 B081": { cat: "vaca", hembra: true },
+    "AB123 B094": { cat: "vaca", hembra: true },
+    "AB123 B102": { cat: "vaca", hembra: true },
+    "CD456 A033": { cat: "vaca", hembra: true },
+    "CD456 A040": { cat: "vaca", hembra: true },
+    "AB123 C015": { cat: "vaquillona", hembra: true },
+    "AB123 B047": { cat: "vaca", hembra: true, baja: "murió el 20/04/2026" },
+    "AB123 C022": { cat: "novillito", hembra: false },
+    "GH234 A007": { cat: "toro", hembra: false }
+  };
+  var CHIPS_MADRE = { "032000000000081": "AB123 B081", "032000000000094": "AB123 B094" };
+  function buscarMadre(texto) {
+    var t = texto.toUpperCase().replace(/\s/g, "");
+    if (t === "") return { vacio: true };
+    if (/^\d{15}$/.test(t)) return CHIPS_MADRE[t] ? { caravana: CHIPS_MADRE[t], chip: true } : { error: "No hay ningún animal con el chip " + t + ". Revisá el número." };
+    if (/^\d+$/.test(t)) return { error: "El chip tiene 15 números." };
+    if (/^[A-Z]\d{3}$/.test(t)) t = "AB123" + t;
+    var m = t.match(/^([A-Z]{2}\d{3})([A-Z]\d{3})$/);
+    if (!m) return { error: "Escribí la caravana (por ejemplo B081) o el chip de 15 números." };
+    var c = m[1] + " " + m[2];
+    return ANIMALES[c] ? { caravana: c } : { error: "No hay ningún animal con la caravana " + c + ". La madre tiene que estar cargada." };
+  }
+  function validarMadre(input, err, ok) {
+    var r = buscarMadre(input.value), msj = "", bien = "";
+    if (r.error) msj = "⚠ " + r.error;
+    else if (!r.vacio) {
+      var a = ANIMALES[r.caravana];
+      if (!a.hembra) msj = "⚠ " + r.caravana + " es un " + a.cat + ": la madre tiene que ser una hembra.";
+      else bien = "✔ " + (r.chip ? "Chip de " : "") + r.caravana + " · " + a.cat.charAt(0).toUpperCase() + a.cat.slice(1) + (a.baja ? " (dada de baja: " + a.baja + ")" : "");
+    }
+    input.classList.toggle("con-error", msj !== "");
+    err.textContent = msj; err.classList.toggle("oculto", msj === "");
+    ok.textContent = bien; ok.classList.toggle("oculto", bien === "");
+    return msj === "";
+  }
+
   function tipoNac(t) {
     document.getElementById("c-monta").classList.toggle("oculto", t !== "monta");
     ["c-insem-toro", "c-insem-establecimiento", "c-insem-obs"].forEach(function (id) {

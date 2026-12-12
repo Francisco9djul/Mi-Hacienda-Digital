@@ -281,7 +281,7 @@
             <label><input type="radio" name="motcar" value="nueva" onchange="motivoCaravana(this.value)"> Le pusieron una caravana nueva (recaravaneo)</label>
           </div>
           <span class="ayuda" id="ayuda-error">Se corrige el número. La caravana mal escrita no queda como anterior.</span>
-          <span class="ayuda oculto" id="ayuda-nueva">Ej.: una vaca comprada que recaravaneás con la caravana del campo cuando se le vence la suya. La anterior queda en su historial con la fecha y se la sigue encontrando al buscarla.</span>
+          <span class="ayuda oculto" id="ayuda-nueva">Ej.: una vaca comprada que recaravaneás con la caravana del campo cuando se le vence la suya. La anterior queda en su historial con la fecha y se la sigue encontrando al buscarla. Si el animal había <strong>perdido la caravana</strong>, vuelve a la normalidad.</span>
         </div>
         <div class="campo">
           <label for="car-nueva">Caravana nueva <span class="req">*</span></label>
@@ -327,5 +327,13 @@
   </div>
 </div>
 
+<script>
+  // Viene de la ficha con "Ponerle caravana nueva": abre el cambio de caravana
+  if (location.hash === "#caravana-nueva") {
+    document.getElementById("modal-caravana").classList.add("abierto");
+    var nueva = document.querySelector('[name=motcar][value=nueva]');
+    if (nueva) { nueva.checked = true; if (window.motivoCaravana) motivoCaravana("nueva"); }
+  }
+</script>
 </body>
 </html>

@@ -41,7 +41,7 @@
         <button class="tipo" type="button" data-valor="tacto"><span class="emoji">🩺</span>Tacto<small>Preñada o vacía</small></button>
         <button class="tipo" type="button" data-valor="servicio"><span class="emoji">🐂</span>Servicio<small>Poner los toros</small></button>
         <button class="tipo" type="button" data-valor="castrar"><span class="emoji">✂️</span>Castración<small>Terneros machos</small></button>
-        <button class="tipo" type="button" data-valor="destete"><span class="emoji">🍼</span>Destete<small>Terneros con caravana</small></button>
+        <button class="tipo" type="button" data-valor="destete"><span class="emoji">🍼</span>Destete<small>Cantidad de terneros</small></button>
         <button class="tipo" type="button" data-valor="venta"><span class="emoji">🚛</span>Venta<small>Con peso y destete</small></button>
         <button class="tipo" type="button" data-valor="compra"><span class="emoji">🛒</span>Compra<small>Alta de animales comprados</small></button>
         <button class="tipo" type="button" data-valor="pesar"><span class="emoji">⚖️</span>Pesar<small>Pesada en balanza</small></button>
@@ -193,9 +193,10 @@
 
       <!-- Destete -->
       <div class="form-grid campos-tipo oculto" data-para="destete">
-        <div class="campo"><label>Fecha <span class="req">*</span></label><input class="input" type="date" value="2027-05-18"></div>
-        <div class="campo"><label>Descripción</label><input class="input" value="Terneras que quedan para reposición"></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>En el paso 2 cargás las caravanas de los terneros. Tienen que estar dados de alta: si los caravaneaste hoy, primero cargalos de a uno en <a href="animal-nuevo.html">Nuevo animal</a>. Si los terneros se venden, usá <strong>Venta</strong>: registra el destete solo.</div></div>
+        <div class="campo"><label for="des-fecha">Fecha del destete <span class="req">*</span></label><input class="input" id="des-fecha" type="date" value="2027-05-18"></div>
+        <div class="campo"><label for="des-cant">¿Cuántos terneros destetaste? <span class="req">*</span></label><input class="input" id="des-cant" type="number" min="1" inputmode="numeric" value="12"><span class="ayuda">Con caravana o sin caravana: solo se guarda la cantidad.</span></div>
+        <div class="campo completo"><label for="des-obs">Observación</label><input class="input" id="des-obs" placeholder="Opcional. Ej.: Terneras que quedan para reposición"></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>Se guarda en el <strong>historial de jornadas</strong> con la fecha y la cantidad, y suma al <strong>% de destete</strong>. No queda en ninguna ficha. Si los terneros se venden, no hace falta cargarlo: la venta ya los cuenta como destetados.</div></div>
       </div>
 
       <!-- Venta -->
@@ -219,7 +220,7 @@
             </table>
           </div>
           <span class="ayuda">Suele cobrarse a 30 y 60 días. Una sola cuota con 0 días = al contado.</span></div>
-        <div class="completo aviso warn"><i data-ico="aviso"></i><div>Todos los animales quedan <strong>dados de baja por venta</strong>. A los terneros sin destetar se les registra también el <strong>destete</strong> en la misma fecha. Solo se venden animales con caravana: si caravaneaste terneros para venderlos, dalos de alta antes. Solo el Administrador puede confirmar una venta.</div></div>
+        <div class="completo aviso warn"><i data-ico="aviso"></i><div>Todos los animales quedan <strong>dados de baja por venta</strong>. Los terneros vendidos cuentan como <strong>destetados</strong> en el % de destete. Solo se venden animales con caravana: si caravaneaste terneros para venderlos, dalos de alta antes. Solo el Administrador puede confirmar una venta.</div></div>
       </div>
 
       <!-- Compra -->
@@ -243,7 +244,8 @@
 
       <div class="form-pie">
         <a class="btn" href="jornadas.html">Cancelar</a>
-        <button class="btn btn-primario btn-grande" type="button" onclick="irPaso(2)">SIGUIENTE: ELEGIR ANIMALES →</button>
+        <button class="btn btn-primario btn-grande" id="btn-siguiente" type="button" onclick="irPaso(2)">SIGUIENTE: ELEGIR ANIMALES →</button>
+        <button class="btn btn-primario btn-grande oculto" id="btn-guardar-directo" type="button" data-guardar="Destete registrado. Quedó en el historial de jornadas." data-ir="jornadas.html">GUARDAR</button>
       </div>
     </section>
   </div>
@@ -436,9 +438,9 @@
     </section>
 
     <!-- Destete / venta: animales con caravana (RN-014, RN-018) -->
-    <section class="card lista-tipo oculto" data-para="destete venta">
+    <section class="card lista-tipo oculto" data-para="venta">
       <div class="card-titulo"><h3>Terneros con caravana</h3><span class="chico">Solo animales ya dados de alta</span></div>
-      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Los caravaneaste hoy? Primero dalos de alta de a uno en <a href="animal-nuevo.html">Nuevo animal</a> (cada uno resta 1 de los 15 sin identificar) y después volvé acá. No se puede destetar ni vender un animal sin identificar.</div></div>
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Los caravaneaste hoy? Primero dalos de alta de a uno en <a href="animal-nuevo.html">Nuevo animal</a> (cada uno resta 1 de los 15 sin identificar) y después volvé acá. No se puede vender un animal sin identificar.</div></div>
       <div class="campo">
         <label for="car-terneros">Caravanas (una por línea o separadas con comas). El código del establecimiento <span class="mono">AB123</span> se completa solo.</label>
         <div class="fila-inputs"><span class="mono" style="font-weight:800">AB123</span><textarea class="input mono" id="car-terneros" style="min-height:90px">C051, C052, C053, C054, C055, C056, C057, C058, C059, C060, … (50 números) …, C099, C100</textarea></div>
@@ -453,7 +455,7 @@
         <span class="ayuda">Por ejemplo, vacas vacías o viejas. Si se pesan aparte, conviene cargarlas en otra venta.</span>
       </div>
       <div class="aviso warn mt"><i data-ico="aviso"></i><div>Los <strong>49 terneros</strong> están en <strong>período de retiro hasta el 06/03/2027</strong>: les quedan 13 días por la desparasitación del 30/01/2027. Podés venderlos igual.</div></div>
-      <div class="aviso info mt"><i data-ico="info"></i><div>49 terneros · 11.300 kg − 3 % de desbaste = 10.961 kg → <strong>peso promedio de 224 kg</strong> por animal. A los que no estaban destetados se les registra también el destete.</div></div>
+      <div class="aviso info mt"><i data-ico="info"></i><div>49 terneros · 11.300 kg − 3 % de desbaste = 10.961 kg → <strong>peso promedio de 224 kg</strong> por animal. Los terneros cuentan como destetados en el % de destete.</div></div>
     </section>
 
     <!-- Análisis: resultado por animal -->
@@ -542,6 +544,11 @@
     document.getElementById("titulo-datos").textContent = NOMBRES[tipo][0];
     document.getElementById("resumen-tipo").textContent = NOMBRES[tipo][1];
     document.getElementById("card-animales").classList.toggle("oculto", ["vacunar", "desparasitar", "enfermos", "castrar", "alimentar"].indexOf(tipo) >= 0);
+    // El destete se guarda en un solo paso: es una cantidad, no se eligen animales
+    var directo = tipo === "destete";
+    document.getElementById("pasos").classList.toggle("oculto", directo);
+    document.getElementById("btn-siguiente").classList.toggle("oculto", directo);
+    document.getElementById("btn-guardar-directo").classList.toggle("oculto", !directo);
   }
 
   function irPaso(n) {

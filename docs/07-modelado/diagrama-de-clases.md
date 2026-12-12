@@ -54,7 +54,6 @@ classDiagram
         COMPRA
         ALTA
         MUERTE
-        CARAVANA_PERDIDA
         CONTEO
     }
     Establecimiento "1" *-- "*" MovimientoSinIdentificar : historial
@@ -72,6 +71,7 @@ classDiagram
         +TipoEdad tipoEdad
         +Denticion denticion
         +EstadoAnimal estado
+        +Date caravanaPerdidaDesde
         +Raza raza
         +Categoria categoria
         +Animal madre
@@ -83,6 +83,8 @@ classDiagram
         +identificacion() string
         +agregarCaravana(tipo, numero, fecha)
         +corregirCaravana(tipo, numero)
+        +marcarCaravanaPerdida(fecha, observacion)
+        +caravanaEncontrada()
         +categoriaSugerida() Categoria
         +estadoReproductivo() EstadoReproductivo
         +enRetiro() bool
@@ -246,10 +248,6 @@ classDiagram
     }
     Paricion "1" *-- "1..2" Cria
     class Aborto
-    class Destete {
-        +Animal cria
-        +decimal peso
-    }
 
     Evento <|-- Pesada
     Evento <|-- CambioCategoria
@@ -260,7 +258,6 @@ classDiagram
     EventoReproductivo <|-- Tacto
     EventoReproductivo <|-- Paricion
     EventoReproductivo <|-- Aborto
-    EventoReproductivo <|-- Destete
     Animal "1" o-- "*" Evento : historial
 
     class ProductoSanitario {
@@ -352,6 +349,8 @@ classDiagram
         +TipoJornada tipo
         +string descripcion
         +int sinIdentificar
+        +int cantidad
+        +int vaquillonas
         +Usuario usuario
         +List~Evento~ eventos
         +aplicarA(animales, datos)
@@ -474,11 +473,11 @@ classDiagram
 ## Notas
 
 - `Animal.edadEnMeses()` y `Animal.denticionActual()` implementan la RN-035: la edad se calcula desde `fechaNacimiento` (real o estimada con `Denticion.edadInicialEnMeses()`) y la boca actual con `Denticion.desdeEdad()`, así que las dos avanzan solas.
-- `Categoria.admiteEdad()`, `Categoria.admiteDenticion()` y `Animal.categoriaCoincide()` implementan la RN-036: el alta no se guarda si la edad no entra en el rango de la categoría, el ternero que supera los 12 meses pasa solo a vaquillona o torito (si no se lo castró), y el novillito y el torito que superan los 24 meses pasan solos a novillo y a toro.
+- `Categoria.admiteEdad()`, `Categoria.admiteDenticion()` y `Animal.categoriaCoincide()` implementan la RN-036: el alta no se guarda si la edad no entra en el rango de la categoría, el ternero que supera los 12 meses pasa solo a vaquillona o torito (si no se lo castró), el ternero capado que los supera pasa solo a novillito, y el novillito y el torito que superan los 24 meses pasan solos a novillo y a toro.
 - `Animal.categoriaSugerida()` implementa la RN-006 y `Tacto.calcularFechaProbableParto()` la RN-008.
 - La `Paricion` implementa la RN-005: guarda sexo, pelaje y estado de cada `Cria` (un valor del evento, no un `Animal`) y suma `criasVivas()` a `Establecimiento.sinIdentificar`.
 - `Caravana` implementa la RN-001 y la RN-013. Un animal tiene **al menos una** caravana vigente (`hasta` vacío) y **como mucho una de cada tipo**: la de número (`VISUAL`, por ejemplo AB123 B081) y la electrónica (`ELECTRONICA`, el chip). En el alta, el productor elige qué caravana tiene (de número, electrónica o las dos). `Animal.agregarCaravana()` cierra solo la vigente **del mismo tipo** (le pone `hasta`) y abre la nueva: así se agrega el chip a una vaca vieja sin perder su caravana de número, o se recaravanea la de número. El chip es único del animal y no se reemplaza: si se cargó mal, se usa `corregirCaravana()`. Las cerradas quedan en el historial y se pueden buscar. `identificacion()` muestra la de número vigente y, si no tiene, la electrónica. `ServicioJornadas.resolverCaravanas()` y `ServicioAnimales.buscar()` buscan en las vigentes de los dos tipos (la electrónica también por sus últimos dígitos). `Establecimiento.cuig` es el código del establecimiento (AB123): al cargar la caravana de número de un animal del campo, el productor escribe solo el número del animal y el servicio completa el código. `Caravana.numero` guarda el número completo, así que cambiar `cuig` no modifica las caravanas ya cargadas. `Animal.agregarCaravana()` también se usa al recaravanear (cierra la vigente del mismo tipo con la fecha) y `Animal.corregirCaravana()` corrige una mal escrita sin dejar caravana anterior (queda en la auditoría).
-- `Establecimiento.sinIdentificar` implementa la RN-034: un único número de animales sin caravana, sin categoría. Cada cambio crea un `MovimientoSinIdentificar` (parición, compra con terneros al pie, alta de un animal del campo, baja por caravana perdida, muerte sin identificar o conteo del administrador). `cargarConteo()` calcula `sinIdentificar` como las cabezas contadas menos los animales con caravana activos y rechaza un conteo menor que estos; si es menor que lo esperado, exige la `observacion`. Un movimiento con fecha igual o anterior al último conteo no cambia `sinIdentificar` (queda con `cambio` 0), salvo un alta o una caravana perdida, que recalculan ese conteo. `Animal.darDeBaja()` con el motivo `CARAVANA_PERDIDA` cierra sus caravanas y suma 1 a `sinIdentificar`, sin bajar el stock total (RN-021). `restarSinIdentificar()` devuelve `false` si el número quedaría negativo: el servicio avisa y lo deja en 0. Los animales sin identificar de una vacunación, desparasitación o castración solo se guardan como cantidad en `Jornada.sinIdentificar`.
+- `Establecimiento.sinIdentificar` implementa la RN-034: un único número de animales sin caravana, sin categoría. Cada cambio crea un `MovimientoSinIdentificar` (parición, compra con terneros al pie, alta de un animal del campo, muerte sin identificar o conteo del administrador). `cargarConteo()` calcula `sinIdentificar` como las cabezas contadas menos los animales con caravana activos y rechaza un conteo menor que estos; si es menor que lo esperado, exige la `observacion`. Un movimiento con fecha igual o anterior al último conteo no cambia `sinIdentificar` (queda con `cambio` 0), salvo un alta, que recalcula ese conteo. `Animal.marcarCaravanaPerdida()` no es una baja: solo guarda `caravanaPerdidaDesde`, sin tocar `sinIdentificar`; `agregarCaravana()` de número (recaravaneo) y `caravanaEncontrada()` la vuelven nula (RN-021). `restarSinIdentificar()` devuelve `false` si el número quedaría negativo: el servicio avisa y lo deja en 0. Los animales sin identificar de una vacunación, desparasitación o yerra solo se guardan como cantidad en `Jornada.sinIdentificar`. En la yerra (castración), cada ternero macho con caravana recibe además un `CambioCategoria` a ternero capado ligado a la jornada.
 - `Evento.validar()` aplica la RN-002 (animal activo), la RN-003 (solo hembras en eventos reproductivos) y la RN-007 (fechas válidas).
 - `Evento.anular()` implementa la RNF-014 y la RN-011 (solo el administrador, con auditoría).
 - Un `EventoSanitario` de tratamiento pertenece a su `caso` de enfermedad y toma de él el animal; la evolución es del caso (RN-030). En un caso sin identificar, `animal` queda vacío (RN-021). Si muere, resta 1 a `Establecimiento.sinIdentificar` (RN-028).
@@ -535,3 +534,8 @@ classDiagram
 | 0.40 | 2026-12-09 | Francisco Garcia Martinez | `TipoNacimiento.MONTA` pasa a `SERVICIO_NATURAL` |
 | 0.41 | 2026-12-10 | Francisco Garcia Martinez | `Establecimiento.cargarConteo()` reemplaza a `corregirSinIdentificar()`; `MotivoSinIdentificar.CONTEO` (RN-034) |
 | 0.42 | 2026-12-11 | Francisco Garcia Martinez | `cargarConteo()` recibe la observación, obligatoria si se contó menos que lo esperado; movimientos con fecha anterior al último conteo (RN-034) |
+| 0.43 | 2026-12-11 | Francisco Garcia Martinez | Se quita la clase `Destete`: el destete es una `Jornada` con `cantidad` de terneros (RN-018) |
+| 0.44 | 2026-12-11 | Francisco Garcia Martinez | La jornada de castración crea un `CambioCategoria` a novillito (con su `jornada`, heredada de `Evento`) por cada ternero con caravana (RN-006) |
+| 0.45 | 2026-12-12 | Francisco Garcia Martinez | "Perdió la caravana" deja de ser un motivo de baja y de `MotivoSinIdentificar`: `Animal.caravanaPerdidaDesde`, `marcarCaravanaPerdida()` y `caravanaEncontrada()` (RN-021) |
+| 0.46 | 2026-12-12 | Francisco Garcia Martinez | La castración pasa a ser la jornada de yerra, con `Jornada.vaquillonas` |
+| 0.47 | 2026-12-12 | Francisco Garcia Martinez | La yerra pasa al ternero a ternero capado, que a los 12 meses pasa solo a novillito (RN-006, RN-036) |

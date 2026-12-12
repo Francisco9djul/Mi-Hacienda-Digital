@@ -81,7 +81,7 @@
 **Como** productor, **quiero** registrar un animal con su caravana y datos básicos, **para** tenerlo identificado en el sistema.
 - RF-005 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Campos obligatorios: caravana, categoría, origen (del campo o comprado), edad, raza, pelaje y cómo nació (viene elegido servicio natural). Solo se registran animales con caravana (RN-001). El sexo se elige solo si la categoría es ternero (la categoría es una sola y el sexo dice si es ternero o ternera); en las demás sale de la categoría, igual que la castración (novillito y novillo están castrados; el torito y el toro, no). La edad la cargo eligiendo cómo la sé: fecha de nacimiento, edad aproximada (años y meses) o por los dientes, con un estado de la boca que da una edad estimada (RN-035). Opcionales: madre (si la conozco) y observaciones. Debajo de la madre elijo cómo nació: **por servicio natural**, con el padre (un toro del campo) si lo sé, o **por inseminación**, donde puedo anotar, si los sé, el nombre del toro y el establecimiento, y una observación. Así distingo si el animal es hijo de un toro mío o de un toro de cabaña.
+  - Campos obligatorios: caravana, categoría, origen (del campo o comprado), edad, raza, pelaje y cómo nació (viene elegido servicio natural). Solo se registran animales con caravana (RN-001). El sexo se elige solo si la categoría es ternero (la categoría es una sola y el sexo dice si es ternero o ternera); en las demás sale de la categoría, igual que la castración (el ternero capado, el novillito y el novillo están castrados; el torito y el toro, no). La edad la cargo eligiendo cómo la sé: fecha de nacimiento, edad aproximada (años y meses) o por los dientes, con un estado de la boca que da una edad estimada (RN-035). Opcionales: madre (si la conozco) y observaciones. Debajo de la madre elijo cómo nació: **por servicio natural**, con el padre (un toro del campo) si lo sé, o **por inseminación**, donde puedo anotar, si los sé, el nombre del toro y el establecimiento, y una observación. Así distingo si el animal es hijo de un toro mío o de un toro de cabaña.
   - La edad y, si la cargué por los dientes, el estado de la boca se actualizan solos con el tiempo: una vaca cargada con boca llena (4 años), al año figura con 5 años y rasamiento de pinzas (RN-035).
   - La edad tiene que coincidir con la categoría (RN-036): por los dientes solo veo los estados de la categoría (en un novillito, diente de leche o 2 dientes), y si pongo una edad que no corresponde (un novillito de 8 años), me avisa, me ofrece cambiar a la categoría correcta y no me deja guardar.
   - Si la caravana ya existe en un animal activo, el sistema avisa y no deja guardar (RN-001).
@@ -101,6 +101,7 @@
   - La ficha solo muestra los datos: todas las modificaciones se hacen en **Editar**, para no confundir ver con cambiar.
   - En **Editar** corrijo los datos mal cargados: categoría (solo si se cargó mal; si el animal cambió de categoría, uso Cambiar categoría), sexo del ternero, edad, raza, pelaje, cómo nació y observaciones. El control de edad y categoría es el mismo que en el alta (RN-036). No edito el historial de eventos ni el origen (ya restó de los sin identificar). La caravana y la madre (RN-025) se cambian con su botón, en la misma pantalla. Cada cambio queda en la auditoría.
   - En Editar, con **Cambiar** en la caravana de número, elijo por qué: **se cargó mal escrita** (se corrige el número y no queda como anterior) o **le pusieron una caravana nueva** (recaravaneo, por ejemplo una vaca comprada a la que le pongo la caravana del campo cuando se le vence la suya: cargo la fecha y la anterior queda en su historial). En los dos casos se valida que no la tenga otro animal activo (RN-001, RN-013).
+  - Si un animal **perdió la caravana**, lo marco desde su ficha con la fecha ("Perdió la caravana"): no es una baja, sigue activo con su historia, no cambia los sin identificar y en la ficha y el listado aparece la marca. Lo reconozco por sus observaciones. Cuando lo recaravaneo, cambio la caravana en Editar ("Le pusieron una caravana nueva") y vuelve a la normalidad; si la caravana aparece, uso "La encontré" (RN-021).
   - En Editar puedo **agregarle la caravana electrónica** a un animal que solo tenía la de número, con la fecha en que se la puse: queda con las dos. El chip es único del animal y no se reemplaza: si lo cargué mal escrito, lo corrijo con **Corregir** al lado del número, y el cambio queda en la auditoría (RN-013).
   - Un animal dado de baja no puede editarse; si la baja estuvo mal, el administrador la deshace (RN-037).
 
@@ -108,10 +109,9 @@
 **Como** administrador, **quiero** registrar que un animal salió del rodeo y por qué, **para** que el stock sea real sin perder su historia.
 - RF-007 · Prioridad **M** · 2 pts
 - **Criterios de aceptación:**
-  - Indico fecha y motivo: venta, muerte, traslado a otro campo propio, perdió la caravana u otro. Si es muerte, puedo cargar la causa si la conozco.
-  - Si es **"Perdió la caravana"** (una caravana que ya no aparece en la manga o en un conteo), el animal no sale del stock: pasa a los animales sin identificar (+1) y su historial se conserva. Si después lo recaravaneo, lo doy de alta como un animal nuevo. Si la caravana aparece, corrijo la baja y vuelve a estar activo (RN-021, RN-034).
+  - Indico fecha y motivo: venta, muerte, traslado a otro campo propio u otro. Si es muerte, puedo cargar la causa si la conozco.
   - Si es venta, puedo cargar el peso. Para vender varios animales juntos uso la jornada de venta (HU-15).
-  - El animal deja de contarse en el stock desde esa fecha, salvo si perdió la caravana, que pasa a contarse entre los sin identificar.
+  - El animal deja de contarse en el stock desde esa fecha. Perder la caravana no es una baja (HU-06).
   - Su ficha e historial siguen consultables (RN-002).
   - La baja queda registrada en la auditoría.
 
@@ -122,6 +122,9 @@
   - Busco por caravana (total o parcial), de número o electrónica (por ejemplo, el final del chip), desde un buscador visible en todas las pantallas.
   - Filtro por categoría, sexo, raza, pelaje y estado (activo o baja).
   - El listado muestra la cantidad de resultados y se puede exportar (RF-033).
+  - Cada fila muestra el principio de las observaciones del animal, cortado con "…" si es largo; el texto completo se ve al pasar el mouse o en la ficha. Me sirve para reconocer un animal por sus señas, por ejemplo uno que perdió la caravana.
+  - Busco por señas escribiendo una parte de la observación (por ejemplo, "blanca" encuentra "Cara blanca…" y "mancha blanca en la ubre"), sin importar mayúsculas ni tildes: el listado se filtra mientras escribo y resalta lo encontrado.
+  - La búsqueda y los filtros abarcan **todos** los animales, no solo los de la página que estoy viendo, y se combinan entre sí (por ejemplo, "blanca" + Vacas + Activos). El contador muestra el total de coincidencias y, si son muchas, se paginan sin perder la búsqueda al pasar de página.
 
 ### HU-09 — Ver la ficha completa de un animal
 **Como** productor, **quiero** ver en una sola pantalla todo lo que le pasó a un animal, **para** decidir qué hacer con él.
@@ -139,7 +142,7 @@
   - Puedo cambiar la categoría manualmente, con fecha.
   - El sistema lista los animales cuya categoría sugerida difiere de la actual (por ejemplo, vaquillona con parición → vaca) y permite aplicar el cambio en bloque.
   - Cada cambio queda en el historial del animal.
-  - Pasan solos de categoría, y el cambio queda en su historial como automático (RN-036): el ternero que supera los 12 meses, a vaquillona (hembra) o a torito (macho sin castrar); el novillito y el torito que superan los 24 meses, a novillo y a toro. El paso a vaca (primer parto) se sugiere.
+  - Pasan solos de categoría, y el cambio queda en su historial como automático (RN-036): el ternero que supera los 12 meses, a vaquillona (hembra) o a torito (macho sin castrar), y el ternero capado, a novillito; el novillito y el torito que superan los 24 meses, a novillo y a toro. El paso a vaca (primer parto) se sugiere.
 
 ### HU-11 — Mover animales entre potreros *(excluida de la v1.0)*
 **Como** productor, **quiero** registrar que moví animales de un potrero a otro, **para** saber dónde está cada uno.
@@ -161,7 +164,7 @@
 **Como** productor, **quiero** indicar la madre y el padre de un animal, **para** conocer su origen.
 - RF-013 · Prioridad **S** · 2 pts
 - **Criterios de aceptación:**
-  - La madre se elige entre las hembras del establecimiento, activas o dadas de baja.
+  - La madre se elige entre las hembras del establecimiento, activas o dadas de baja: escribo su caravana de número (o solo el número, si es del campo) o su chip, y el sistema me muestra cuál es. Si no hay ningún animal con esa caravana o chip, o si es un macho, me avisa y no me deja guardar. Lo mismo al corregirla.
   - El padre, si se conoce, es un toro del establecimiento. Con los toros en grupo normalmente queda desconocido.
   - Madre y padre son opcionales: el productor a veces los anota y a veces no.
   - Al nacer por parición, la genealogía se completa sola (RN-005).
@@ -182,10 +185,10 @@
 - **Criterios de aceptación:**
   - Selecciono animales por filtro (categoría, sexo), por selección en el listado o **escribiendo o pegando una lista de caravanas**. La vacunación no usa caravanas: se elige por categoría (HU-16).
   - Las caravanas inexistentes se informan antes de confirmar.
-  - Tipos de jornada: vacunación, desparasitación, enfermos, análisis, tacto, servicio, **castración**, destete, **venta**, **compra**, pesada y alimentación.
-  - En la castración indico la fecha y cuántos terneros machos se castraron: queda como un registro de la jornada, sin ficha, porque los terneros al pie no están identificados (RN-034). Al caravanearlos, los doy de alta como novillitos. Los tratamientos se cargan con el animal enfermo (HU-38).
-  - En el destete y la venta solo elijo animales con caravana: los que no la tienen primero los doy de alta (HU-05, RN-018).
-  - En la jornada de venta cargo la fecha, la cantidad y los **kilos totales del lote**: cada animal queda con el peso promedio (RN-020). Los animales se dan de baja por venta. A los terneros sin destetar se les registra también el destete (RN-014). Los datos comerciales se cargan en el mismo paso (HU-41).
+  - Tipos de jornada: vacunación, desparasitación, enfermos, análisis, tacto, servicio, **yerra** (castración), destete, **venta**, **compra**, pesada y alimentación.
+  - La **yerra** (castración) se carga en pasos, como la vacunación: primero la fecha, el **total de terneros castrados**, la **cantidad de vaquillonas que hay** (solo como dato) y una observación; después, las caravanas de los que **tienen caravana**; al final confirmo el resumen. Los demás (total menos los con caravana) quedan solo como cantidad en la jornada (RN-034) y, al caravanearlos, los doy de alta como terneros capados (o novillitos, si ya tienen un año). Los con caravana quedan con la castración en su ficha y pasan solos a ternero capado y, al cumplir 12 meses, a novillito (RN-006); si incluyo un animal que no es ternero macho, el sistema me avisa y no lo deja guardar. Al **corregir la yerra** puedo cambiar la fecha, las cantidades, las vaquillonas, la observación y también **agregar o sacar terneros con caravana**: el que agrego pasa a ternero capado y el que saco vuelve a ternero. Los tratamientos se cargan con el animal enfermo (HU-38).
+  - En la venta solo elijo animales con caravana: los que no la tienen primero los doy de alta (HU-05, RN-018). El destete y los terneros sin caravana de la yerra son solo una cantidad.
+  - En la jornada de venta cargo la fecha, la cantidad y los **kilos totales del lote**: cada animal queda con el peso promedio (RN-020). Los animales se dan de baja por venta. Los terneros vendidos cuentan como destetados en el % de destete (RN-014). Los datos comerciales se cargan en el mismo paso (HU-41).
   - Para tacto, pesada y venta puedo cargar un valor distinto por animal en una tabla.
   - Al confirmar, se crea un evento por animal, todos vinculados a la misma jornada.
 
@@ -203,6 +206,7 @@
 - RF-042 · Prioridad **S** · 2 pts
 - **Criterios de aceptación:**
   - Si cargo una caravana que pertenece a un animal dado de baja por traslado, el sistema me ofrece registrar el reingreso.
+  - También puedo buscar al animal en Animales (estado "Dados de baja"), entrar a su ficha y registrar el reingreso desde ahí, con la fecha en que volvió y una observación.
   - El animal vuelve a estar activo con su historia y el reingreso queda con fecha en la ficha (RN-019).
   - No se puede reingresar un animal dado de baja por venta o muerte.
 
@@ -402,7 +406,7 @@
 - **Criterios de aceptación:**
   - Registro el resultado (preñada o vacía). Los meses de gestación son opcionales: el productor no los anota.
   - Si está preñada, el sistema muestra el período de parición esperado según la temporada (RN-008).
-  - Puedo cargar el tacto de todo un lote en una tabla (jornada), poniendo P o V por caravana.
+  - Puedo cargar el tacto de todo un lote en una jornada: agrego las caravanas de a una (la de número o el chip; con Enter paso a la siguiente) y en cada fila marco P o V. El sistema me dice qué animal es y me avisa si no existe, si está repetido o si no es una vaca o vaquillona.
 
 ### HU-24 — Registrar pariciones
 **Como** productor, **quiero** registrar el parto con el sexo y el pelaje de cada cría, **para** tener el conteo de la parición y saber cuántos animales sin identificar tengo.
@@ -421,13 +425,12 @@
   - La hembra vuelve a estado "vacía" y se cuenta en los índices de la temporada.
 
 ### HU-26 — Registrar destetes
-**Como** productor, **quiero** registrar el destete de los terneros, **para** calcular el % de destete y pasarlos de categoría.
+**Como** productor, **quiero** registrar el destete de los terneros, **para** calcular el % de destete.
 - RF-026 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Registro el destete individual o por jornada, con fecha y peso opcional.
-  - Elijo los terneros por su caravana (lista o filtro). Si los caravaneé ese día, primero los doy de alta de a uno (HU-05): no se puede destetar un animal sin identificar (RN-018).
-  - Si el ternero se vende sin destetar, el destete se registra solo en la jornada de venta (RN-014).
-  - El sistema sugiere el cambio de categoría (por ejemplo, ternera → vaquillona).
+  - Cargo la fecha, cuántos terneros desteté y una observación, en un solo paso. Queda en el historial de jornadas; no elijo animales ni queda en ninguna ficha (RN-018).
+  - Si los terneros se venden, no cargo el destete: la venta ya los cuenta como destetados (RN-014).
+  - Puedo corregir o anular la jornada de destete.
 
 ### HU-27 — Recibir alertas reproductivas
 **Como** productor, **quiero** saber qué vacas están por parir, cuáles quedaron vacías y qué terneros están para destetar, **para** organizar el trabajo.
@@ -620,3 +623,16 @@
 | 0.64 | 2026-12-11 | Francisco Garcia Martinez | HU-52: aviso de qué registrar antes del conteo y de cuándo cargarlo |
 | 0.65 | 2026-12-11 | Francisco Garcia Martinez | HU-52: los números de cabezas, con caravana, sin identificar y último conteo, arriba del listado de Animales |
 | 0.66 | 2026-12-11 | Francisco Garcia Martinez | HU-08: filtro por pelaje |
+| 0.67 | 2026-12-11 | Francisco Garcia Martinez | HU-26: el destete es una cantidad de terneros, sin elegir animales; HU-15: solo la venta elige animales con caravana |
+| 0.68 | 2026-12-11 | Francisco Garcia Martinez | HU-15: la castración admite terneros con caravana, que pasan a novillito con el registro en su ficha |
+| 0.69 | 2026-12-11 | Francisco Garcia Martinez | HU-15: la castración se carga en pasos: total de terneros, después los que tienen caravana |
+| 0.70 | 2026-12-12 | Francisco Garcia Martinez | HU-08: columna de observaciones en el listado |
+| 0.71 | 2026-12-12 | Francisco Garcia Martinez | HU-06 y HU-07: "Perdió la caravana" es una marca del animal, no una baja |
+| 0.72 | 2026-12-12 | Francisco Garcia Martinez | HU-08: búsqueda por señas |
+| 0.73 | 2026-12-12 | Francisco Garcia Martinez | HU-08: búsqueda y filtros sobre todos los animales, combinados y paginados |
+| 0.74 | 2026-12-12 | Francisco Garcia Martinez | HU-15: la castración pasa a llamarse yerra y registra la cantidad de vaquillonas |
+| 0.75 | 2026-12-12 | Francisco Garcia Martinez | HU-15: al corregir la yerra se agregan o se sacan terneros con caravana |
+| 0.76 | 2026-12-12 | Francisco Garcia Martinez | HU-05, HU-10 y HU-15: nueva categoría ternero capado (castrado en la yerra), que pasa sola a novillito a los 12 meses |
+| 0.77 | 2026-12-12 | Francisco Garcia Martinez | HU-13: la madre por caravana o chip, tiene que existir y ser hembra |
+| 0.78 | 2026-12-12 | Francisco Garcia Martinez | HU-42: reingreso también desde la ficha, buscando el animal en el listado |
+| 0.79 | 2026-12-12 | Francisco Garcia Martinez | HU-23: el tacto se carga agregando caravanas de a una, como la vacunación y la yerra |

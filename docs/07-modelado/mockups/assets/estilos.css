@@ -395,6 +395,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 }
 .tabs button:hover, .tabs a:hover { color: var(--texto); }
 .tabs .activo { color: var(--verde-osc); border-bottom-color: var(--verde); }
+/* Muchas pestañas (por ejemplo, los tipos de jornada): más angostas y en varias filas si no entran */
+.tabs.compactas { flex-wrap: wrap; overflow-x: visible; }
+.tabs.compactas button, .tabs.compactas a { padding: .65rem .7rem; font-size: .95rem; }
 .tab-panel { display: none; }
 .tab-panel.activo { display: block; }
 
@@ -660,3 +663,13 @@ textarea.input { min-height: 96px; resize: vertical; }
 .grilla > .card + .card { margin-top: 0; }
 .barra .usuario { padding: .25rem .9rem .25rem .25rem; min-height: auto; border-width: 1px; }
 .marca-texto small { white-space: nowrap; }
+
+/* Observación del animal en el listado: se ve el principio y se corta con "…"; el texto completo, al pasar el mouse */
+.tabla td.obs-corta { max-width: 16rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--gris); }
+@media (max-width: 760px) { .tabla td.obs-corta { max-width: none; } }
+
+/* Búsqueda por señas en el listado de animales: ocupa toda la fila de filtros y resalta lo encontrado */
+.filtros-animales .campo.fila-entera { flex: 1 1 100%; min-width: 100%; }
+.tabla td.obs-corta mark { background: var(--amarillo-claro); color: var(--texto); padding: 0 .1em; border-radius: 3px; }
+/* Mientras se busca por señas, la observación se ve entera para que se vea lo encontrado */
+.tabla.buscando td.obs-corta { white-space: normal; max-width: 24rem; }

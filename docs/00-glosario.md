@@ -21,9 +21,10 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Reposición** | Vaquillonas o vacas que se incorporan para reemplazar a las que salen del rodeo. El productor compra según el porcentaje de reposición que necesite. |
 | **Aberdeen Angus** | Raza bovina británica para carne, de pelaje negro o colorado. Es la raza del rodeo de Los Álamos. |
 | **Categoría** | Clasificación del animal según sexo, edad y estado productivo. |
-| **Ternero / Ternera** | Cría desde el nacimiento hasta los 12 meses: después pasa sola a vaquillona (hembra) o a torito (macho sin castrar); si se lo castra, es novillito. |
+| **Ternero / Ternera** | Cría desde el nacimiento hasta los 12 meses: después pasa sola a vaquillona (hembra) o a torito (macho sin castrar); si se lo castra, pasa a ternero capado. |
+| **Ternero capado** | Ternero macho castrado (en la yerra), hasta los 12 meses: después pasa solo a novillito. Tiene diente de leche. |
 | **Vaquillona** | Hembra de más de 12 meses que todavía no tuvo cría. |
-| **Novillito** | Macho castrado de hasta unos 24 meses (en general, de 1 a 2 años): el ternero macho pasa a novillito cuando se lo castra. Tiene dientes de leche o, como mucho, los 2 primeros incisivos permanentes. |
+| **Novillito** | Macho castrado de hasta unos 24 meses (en general, de 1 a 2 años): el ternero capado pasa solo a novillito al cumplir 12 meses. Tiene dientes de leche o, como mucho, los 2 primeros incisivos permanentes. |
 | **Novillo** | Macho castrado de más de 24 meses, destinado a engorde o faena. Tiene 4 dientes permanentes o más. |
 | **Vaca** | Hembra que ya tuvo al menos una cría. |
 | **Vaca de invernada / descarte** | Vaca que sale del rodeo de cría (por edad, vacía repetida, problemas) para engorde o venta. |
@@ -137,3 +138,4 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | 0.31 | 2026-12-09 | Francisco Garcia Martinez | Toro desde los 24 meses |
 | 0.32 | 2026-12-09 | Francisco Garcia Martinez | Servicio: "monta natural" pasa a "servicio natural" |
 | 0.33 | 2026-12-10 | Francisco Garcia Martinez | Animales sin identificar: salen del conteo del total de cabezas |
+| 0.34 | 2026-12-12 | Francisco Garcia Martinez | Nueva categoría Ternero capado; el novillito va de 12 a 24 meses |
