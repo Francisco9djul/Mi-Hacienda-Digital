@@ -14,36 +14,62 @@
   <div class="encabezado">
     <div>
       <h1>Animales</h1>
-      <p>174 animales con caravana · además, <a href="reproduccion.html#sin-identificar">15 sin identificar</a>, que no se listan uno por uno</p>
     </div>
     <div class="acciones">
-      <a class="btn" href="importar.html"><i data-ico="importar"></i> Importar planilla</a>
-      <a class="btn btn-primario" href="animal-nuevo.html"><i data-ico="mas"></i> Nuevo animal</a>
+      <a class="btn" href="importar.html" data-solo-tab="con-caravana"><i data-ico="importar"></i> Importar planilla</a>
+      <a class="btn" href="terneros-rapido.html" data-solo-tab="con-caravana"><i data-ico="mas"></i> Carga rápida de terneros</a>
+      <a class="btn btn-primario" href="animal-nuevo.html" data-solo-tab="con-caravana"><i data-ico="mas"></i> Nuevo animal</a>
+      <button class="btn btn-azul oculto" type="button" data-abrir="modal-conteo" data-solo-tab="sin-identificar">Cargar un conteo</button>
     </div>
   </div>
 
-  <form class="filtros">
-    <div class="campo">
+  <div data-tabs-ambito>
+  <div class="tabs">
+    <button data-tab="con-caravana" class="activo">Con caravana (174)</button>
+    <button data-tab="sin-identificar">Sin identificar (15)</button>
+  </div>
+
+  <div class="tab-panel activo" id="con-caravana">
+  <div class="grilla g-4" style="margin-bottom:1rem;gap:.75rem">
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Total de cabezas</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">189</div></div>
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Con caravana</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">174</div></div>
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Sin identificar</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">15</div></div>
+    <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Último conteo</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">05/08/2026</div></div>
+  </div>
+  <form class="filtros filtros-animales">
+    <div class="campo ancho">
       <label for="f-car">Caravana</label>
-      <input class="input" id="f-car" placeholder="Ej: AB123 B081 o el final del chip">
+      <input class="input" id="f-car" placeholder="Número o chip" title="Busca en las dos caravanas, entera o una parte (por ejemplo, el final)">
     </div>
     <div class="campo">
       <label for="f-cat">Categoría</label>
-      <select class="input" id="f-cat"><option>Todas</option><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Novillitos</option><option>Novillos</option><option>Toritos</option><option>Toros</option></select>
+      <select class="input" id="f-cat"><option>Todas</option><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Terneros capados</option><option>Novillitos</option><option>Novillos</option><option>Toritos</option><option>Toros</option></select>
     </div>
-    <div class="campo">
+    <div class="campo angosto">
       <label for="f-sexo">Sexo</label>
       <select class="input" id="f-sexo"><option>Todos</option><option>Hembra</option><option>Macho</option></select>
     </div>
     <div class="campo">
-      <label for="f-est">Estado</label>
-      <select class="input" id="f-est"><option>Activos</option><option>Dados de baja</option><option>Todos</option></select>
+      <label for="f-raza">Raza</label>
+      <select class="input" id="f-raza"><option>Todas</option><option>Aberdeen Angus</option><option>Otra</option></select>
     </div>
-    <button class="btn" type="reset">Limpiar</button>
+    <div class="campo angosto">
+      <label for="f-pel">Pelaje</label>
+      <select class="input" id="f-pel"><option>Todos</option><option>Negro</option><option>Colorado</option></select>
+    </div>
+    <div class="campo angosto">
+      <label for="f-est">Estado</label>
+      <select class="input" id="f-est"><option>Activos</option><option>Perdieron la caravana</option><option>Dados de baja</option><option>Todos</option></select>
+    </div>
+    <button class="btn btn-rojo" type="reset">Limpiar</button>
+    <div class="campo fila-entera">
+      <label for="f-obs">Buscar por observaciones</label>
+      <input class="input" id="f-obs" type="search" placeholder="Escribí una parte de la observación. Ej.: blanca, oreja, renguea" title="Busca en las observaciones de cada animal, aunque escribas solo una parte de una palabra" autocomplete="off">
+    </div>
   </form>
 
   <div class="pie-tabla" style="margin:0 0 .75rem">
-    <strong>174 animales</strong>
+    <strong id="cuenta-animales">174 animales</strong>
   </div>
 
   <div class="tabla-wrap responsive">
@@ -51,17 +77,23 @@
       <thead>
         <tr>
           <th class="centro"><input type="checkbox" aria-label="Seleccionar todos"></th>
-          <th>Caravana</th><th>Categoría</th><th>Sexo</th><th>Pelaje</th><th class="num">Edad</th><th>Estado</th>
+          <th>Caravana</th><th>Categoría</th><th>Sexo</th><th>Pelaje</th><th class="num">Edad</th><th>Estado</th><th>Observaciones</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B081</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">5a 1m</td><td data-label="Estado"><span class="badge warn">Preñada · sin parir</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B094</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 3m</td><td data-label="Estado"><span class="badge ok">Parida 12/08</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B102</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Colorado</td><td data-label="Edad" class="num" title="Estimada por los dientes: hoy, rasamiento de pinzas (en el alta, boca llena)">≈ 6a 0m <small>(dientes)</small></td><td data-label="Estado"><span class="badge ok">Parida 03/08</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C015</a></td><td data-label="Categoría">Vaquillona</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 2m</td><td data-label="Estado"><span class="badge info">En servicio</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C022</a></td><td data-label="Categoría">Novillito</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 1m</td><td data-label="Estado"><span class="badge danger">Carbunclo pendiente</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">GH234 A007</a></td><td data-label="Categoría">Toro</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 6m</td><td data-label="Estado"><span class="badge info">En servicio</span></td></tr>
-        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">CD456 A033</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">9a 4m</td><td data-label="Estado"><span class="badge info">Vacía</span></td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B081</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">5a 1m</td><td data-label="Estado"><span class="badge warn">Preñada · sin parir</span></td><td data-label="Observaciones" class="obs-corta" title="Mansa en la manga. Tuvo un parto difícil en 2023.">Mansa en la manga. Tuvo un parto difícil en 2023.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B094</a><br><small class="mono">Chip 982 000123456789</small></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 3m</td><td data-label="Estado"><span class="badge ok">Parida 12/08</span></td><td data-label="Observaciones" class="obs-corta" title="Oreja izquierda cortada en la punta y mancha blanca en la ubre.">Oreja izquierda cortada en la punta y mancha blanca en la ubre.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B102</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Colorado</td><td data-label="Edad" class="num" title="Estimada por los dientes: hoy, rasamiento de pinzas (en el alta, boca llena)">≈ 6a 0m <small>(dientes)</small></td><td data-label="Estado"><span class="badge danger">Perdió la caravana</span> <span class="badge ok">Parida 03/08</span></td><td data-label="Observaciones" class="obs-corta" title="Cara blanca, cuerno izquierdo despuntado. La más brava del rodeo: entrarla última a la manga.">Cara blanca, cuerno izquierdo despuntado. La más brava del rodeo: entrarla última a la manga.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C015</a></td><td data-label="Categoría">Vaquillona</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 2m</td><td data-label="Estado"><span class="badge info">En servicio</span></td><td data-label="Observaciones" class="obs-corta"><span class="chico">—</span></td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 C022</a></td><td data-label="Categoría">Novillito</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 1m</td><td data-label="Estado"><span class="badge danger">Carbunclo pendiente</span></td><td data-label="Observaciones" class="obs-corta" title="Cola cortada a la mitad.">Cola cortada a la mitad.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">GH234 A007</a></td><td data-label="Categoría">Toro</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">4a 6m</td><td data-label="Estado"><span class="badge info">En servicio</span></td><td data-label="Observaciones" class="obs-corta" title="Comprado en cabaña. Muy manso, lomo largo.">Comprado en cabaña. Muy manso, lomo largo.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">CD456 A033</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">9a 4m</td><td data-label="Estado"><span class="badge info">Vacía</span></td><td data-label="Observaciones" class="obs-corta" title="Le faltan dientes, candidata a descarte. Renguea de la mano derecha.">Le faltan dientes, candidata a descarte. Renguea de la mano derecha.</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana mono" href="animal-ficha.html">032000000000517</a></td><td data-label="Categoría">Vaca</td><td data-label="Sexo">H</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">3a 8m</td><td data-label="Estado"><span class="badge info">Vacía</span></td><td data-label="Observaciones" class="obs-corta"><span class="chico">—</span></td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana mono" href="animal-ficha.html">032000000001020</a></td><td data-label="Categoría">Ternero</td><td data-label="Sexo">M</td><td data-label="Pelaje"><span class="chico">—</span></td><td data-label="Edad" class="num">≈ 0a 7m</td><td data-label="Estado"><span class="badge">Activo</span></td><td data-label="Observaciones" class="obs-corta" title="Carga rápida de terneros del 05/10/2026">Carga rápida de terneros del 05/10/2026</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana mono" href="animal-ficha.html">032000000001022</a></td><td data-label="Categoría">Ternero</td><td data-label="Sexo">M</td><td data-label="Pelaje"><span class="chico">—</span></td><td data-label="Edad" class="num">≈ 0a 7m</td><td data-label="Estado"><span class="badge">Activo</span></td><td data-label="Observaciones" class="obs-corta" title="Carga rápida de terneros del 05/10/2026">Carga rápida de terneros del 05/10/2026</td></tr>
+        <tr><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana mono" href="animal-ficha.html">032000000001045</a></td><td data-label="Categoría">Ternera</td><td data-label="Sexo">H</td><td data-label="Pelaje"><span class="chico">—</span></td><td data-label="Edad" class="num">≈ 0a 7m</td><td data-label="Estado"><span class="badge">Activo</span></td><td data-label="Observaciones" class="obs-corta" title="Carga rápida de terneros del 05/10/2026">Carga rápida de terneros del 05/10/2026</td></tr>
+        <tr class="oculto" data-baja><td class="centro sin-label"><input type="checkbox"></td><td data-label="Caravana"><a class="caravana" href="animal-ficha.html#trasladado">AB123 A120</a></td><td data-label="Categoría">Novillito</td><td data-label="Sexo">M</td><td data-label="Pelaje">Negro</td><td data-label="Edad" class="num">1a 9m</td><td data-label="Estado"><span class="badge">Dado de baja · otro campo 10/07/2026</span></td><td data-label="Observaciones" class="obs-corta" title="Lo llevamos al otro campo con el lote de recría.">Lo llevamos al otro campo con el lote de recría.</td></tr>
+        <tr class="oculto" id="sin-coincidencias"><td colspan="20" class="sin-label" style="text-align:center;padding:1.25rem">Ningún animal tiene esas señas en las observaciones.</td></tr>
       </tbody>
     </table>
   </div>
@@ -76,8 +108,174 @@
     </div>
   </div>
 
+  </div>
+
+    <div class="tab-panel mt" id="sin-identificar">
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div><strong>Acá están los animales que todavía no tienen caravana.</strong><ul style="margin:.3rem 0 .3rem 1.2rem;padding:0"><li>Nace un ternero: <strong>suma 1</strong>.</li><li>Comprás una vaca con un ternero al pie: el ternero <strong>suma 1</strong>.</li><li>Le ponés la caravana y lo das de alta: <strong>resta 1</strong>.</li><li>Se muere uno: <strong>resta 1</strong>.</li></ul>Si el número no coincide con lo que ves en el campo, contá la hacienda y cargá el conteo.</div></div>
+      <div class="grilla g-4" style="margin-bottom:1rem;gap:.75rem">
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Total de cabezas</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">189</div></div>
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Con caravana</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">174</div></div>
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Sin identificar</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">15</div></div>
+        <div class="card kpi" style="padding:.6rem .8rem"><div class="etiqueta">Último conteo</div><div class="valor" style="font-size:1.6rem;margin:.1rem 0 0">05/08/2026</div></div>
+      </div>
+      <h3 class="mt">Historial de cambios</h3>
+      <div class="tabla-wrap responsive">
+        <table class="tabla">
+          <thead><tr><th>Fecha</th><th>Motivo</th><th>Detalle</th><th class="num">Cambio</th><th class="num">Quedan</th><th>Cargó</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Fecha">01/10/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B087</a> · macho negro</td><td data-label="Cambio" class="num">+1</td><td data-label="Quedan" class="num">15</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">30/09/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B140</a> · hembra colorada</td><td data-label="Cambio" class="num">+1</td><td data-label="Quedan" class="num">14</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">25/09/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternero <a class="mono" href="animal-ficha.html">AB123 C120</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">13</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">25/09/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternero <a class="mono" href="animal-ficha.html">AB123 C119</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">14</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">12/09/2026</td><td data-label="Motivo"><span class="badge danger">Muerte</span></td><td data-label="Detalle">Ternero colorado, diarrea (caso sin identificar)</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">30</td><td data-label="Cargó">Pedro</td></tr>
+            <tr><td data-label="Fecha">05/08/2026</td><td data-label="Motivo"><span class="badge">Conteo</span></td><td data-label="Detalle">181 cabezas contadas · se esperaban 179 · "Conteo en la manga"</td><td data-label="Cambio" class="num">+2</td><td data-label="Quedan" class="num">8</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">21/07/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B121</a> · mellizos, 2 colorados</td><td data-label="Cambio" class="num">+2</td><td data-label="Quedan" class="num">6</td><td data-label="Cargó">Juan</td></tr>
+            <tr><td data-label="Fecha">10/05/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternera <a class="mono" href="animal-ficha.html">AB123 C051</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">0</td><td data-label="Cargó">Juan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 
+<div class="modal-fondo" id="modal-conteo">
+  <div class="modal" role="dialog" aria-labelledby="t-conteo" style="max-width:640px">
+    <div class="modal-cab"><h2 id="t-conteo">Cargar un conteo de cabezas</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div><strong>Antes de cargar el conteo, registrá todo lo que pasó hasta hoy:</strong><ul style="margin:.3rem 0 .5rem 1.2rem;padding:0"><li>los partos,</li><li>los animales que caravaneaste,</li><li>las ventas y los traslados,</li><li>los animales que compraste (y si vinieron con ternero al pie),</li><li>las muertes.</li></ul><div style="margin-top:.5rem"><strong>Cuándo cargar el conteo:</strong> cuando el total que muestra el sistema no coincide con los animales que tenés en el campo.</div></div></div>
+      <p>Hoy figuran <strong>174</strong> con caravana y <strong>15</strong> sin identificar: <strong>189</strong> cabezas en total.</p>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="campo"><label for="conteo-total">¿Cuántas cabezas contaste en total? <span class="req">*</span></label><input class="input" id="conteo-total" type="number" min="0" value="191" oninput="calcularConteo()"></div>
+        <div class="campo"><label for="conteo-fecha">Fecha del conteo <span class="req">*</span></label><input class="input" id="conteo-fecha" type="date"><span class="ayuda">Viene con la fecha de hoy. Cambiala si contaste otro día.</span></div>
+        <div class="campo"><label for="conteo-obs">Observación</label><input class="input" id="conteo-obs" placeholder="Ej.: Conteo en la manga, al vacunar"></div>
+      </div>
+      <div class="aviso info mt" id="conteo-resultado"></div>
+      <p class="chico mt">Solo el administrador puede cargarlo. La diferencia con lo que esperaba el sistema queda en el historial y en la auditoría.</p>
+    </div>
+    <div class="modal-pie">
+      <button class="btn" data-cerrar>Cancelar</button>
+      <button class="btn btn-primario" id="conteo-guardar" data-guardar="Conteo guardado. Quedó en el historial.">Guardar</button>
+      <button class="btn btn-primario" id="conteo-seguir" type="button" data-abrir="modal-menos" style="display:none">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-fondo" id="modal-menos">
+  <div class="modal" role="alertdialog" aria-labelledby="t-menos" style="max-width:560px">
+    <div class="modal-cab"><h2 id="t-menos">¿Las contaste bien?</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="aviso warn" id="menos-texto"></div>
+      <p class="mt">Si no estás seguro, volvé a contar. Si las contaste bien, contá por qué hay menos.</p>
+      <div class="campo completo"><label for="menos-obs">¿Por qué hay menos? <span class="req">*</span></label><textarea class="input" id="menos-obs" placeholder="Ej.: Murieron 2 terneros y no los cargué; faltan 2 vacas, hay que buscarlas" oninput="revisarMenos()"></textarea></div>
+    </div>
+    <div class="modal-pie">
+      <button class="btn" data-cerrar>Volver a contar</button>
+      <button class="btn btn-primario" id="menos-guardar" disabled onclick="document.getElementById('modal-conteo').classList.remove('abierto')" data-guardar="Conteo guardado con la observación. Quedó en el historial y en la auditoría.">Sí, las conté bien</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function calcularConteo() {
+  const conCaravana = 174, hoy = 15;
+  const total = parseInt(document.getElementById("conteo-total").value, 10);
+  const caja = document.getElementById("conteo-resultado");
+  const boton = document.getElementById("conteo-guardar");
+  const seguir = document.getElementById("conteo-seguir");
+  const esperado = conCaravana + hoy;
+  boton.style.display = ""; seguir.style.display = "none";
+  if (isNaN(total)) { caja.className = "aviso info mt"; caja.innerHTML = "Escribí cuántas cabezas contaste."; boton.disabled = true; return; }
+  const fila = (texto, numero, extra) => '<div style="display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0;' + (extra || "") + '"><span>' + texto + '</span><span class="num">' + numero + '</span></div>';
+  if (total < conCaravana) {
+    caja.className = "aviso danger mt";
+    caja.innerHTML = '<div style="width:100%">'
+      + '<div style="font-weight:700;margin-bottom:.35rem">No puede haber menos cabezas que animales con caravana</div>'
+      + fila("Cabezas que contaste", total)
+      + fila("Animales con caravana en el sistema", conCaravana)
+      + fila("<strong>Faltan</strong>", "<strong>" + (conCaravana - total) + "</strong>", "border-top:2px solid currentColor;margin-top:.25rem;font-size:1.1rem")
+      + '<div style="margin-top:.5rem">Antes de guardar, fijate si:</div>'
+      + '<ul style="margin:.25rem 0 0 1.2rem;padding:0">'
+      + '<li>falta dar de baja algún animal vendido, muerto o llevado a otro campo, o</li>'
+      + '<li>te salteaste animales al contar.</li></ul></div>';
+    boton.disabled = true; return;
+  }
+  const sinId = total - conCaravana, dif = sinId - hoy;
+  const n = Math.abs(dif), animales = n === 1 ? "animal" : "animales";
+  const color = dif > 0 ? "var(--verde-osc)" : dif < 0 ? "#9a4a00" : "var(--gris)";
+  const cambio = '<div style="display:flex;align-items:center;gap:.75rem;margin-top:.6rem;padding:.6rem .8rem;border-radius:8px;background:#fff;border:2px solid ' + color + ';color:' + color + '">'
+    + '<span style="font-size:1.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums">' + (dif > 0 ? "+" + dif : dif < 0 ? "−" + n : "0") + '</span>'
+    + '<span><strong>' + (dif > 0 ? "Vas a sumar " + n + " " + animales + " sin identificar"
+                       : dif < 0 ? "Vas a restar " + n + " " + animales + " sin identificar"
+                       : "No cambia la cantidad de sin identificar") + '</strong><br>'
+    + '<span style="font-size:.9rem">De ' + hoy + ' pasan a ' + sinId + '.</span></span></div>';
+  caja.className = "aviso info mt";
+  caja.innerHTML = '<div style="width:100%">'
+    + fila("Cabezas que contaste", total)
+    + fila("Menos los que tienen caravana", "− " + conCaravana)
+    + fila("<strong>Animales sin identificar</strong>", "<strong>" + sinId + "</strong>", "border-top:2px solid currentColor;margin-top:.25rem;font-size:1.1rem")
+    + cambio + '</div>';
+  boton.disabled = false;
+  if (total < esperado) {
+    const faltan = esperado - total;
+    const menos = '<div class="chico">Contaste <strong>' + faltan + ' cabezas menos</strong> de las ' + esperado + ' que tenía el sistema.';
+    const popup = document.getElementById("menos-texto");
+    popup.innerHTML = caja.innerHTML;
+    popup.firstChild.insertAdjacentHTML("beforeend", menos + '</div>');
+    caja.className = "aviso warn mt";
+    caja.firstChild.insertAdjacentHTML("beforeend", menos + ' Al guardar te va a preguntar por qué.</div>');
+    boton.style.display = "none"; seguir.style.display = "";
+  }
+}
+function revisarMenos() {
+  document.getElementById("menos-guardar").disabled = !document.getElementById("menos-obs").value.trim();
+}
+(function () {
+  const d = new Date(), dos = n => String(n).padStart(2, "0");
+  const fecha = document.getElementById("conteo-fecha");
+  fecha.value = fecha.max = d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
+})();
+calcularConteo();
+</script>
+
+<script>
+  // Búsqueda por señas: filtra el listado por cualquier parte del texto de la observación,
+  // sin importar mayúsculas ni tildes, y resalta lo que coincide (RF-008)
+  (function () {
+    var campo = document.getElementById("f-obs");
+    if (!campo) return;
+    var cuenta = document.getElementById("cuenta-animales"), vacio = document.getElementById("sin-coincidencias");
+    var textoCuenta = cuenta.textContent;
+    var filas = Array.prototype.slice.call(document.querySelectorAll("td.obs-corta")).map(function (td) {
+      return { tr: td.closest("tr"), td: td, texto: td.getAttribute("title") || "" };
+    });
+    function normalizar(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+    function escapar(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function resaltar(texto, buscado) {
+      var i = normalizar(texto).indexOf(buscado);
+      if (i < 0) return escapar(texto);
+      return escapar(texto.slice(0, i)) + "<mark>" + escapar(texto.slice(i, i + buscado.length)) + "</mark>" + escapar(texto.slice(i + buscado.length));
+    }
+    function filtrar() {
+      var buscado = normalizar(campo.value.trim()), n = 0;
+      var est = document.getElementById("f-est").value;
+      filas.forEach(function (f) {
+        var baja = f.tr.hasAttribute("data-baja");
+        var porEstado = est === "Todos" || (est === "Dados de baja" ? baja : !baja && (est !== "Perdieron la caravana" || f.tr.textContent.indexOf("Perdió la caravana") >= 0));
+        var coincide = porEstado && (!buscado || normalizar(f.texto).indexOf(buscado) >= 0);
+        f.tr.classList.toggle("oculto", !coincide);
+        if (f.texto) f.td.innerHTML = buscado && coincide ? resaltar(f.texto, buscado) : escapar(f.texto);
+        if (coincide) n++;
+      });
+      vacio.classList.toggle("oculto", n > 0);
+      vacio.closest("table").classList.toggle("buscando", !!buscado);
+      cuenta.textContent = buscado ? (n === 1 ? "1 animal" : n + " animales") + " con «" + campo.value.trim() + "» en las observaciones" : textoCuenta;
+    }
+    campo.addEventListener("input", filtrar);
+    document.getElementById("f-est").addEventListener("change", filtrar);
+    campo.form.addEventListener("reset", function () { setTimeout(filtrar, 0); });
+  })();
+</script>
 </body>
 </html>

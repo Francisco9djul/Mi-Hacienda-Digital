@@ -21,9 +21,10 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Reposición** | Vaquillonas o vacas que se incorporan para reemplazar a las que salen del rodeo. El productor compra según el porcentaje de reposición que necesite. |
 | **Aberdeen Angus** | Raza bovina británica para carne, de pelaje negro o colorado. Es la raza del rodeo de Los Álamos. |
 | **Categoría** | Clasificación del animal según sexo, edad y estado productivo. |
-| **Ternero / Ternera** | Cría desde el nacimiento hasta los 12 meses: después pasa sola a vaquillona (hembra) o a torito (macho sin castrar); si se lo castra, es novillito. |
+| **Ternero / Ternera** | Cría desde el nacimiento hasta los 12 meses: después pasa sola a vaquillona (hembra) o a torito (macho sin castrar); si se lo castra, pasa a ternero capado. |
+| **Ternero capado** | Ternero macho castrado (en la yerra), hasta los 12 meses: después pasa solo a novillito. Tiene diente de leche. |
 | **Vaquillona** | Hembra de más de 12 meses que todavía no tuvo cría. |
-| **Novillito** | Macho castrado de hasta unos 24 meses (en general, de 1 a 2 años): el ternero macho pasa a novillito cuando se lo castra. Tiene dientes de leche o, como mucho, los 2 primeros incisivos permanentes. |
+| **Novillito** | Macho castrado de hasta unos 24 meses (en general, de 1 a 2 años): el ternero capado pasa solo a novillito al cumplir 12 meses. Tiene dientes de leche o, como mucho, los 2 primeros incisivos permanentes. |
 | **Novillo** | Macho castrado de más de 24 meses, destinado a engorde o faena. Tiene 4 dientes permanentes o más. |
 | **Vaca** | Hembra que ya tuvo al menos una cría. |
 | **Vaca de invernada / descarte** | Vaca que sale del rodeo de cría (por edad, vacía repetida, problemas) para engorde o venta. |
@@ -43,15 +44,16 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Preñada / Vacía** | Resultado del diagnóstico: con cría en gestación o sin ella. |
 | **Parición** | Parto. También se le dice así a la temporada de partos. En Los Álamos, de fines de mayo a octubre. |
 | **Dentición (boca)** | Estado de los dientes que se usa para estimar la edad de un animal: diente de leche (de ternero, hasta 1 año, y hasta 1,5 años), 2, 4 y 6 dientes, boca llena y, después, el rasamiento (desgaste) de pinzas, medianos y extremos, hasta quedar sin dientes (RN-035). |
-| **Destete** | Separar a la cría de la madre. En Los Álamos se hace en dos tandas entre febrero y mayo, en general al vender los terneros. |
+| **Destete** | Separar a la cría de la madre. En Los Álamos se hace en dos tandas entre febrero y mayo, en general al vender los terneros. No se registra en el sistema. |
 | **Mellizos** | Dos crías de un mismo parto. |
 | **Apartar** | Separar animales del rodeo con un fin: vender, descartar o atenderlos. |
 | **Rollo** | Fardo grande de pasto enrollado que se da como reserva de alimento. |
 | **Silo** | Forraje (por ejemplo, de maíz) conservado para darle al rodeo. |
-| **Desbaste** | Descuento porcentual del peso del lote en la venta, por lo que pierde el animal entre el campo y la balanza (por ejemplo, 3 %). |
+| **Desbaste** | Descuento porcentual del peso del lote en la venta, por lo que pierde el animal entre el campo y la balanza (por ejemplo, 3 %). El productor lo anota en el cuaderno, pero el sistema no lo usa: la venta se calcula con los kilos del lote (RN-020, 2026-12-14). |
+| **Dólar del día** | Tipo de cambio (pesos por dólar) que se carga, si el productor quiere, en la venta para pasar el precio por kilo y el total a dólares (RN-020). |
 | **Comisión** | Porcentaje que cobra la consignataria sobre la venta (por ejemplo, 4 %). |
 | **Ternero al pie** | Ternero que todavía está con la madre, sin destetar. En Los Álamos no tiene caravana hasta el destete o la venta, salvo si se lo compró ya caravaneado. En el sistema no se registra uno por uno: cuenta en los **animales sin identificar** hasta que se lo da de alta con su caravana. |
-| **Animales sin identificar** | Cantidad de animales del campo que no tienen caravana (en general, terneros al pie). Es un único número, sin categoría: lo fija el productor y lo mueven la parición, la compra de vacas con ternero, las altas y las muertes sin identificar (RN-034). Lo que se les hace (vacunas, tratamientos) queda en la jornada, sin ficha. |
+| **Animales sin identificar** | Cantidad de animales del campo que no tienen caravana (en general, terneros al pie). Es un único número, sin categoría: sale del **conteo de cabezas** que carga el productor (total contado − animales con caravana) y entre conteos lo mueven la parición, la compra de vacas con ternero, las altas y las muertes sin identificar (RN-034). Lo que se les hace (vacunas, tratamientos) queda en la jornada, sin ficha. |
 | **Aborto** | Pérdida de la preñez antes del término. |
 | **Período de retiro / carencia** | Días después de un tratamiento en los que el animal no puede ir a faena ni su leche al consumo. |
 | **Serie** | Identificación de la tanda de fabricación de un producto (lo que en otros productos se llama lote), junto con su laboratorio y vencimiento. El productor la anota en cada vacunación y desparasitación, para saber con qué vacunó. La misma vacuna puede venir de laboratorios distintos: el laboratorio va con la serie. |
@@ -81,10 +83,7 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 |---|---|
 | **% de preñez** | Vacas preñadas en el tacto ÷ vacas servidas × 100 |
 | **% de parición** | Terneros nacidos ÷ vacas servidas × 100 |
-| **% de destete** | Terneros destetados ÷ vacas servidas × 100. Es el índice más usado en cría. |
-| **% de mortandad** | Animales muertos en el período ÷ existencia promedio × 100 |
-| **Intervalo entre partos** | Días entre dos pariciones consecutivas de la misma vaca |
-| **% de mortalidad de terneros** | Terneros muertos (al nacer o antes del destete) ÷ terneros nacidos en la temporada × 100 |
+| **% de mortalidad de terneros** | Terneros muertos (al nacer o siendo terneros) ÷ terneros nacidos en la temporada × 100 |
 | **% de terneros con diarrea / neumonía** | Terneros con al menos un caso de esa enfermedad ÷ terneros nacidos en la temporada × 100. También se le dice **morbilidad**. |
 
 > ✅ **Validado en la entrevista.** El productor quiere ver sobre todo la mortalidad de terneros y los terneros enfermos de diarrea y neumonía, con sus causas (pregunta 34). No maneja una regla fija de categorías (pregunta 16).
@@ -136,3 +135,8 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | 0.30 | 2026-12-09 | Francisco Garcia Martinez | Ternero, Vaquillona y Torito: el paso a vaquillona o torito es a los 12 meses |
 | 0.31 | 2026-12-09 | Francisco Garcia Martinez | Toro desde los 24 meses |
 | 0.32 | 2026-12-09 | Francisco Garcia Martinez | Servicio: "monta natural" pasa a "servicio natural" |
+| 0.33 | 2026-12-10 | Francisco Garcia Martinez | Animales sin identificar: salen del conteo del total de cabezas |
+| 0.34 | 2026-12-12 | Francisco Garcia Martinez | Nueva categoría Ternero capado; el novillito va de 12 a 24 meses |
+| 0.35 | 2026-12-12 | Francisco Garcia Martinez | Destete: no se registra en el sistema; se quita el % de destete |
+| 0.36 | 2026-12-14 | Francisco Garcia Martinez | Dólar del día; el desbaste no se usa en la venta |
+| 0.37 | 2026-12-14 | Francisco Garcia Martinez | El dólar del día es opcional |

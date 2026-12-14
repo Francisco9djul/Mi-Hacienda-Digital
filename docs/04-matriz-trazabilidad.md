@@ -13,8 +13,8 @@
 | RF-003 | Gestionar usuarios y roles | OE-05 | M1 | HU-03 | CP-003 | M | 3 | Pendiente |
 | RF-004 | Auditoría de operaciones críticas | OE-05 | M1 | HU-04 | CP-004 | S | 3 | Pendiente |
 | RF-005 | Alta de animal (con caravana, de a uno) | OE-01 | M2 | HU-05 | CP-005, CP-005d, CP-005e, CP-005f, CP-005g, CP-005h, CP-005i, CP-005j, CP-005k | M | 3 | Pendiente |
-| RF-006 | Modificar animal | OE-01 | M2 | HU-06 | CP-006, CP-006b, CP-006c, CP-006d | M | 3 | Pendiente |
-| RF-007 | Baja de animal con motivo | OE-01, OE-04 | M2 | HU-07 | CP-007, CP-007b | M | 3 | Pendiente |
+| RF-006 | Modificar animal | OE-01 | M2 | HU-06 | CP-006, CP-006b, CP-006c, CP-006d, CP-007b | M | 3 | Pendiente |
+| RF-007 | Baja de animal con motivo | OE-01, OE-04 | M2 | HU-07 | CP-007 | M | 3 | Pendiente |
 | RF-008 | Buscar y filtrar animales | OE-01, OE-06 | M2 | HU-08 | CP-008 | M | 3 | Pendiente |
 | RF-009 | Ficha con historial completo | OE-01 | M2 | HU-09 | CP-009 | M | 3 | Pendiente |
 | RF-010 | Cambio de categoría (manual y sugerido) | OE-01, OE-04 | M2 | HU-10 | CP-010, CP-010b, CP-010c, CP-010d | S | 3 | Pendiente |
@@ -22,9 +22,9 @@
 | RF-012 | Pesadas | OE-01 | M2 | HU-12 | CP-012 | S | 3 | Pendiente |
 | RF-013 | Genealogía | OE-01, OE-03 | M2 | HU-13 | CP-013 | S | 3 | Pendiente |
 | RF-014 | Importar desde planilla | OE-01 | M2 | HU-14 | CP-014, CP-014b | M | 3 | Pendiente |
-| RF-015 | Jornada: evento para varios animales | OE-01, OE-06 | M2 | HU-15 | CP-015 | M | 3 | Pendiente |
-| RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d, CP-016e, CP-016f, CP-016g, CP-016h | M | 4 | Pendiente |
-| RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-017d, CP-017e, CP-016d, CP-038f | M | 4 | Pendiente |
+| RF-015 | Jornada: evento para varios animales | OE-01, OE-06 | M2 | HU-15 | CP-015, CP-026b, CP-026c, CP-026d | M | 3 | Pendiente |
+| RF-016 | Vacunación masiva por categoría | OE-02 | M3 | HU-16 | CP-016, CP-016b, CP-016c, CP-016d, CP-016e, CP-016f, CP-016g, CP-016h, CP-016i | M | 4 | Pendiente |
+| RF-017 | Tratamientos individuales y desparasitaciones por categoría | OE-02 | M3 | HU-17 | CP-017, CP-017b, CP-017c, CP-017d, CP-017e, CP-016d, CP-016i, CP-038f | M | 4 | Pendiente |
 | RF-018 | Plan sanitario anual | OE-02 | M3 | HU-18 | CP-018, CP-018d, CP-018e, CP-018f, CP-018g | M | 4 | Pendiente |
 | RF-019 | Alertas sanitarias | OE-02 | M3 | HU-19 | CP-019, CP-016b | M | 4 | Pendiente |
 | RF-020 | Historial sanitario | OE-02 | M3 | HU-20 | CP-020 | M | 4 | Pendiente |
@@ -33,7 +33,6 @@
 | RF-023 | Tacto y período de parición esperado | OE-03 | M4 | HU-23 | CP-023 | M | 5 | Pendiente |
 | RF-024 | Parición (suma las crías a los sin identificar) | OE-03 | M4 | HU-24 | CP-024 | M | 5 | Pendiente |
 | RF-025 | Abortos | OE-03 | M4 | HU-25 | CP-025 | S | 5 | Pendiente |
-| RF-026 | Destetes | OE-03 | M4 | HU-26 | CP-026 | M | 5 | Pendiente |
 | RF-027 | Alertas reproductivas | OE-03 | M4 | HU-27 | CP-027 | S | 5 | Pendiente |
 | RF-028 | Stock por categoría | OE-04 | M5 | HU-28 | CP-028 | M | 6 | Pendiente |
 | RF-029 | Índices reproductivos | OE-04 | M5 | HU-29 | CP-029 | M | 6 | Pendiente |
@@ -59,7 +58,8 @@
 | RF-049 | Anular registros y jornadas | OE-05 | M1 | HU-49 | CP-049, CP-049b, CP-049c | M | 3 | Pendiente |
 | RF-051 | Productos guardados y su vencimiento | OE-02 | M3 | HU-51 | CP-051, CP-051b | M | 4 | Pendiente |
 | RF-050 | Permisos por rol | OE-05 | M1 | HU-50 | CP-050 | M | 3 | Pendiente |
-| RF-052 | Animales sin identificar: ver y corregir | OE-01, OE-04 | M2 | HU-52 | CP-052 | M | 3 | Pendiente |
+| RF-052 | Animales sin identificar: ver y corregir | OE-01, OE-04 | M2 | HU-52 | CP-052, CP-052b, CP-052c | M | 3 | Pendiente |
+| RF-054 | Carga rápida de terneros por rango | OE-01, OE-04 | M2 | HU-54 | CP-054, CP-054b | M | 3 | Pendiente |
 
 ## Requisitos no funcionales
 
@@ -87,7 +87,7 @@
 |---|---|---|
 | RN-001 | RF-005, RF-006, RF-014 | CP-005, CP-005d, CP-005f, CP-006, CP-014 |
 | RN-002 | RF-007, RF-015 | CP-007 |
-| RN-003 | RF-021 a RF-026 | CP-021 |
+| RN-003 | RF-021 a RF-025 | CP-021 |
 | RN-004 | RF-022 | CP-022 |
 | RN-005 | RF-024 | CP-024, CP-024b |
 | RN-006 | RF-005, RF-010 | CP-010, CP-005g |
@@ -98,39 +98,40 @@
 | RN-011 | RF-003, RF-004, RF-007 | CP-004, CP-007 |
 | RN-012 | RF-029 | CP-029 |
 | RN-013 | RF-005, RF-006, RF-014 | CP-005b, CP-005f, CP-006c |
-| RN-014 | RF-015, RF-026 | CP-026b |
+| RN-014 | RF-015, RF-054 | CP-026b, CP-054 |
 | RN-015 | RF-016, RF-018, RF-019 | CP-018b, CP-018g |
 | RN-016 | RF-024, RF-030, RF-039 | CP-039 |
 | RN-017 | RF-039 | CP-039 |
-| RN-018 | RF-015, RF-026 | CP-026, CP-026b |
+| RN-018 | RF-015, RF-054 | CP-026b, CP-026c, CP-054 |
 | RN-019 | RF-042 | CP-042 |
 | RN-020 | RF-015, RF-041 | CP-041 |
-| RN-021 | RF-007, RF-017, RF-038 | CP-007b, CP-017c, CP-038b, CP-038c |
+| RN-021 | RF-006, RF-017, RF-038 | CP-007b, CP-017c, CP-038b, CP-038c |
 | RN-022 | RF-018, RF-019 | CP-018c |
 | RN-023 | RF-016, RF-017 | CP-016, CP-016e, CP-016h |
 | RN-024 | RF-044 | CP-044 |
 | RN-025 | RF-013 | CP-013b |
 | RN-026 | RF-041 | CP-041b |
-| RN-027 | RF-016, RF-017, RF-019, RF-031, RF-047 | CP-016b, CP-016c, CP-016d, CP-017b, CP-047 |
+| RN-027 | RF-016, RF-017, RF-019, RF-031, RF-047 | CP-016b, CP-016c, CP-016d, CP-016i, CP-017b, CP-047 |
 | RN-028 | RF-030, RF-038 | CP-038d |
 | RN-029 | RF-038, RF-048 | CP-038e |
 | RN-030 | RF-017, RF-038 | CP-038f |
 | RN-031 | RF-016, RF-017, RF-018, RF-019, RF-031 | CP-018d, CP-018e, CP-018f |
 | RN-032 | RF-018, RF-019 | CP-018g |
 | RN-033 | RF-016, RF-017, RF-020, RF-051 | CP-016f, CP-017d |
-| RN-034 | RF-005, RF-007, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-007b |
+| RN-034 | RF-005, RF-016, RF-017, RF-024, RF-028, RF-038, RF-043, RF-052, RF-054 | CP-005d, CP-005e, CP-015b, CP-016h, CP-024, CP-028, CP-038d, CP-043b, CP-052, CP-052b, CP-052c, CP-054 |
 | RN-035 | RF-005, RF-014, RF-043 | CP-005h, CP-005i, CP-014b, CP-043c |
 | RN-036 | RF-005, RF-006, RF-010, RF-014, RF-043 | CP-005j, CP-006d, CP-010b, CP-010c, CP-010d, CP-014b, CP-043c |
 | RN-037 | RF-049 | CP-049b, CP-049c |
+| RN-038 | RF-015, RF-054 | CP-026b, CP-026d, CP-054, CP-054b |
 
 ## Cobertura
 
 | Objetivo | Requisitos que lo cubren |
 |---|---|
-| OE-01 — Registro centralizado | RF-005 a RF-015, RF-035 a RF-037, RF-042, RF-043, RF-045, RF-046, RF-052 |
+| OE-01 — Registro centralizado | RF-005 a RF-015, RF-035 a RF-037, RF-042, RF-043, RF-045, RF-046, RF-052, RF-054 |
 | OE-02 — Sanidad con alertas | RF-016 a RF-020, RF-031, RF-038 a RF-040, RF-044, RF-047, RF-048, RF-051 |
-| OE-03 — Control reproductivo | RF-013, RF-021 a RF-027 |
-| OE-04 — Stock e índices | RF-007, RF-010, RF-028 a RF-034, RF-039, RF-041, RF-043, RF-045, RF-052 |
+| OE-03 — Control reproductivo | RF-013, RF-021 a RF-025, RF-027 |
+| OE-04 — Stock e índices | RF-007, RF-010, RF-028 a RF-034, RF-039, RF-041, RF-043, RF-045, RF-052, RF-054 |
 | OE-05 — Acceso seguro por rol | RF-001 a RF-004, RF-049, RF-050, RNF-005 a RNF-007 |
 | OE-06 — Uso autónomo del productor | RF-008, RF-015, RF-034, RF-048, RNF-001 a RNF-004, RNF-009, RNF-010 |
 
@@ -182,3 +183,10 @@
 | 0.42 | 2026-12-09 | Francisco Garcia Martinez | CP-006d, CP-014b y CP-043c; RN-035 y RN-036 también en RF-006, RF-014 y RF-043 |
 | 0.43 | 2026-12-09 | Francisco Garcia Martinez | Nueva RN-037; CP-049b y CP-049c en RF-049 |
 | 0.44 | 2026-12-09 | Francisco Garcia Martinez | CP-005k en RF-005 |
+| 0.45 | 2026-12-10 | Francisco Garcia Martinez | CP-016i en RF-016, RF-017 y RN-027 |
+| 0.46 | 2026-12-11 | Francisco Garcia Martinez | CP-052b y CP-052c en RF-052 y RN-034 |
+| 0.47 | 2026-12-12 | Francisco Garcia Martinez | CP-007b pasa de RF-007 a RF-006 ("Perdió la caravana" ya no es una baja); RN-034 sin RF-007 |
+| 0.48 | 2026-12-12 | Francisco Garcia Martinez | Se quita RF-026 (destete) con HU-26 y CP-026 |
+| 0.49 | 2026-12-14 | Francisco Garcia Martinez | Nuevos RF-054 (HU-54, CP-054, CP-054b) y RN-038; RN-014, RN-018 y RN-034 con RF-054; RF-054 en OE-01 y OE-04 |
+| 0.50 | 2026-12-14 | Francisco Garcia Martinez | CP-026b y CP-026c (ventas de terneros y general) en RF-015 y RN-018 |
+| 0.51 | 2026-12-14 | Francisco Garcia Martinez | CP-026d en RF-015 y RN-038 |

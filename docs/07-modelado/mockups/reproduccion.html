@@ -41,7 +41,6 @@
       <button data-tab="paricion" class="activo">Parición 2026 (faltan 2)</button>
       <button data-tab="temporada">Servicio 2026-2027</button>
       <button data-tab="vacias">Vacías (7)</button>
-      <button data-tab="sin-identificar">Sin identificar (15)</button>
     </div>
 
     <div class="tab-panel activo" id="paricion">
@@ -118,51 +117,9 @@
       </div>
     </div>
 
-    <div class="tab-panel" id="sin-identificar">
-      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>Los animales sin caravana <strong>no se cargan uno por uno</strong>: son un solo número, sin categoría. Cada cría viva de un parto suma 1. Cada animal del campo que caravaneás y das de alta resta 1. Lo que se les hace (vacunas, castración, tratamientos) queda en la jornada, no en una ficha.</div></div>
-      <div class="grilla g-3">
-        <div class="card kpi"><div class="etiqueta">Sin identificar hoy</div><div class="valor">15</div><div class="detalle">Total del rodeo: 189 cabezas (174 con caravana)</div></div>
-        <div class="card kpi"><div class="etiqueta">Parición 2026</div><div class="valor">+88</div><div class="detalle">90 nacidos · 2 muertos al nacer</div></div>
-        <div class="card kpi"><div class="etiqueta">Castraciones</div><div class="valor" style="font-size:1.5rem;margin:.9rem 0">20/07 y 25/09</div><div class="detalle">4 sin identificar · 15 con caravana</div></div>
-      </div>
-      <h3 class="mt">Historial de cambios</h3>
-      <div class="tabla-wrap responsive">
-        <table class="tabla">
-          <thead><tr><th>Fecha</th><th>Motivo</th><th>Detalle</th><th class="num">Cambio</th><th class="num">Quedan</th><th>Cargó</th></tr></thead>
-          <tbody>
-            <tr><td data-label="Fecha">01/10/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B087</a> · macho negro</td><td data-label="Cambio" class="num">+1</td><td data-label="Quedan" class="num">15</td><td data-label="Cargó">Juan</td></tr>
-            <tr><td data-label="Fecha">30/09/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B140</a> · hembra colorada</td><td data-label="Cambio" class="num">+1</td><td data-label="Quedan" class="num">14</td><td data-label="Cargó">Juan</td></tr>
-            <tr><td data-label="Fecha">25/09/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternero <a class="mono" href="animal-ficha.html">AB123 C120</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">13</td><td data-label="Cargó">Juan</td></tr>
-            <tr><td data-label="Fecha">25/09/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternero <a class="mono" href="animal-ficha.html">AB123 C119</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">14</td><td data-label="Cargó">Juan</td></tr>
-            <tr><td data-label="Fecha">12/09/2026</td><td data-label="Motivo"><span class="badge danger">Muerte</span></td><td data-label="Detalle">Ternero colorado, diarrea (caso sin identificar)</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">30</td><td data-label="Cargó">Pedro</td></tr>
-            <tr><td data-label="Fecha">05/08/2026</td><td data-label="Motivo"><span class="badge">Corrección</span></td><td data-label="Detalle">"Conteo en la manga: eran 2 más"</td><td data-label="Cambio" class="num">+2</td><td data-label="Quedan" class="num">8</td><td data-label="Cargó">Juan</td></tr>
-            <tr><td data-label="Fecha">21/07/2026</td><td data-label="Motivo"><span class="badge info">Parto</span></td><td data-label="Detalle">Vaca <a class="mono" href="animal-ficha.html">AB123 B121</a> · mellizos, 2 colorados</td><td data-label="Cambio" class="num">+2</td><td data-label="Quedan" class="num">6</td><td data-label="Cargó">Juan</td></tr>
-            <tr><td data-label="Fecha">10/05/2026</td><td data-label="Motivo"><span class="badge ok">Alta</span></td><td data-label="Detalle">Ternera <a class="mono" href="animal-ficha.html">AB123 C051</a>, del campo</td><td data-label="Cambio" class="num">−1</td><td data-label="Quedan" class="num">0</td><td data-label="Cargó">Juan</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="chico mt">Mostrando los últimos 8 de 214 movimientos. Cada animal que caravaneás y das de alta en <a href="animal-nuevo.html">Nuevo animal</a> resta 1 y queda como un movimiento aparte.</p>
-      <div class="form-pie"><button class="btn" type="button" data-abrir="modal-sin-identificar">Corregir la cantidad</button><a class="btn" href="jornada-nueva.html?tipo=castrar">Castrar</a><a class="btn btn-primario" href="animal-nuevo.html">Dar de alta un animal</a></div>
-    </div>
   </section>
 
 </main>
-
-<div class="modal-fondo" id="modal-sin-identificar">
-  <div class="modal" role="dialog">
-    <div class="modal-cab"><h2>Corregir los animales sin identificar</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
-    <div class="modal-cuerpo">
-      <p>Hoy figuran <strong>15</strong> sin identificar y <strong>174</strong> con caravana (189 en total).</p>
-      <div class="campo"><label>¿Cuántos animales sin caravana hay? <span class="req">*</span></label><input class="input" type="number" min="0" value="15"></div>
-      <div class="campo"><label>Motivo <span class="req">*</span></label><textarea class="input" placeholder="Ej: conteo en la manga del 05/08"></textarea></div>
-      <p class="chico">Solo el administrador puede corregirla. El cambio queda en el historial y en la auditoría.</p>
-    </div>
-    <div class="modal-pie">
-      <button class="btn" data-cerrar>Cancelar</button>
-      <button class="btn btn-primario" data-guardar="Cantidad corregida. Quedó en el historial.">Guardar</button>
-    </div>
-  </div>
-</div>
 
 </body>
 </html>

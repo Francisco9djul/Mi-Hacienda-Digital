@@ -13,14 +13,14 @@
 | Módulo | Flujos | Aprobados |
 |---|---|---|
 | 1. Entrada y tablero | 3 | 1 |
-| 2. Animales | 6 | 0 |
+| 2. Animales | 7 | 0 |
 | 3. Jornadas | 14 | 0 |
 | 4. Sanidad | 7 | 0 |
 | 5. Reproducción | 5 | 0 |
 | 6. Reportes | 6 | 0 |
 | 7. Alimentación | 1 | 0 |
 | 8. Configuración | 3 | 0 |
-| **Total** | **45** | **1** |
+| **Total** | **46** | **1** |
 
 ---
 
@@ -44,12 +44,16 @@
 - [ ] **F04 — Listado de animales** · [animales](../07-modelado/mockups/animales.html) — `MVP` (adicional: exportar a PDF y Excel)
   - Mostrar: buscar por caravana, filtros, solo animales con caravana (los terneros al pie suman a "sin identificar"), exportar a PDF y Excel.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F05 — Ficha del animal** · [ficha](../07-modelado/mockups/animal-ficha.html) *(pregunta 42)* — `MVP` (adicional: pesadas, genealogía, cambios de categoría y servicio individual)
+- [ ] **F05 — Ficha del animal** · [ficha](../07-modelado/mockups/animal-ficha.html) *(pregunta 42)* — `MVP` (adicional: pesadas, genealogía, cambios de categoría, servicio individual y celo)
   - Mostrar: datos, resumen, pestañas de reproducción, sanidad, pesadas, categorías, crías y genealogía; corregir la madre; servicio individual con toro conocido.
   - Preguntar: ¿es la información que busca de una vaca?
   - Fecha OK: ____ · Observaciones:
-- [ ] **F06 — Nuevo animal y reingreso** · [nuevo animal](../07-modelado/mockups/animal-nuevo.html) — `MVP` (adicional: reingreso)
-  - Mostrar: elegir qué caravana tiene (de número, electrónica o las dos) y escribir solo el número del animal, con el código del establecimiento de la configuración, raza preseleccionada, carga de a un animal (también los terneros caravaneados en el destete), aviso de que cada animal del campo resta 1 a los sin identificar, aviso de reingreso de un animal que vuelve de otro campo.
+- [ ] **F06 — Nuevo animal y reingreso** · [nuevo animal](../07-modelado/mockups/animal-nuevo.html) — `MVP` (el reingreso entra simple: desde Nuevo animal, al escribir la caravana de un animal trasladado, o desde su ficha, buscándolo en Animales con el estado "Dados de baja")
+  - Mostrar: elegir qué caravana tiene (de número, electrónica o las dos) y escribir solo el número del animal, con el código del establecimiento de la configuración, raza preseleccionada, carga de a un animal (también los terneros caravaneados para venderlos), aviso de que cada animal del campo resta 1 a los sin identificar, aviso de reingreso de un animal que vuelve de otro campo.
+  - Fecha OK: ____ · Observaciones:
+- [ ] **F46 — Carga rápida de terneros** · [carga rápida](../07-modelado/mockups-mvp/terneros-rapido.html) — `MVP`
+  - Mostrar: rangos de chips por sexo y raza (machos 032000000001010 a 034 salteando el 021, hembras 032000000001035 a 060), el hasta escrito solo con los últimos números, el desde sugerido y un ternero suelto con otro chip; después, la [venta](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=venta) eligiendo 10 machos y 10 hembras por rango de chips, y los rangos que quedan para la próxima tanda. También la [venta general](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=venta-general) de vacas viejas de a una caravana y el [registro](../07-modelado/mockups-mvp/jornada-venta.html) de cada venta.
+  - [ ] ¿Separa siempre un tramo de chips para machos y otro para hembras? ¿Cambian siempre solo los últimos 3 o 4 números? ¿Le alcanza con chip y sexo, o quiere anotar algo más de esos terneros (pelaje, peso)?
   - Fecha OK: ____ · Observaciones:
 - [ ] **F07 — Dar de baja** · [ficha → Dar de baja](../07-modelado/mockups/animal-ficha.html) — `MVP`
   - Mostrar: venta, muerte (causa si la sabe), traslado a otro campo propio.
@@ -79,9 +83,8 @@
   - Fecha OK: ____ · Observaciones:
 - [ ] **F15 — Servicio** (entrada y salida de los 4 toros) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=servicio) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F16 — Castración** (por cantidad, terneros sin identificar) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=castrar) — `MVP`
-  - Fecha OK: ____ · Observaciones:
-- [ ] **F17 — Destete** (terneros ya dados de alta, por caravana) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=destete) — `MVP`
+- [ ] **F16 — Yerra** (castración: terneros con y sin caravana, y cantidad de vaquillonas) · [abrir](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=castrar) — `MVP`
+  - [ ] ¿Qué cuenta como vaquillonas en la yerra: las terneras hembras o todas las vaquillonas del campo?
   - Fecha OK: ____ · Observaciones:
 - [ ] **F18 — Venta** (kilos del lote, desbaste, precio, comisión, neto, cuotas de cobro, aviso de retiro) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=venta) — `Adicional` (la baja por venta es MVP; lo adicional son los datos comerciales y el cobro)
   - Preguntar: ¿los datos de la venta son los que anota en el cuaderno?
@@ -129,12 +132,15 @@
 - [ ] **F31 — Registrar un parto (y mellizos)** · [parto](../07-modelado/mockups/paricion.html) — `MVP`
   - Mostrar: la cría no se da de alta; suma 1 a los animales sin identificar.
   - Fecha OK: ____ · Observaciones:
-- [ ] **F32 — Temporada de servicio y servicio individual** · [temporada](../07-modelado/mockups/reproduccion.html#temporada) — `MVP`
+- [ ] **F32 — Temporada de servicio y servicio individual** · [temporada](../07-modelado/mockups/reproduccion.html#temporada) — `MVP` (adicional: servicio individual)
   - Fecha OK: ____ · Observaciones:
 - [ ] **F33 — Vacías** · [vacías](../07-modelado/mockups/reproduccion.html#vacias) — `MVP`
   - Fecha OK: ____ · Observaciones:
-- [ ] **F34 — Animales sin identificar** (cuántos hay y su historial) · [sin identificar](../07-modelado/mockups/reproduccion.html#sin-identificar) — `MVP`
+- [ ] **F34 — Animales sin identificar** (cuántos hay, su historial y el conteo de cabezas) · [Animales → sin identificar](../07-modelado/mockups/animales.html#sin-identificar) — `MVP`
+  - Mostrar "Cargar un conteo": la cuenta (contadas − con caravana), el aviso si contó menos de lo esperado y la observación de por qué.
   - Preguntar: ¿le sirve un solo número de animales sin caravana? ¿Sabe siempre cuántas cabezas tiene para corregirlo? *(pregunta 63, RN-034)*
+  - Preguntar: ¿cuántos terneros sin caravana tiene en la temporada (los caravanea al destete o antes)? ¿Cuenta el total de cabezas o solo los que no tienen caravana? *(pregunta 63)*
+  - Preguntar: ¿vende o lleva a otro campo vacas con el ternero al pie? ¿En el campo hay hacienda ajena (pastaje o capitalización)? *(pregunta 63)*
   - Fecha OK: ____ · Observaciones:
 
 ## 6. Reportes
@@ -224,3 +230,13 @@
 | 0.28 | 2026-12-08 | Francisco Garcia Martinez | P05: un solo campo de caravana que reconoce el tipo |
 | 0.29 | 2026-12-08 | Francisco Garcia Martinez | P05: elegir el tipo de caravana y escribir solo el número del animal |
 | 0.30 | 2026-12-08 | Francisco Garcia Martinez | P05: sin alta de varios animales a la vez |
+| 0.31 | 2026-12-11 | Francisco Garcia Martinez | F34: el link pasa a la pestaña "Sin identificar" de Animales; se muestra el conteo de cabezas y se suman dudas para el encuentro (pregunta 63) |
+| 0.32 | 2026-12-11 | Francisco Garcia Martinez | F06: el reingreso simple pasa al MVP (decisión del alumno) |
+| 0.33 | 2026-12-11 | Francisco Garcia Martinez | F05 y F32: el celo y el servicio individual quedan fuera del MVP (decisión del alumno) |
+| 0.34 | 2026-12-12 | Francisco Garcia Martinez | F16: la castración pasa a llamarse yerra y registra las vaquillonas; pregunta sobre qué se cuenta |
+| 0.35 | 2026-12-12 | Francisco Garcia Martinez | F06: el reingreso también desde la ficha del animal |
+| 0.36 | 2026-12-12 | Francisco Garcia Martinez | Se quita F17 (destete): el destete no se registra |
+| 0.37 | 2026-12-14 | Francisco Garcia Martinez | Nueva F46: carga rápida de terneros y venta por rango |
+| 0.38 | 2026-12-14 | Francisco Garcia Martinez | F46: venta general y registro de la venta |
+| 0.39 | 2026-12-14 | Francisco Garcia Martinez | F46: los terneros que se venden llevan solo la caravana electrónica; carga rápida y venta por rango de chips |
+| 0.40 | 2026-12-14 | Francisco Garcia Martinez | F46: raza por rango en la carga rápida |

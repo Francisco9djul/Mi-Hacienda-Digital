@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venta — Mi Hacienda Digital</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-layout="app" data-nav="jornadas" data-codigo="P11c">
+
+<main class="contenido">
+
+  <a class="volver" href="jornadas.html"><i data-ico="volver"></i> Volver a Jornadas</a>
+
+  <div class="encabezado">
+    <div>
+      <h1 data-variante="terneros">Venta de terneros</h1>
+      <h1 data-variante="general" class="oculto">Venta general</h1>
+      <p class="chico" style="margin:.25rem 0 0">Para ver la otra: <a href="jornada-venta.html" data-variante="general" class="oculto">venta de terneros</a><a href="jornada-venta.html#general" data-variante="terneros">venta general</a></p>
+    </div>
+    <div class="acciones">
+      <button class="btn" type="button" data-abrir="modal-editar"><i data-ico="editar"></i> Corregir</button>
+      <button class="btn btn-peligro" type="button" data-abrir="modal-anular">Anular jornada</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Datos</h2>
+    <dl class="datos" style="grid-template-columns:1fr">
+      <div class="dato"><dt>Fecha de la venta</dt><dd>21/02/2027</dd></div>
+      <div class="dato"><dt>Comprador</dt><dd>Consignataria El Ombú</dd></div>
+      <div class="dato"><dt>Observación</dt><dd>Primera tanda de terneros del año</dd></div>
+      <div class="dato" data-variante="terneros"><dt>Kilos del lote</dt><dd>4.600 kg</dd></div>
+      <div class="dato" data-variante="terneros"><dt>Kilos promedio por cabeza</dt><dd>230 kg</dd></div>
+      <div class="dato" data-variante="terneros"><dt>Precio por kilo en pesos</dt><dd>$ 3.800</dd></div>
+      <div class="dato" data-variante="terneros"><dt>Precio por kilo en dólares</dt><dd>USD 2,62</dd></div>
+      <div class="dato" data-variante="terneros"><dt>Dólar del día</dt><dd>$ 1.450</dd></div>
+      <div class="dato" data-variante="terneros"><dt>Total en pesos</dt><dd><strong>$ 17.480.000</strong></dd></div>
+      <div class="dato" data-variante="terneros"><dt>Total en dólares</dt><dd><strong>USD 12.055,17</strong></dd></div>
+      <div class="dato" data-variante="terneros"><dt>Animales</dt><dd>20 terneros: 10 machos y 10 hembras</dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Kilos del lote</dt><dd>1.640 kg</dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Kilos promedio por cabeza</dt><dd>410 kg</dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Precio por kilo en pesos</dt><dd>$ 2.600</dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Precio por kilo en dólares</dt><dd>USD 1,79</dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Dólar del día</dt><dd>$ 1.450</dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Total en pesos</dt><dd><strong>$ 4.264.000</strong></dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Total en dólares</dt><dd><strong>USD 2.940,69</strong></dd></div>
+      <div class="dato oculto" data-variante="general"><dt>Animales</dt><dd>4 vacas</dd></div>
+      <div class="dato"><dt>Cargó</dt><dd>Juan · 21/02/2027 17:40</dd></div>
+    </dl>
+  </section>
+
+  <!-- Venta de terneros: por rango de chips -->
+  <section class="card" data-variante="terneros">
+    <h2>Terneros vendidos</h2>
+    <div class="tabla-wrap responsive mt">
+      <table class="tabla">
+        <thead><tr><th>Sexo</th><th>Chips (caravana electrónica)</th><th class="num">Cantidad</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Sexo">Machos</td><td data-label="Chips" class="mono">032000000001010 a …1019</td><td data-label="Cantidad" class="num">10</td></tr>
+          <tr><td data-label="Sexo">Hembras</td><td data-label="Chips" class="mono">032000000001035 a …1044</td><td data-label="Cantidad" class="num">10</td></tr>
+          <tr><td colspan="2"><strong>Total</strong></td><td class="num"><strong>20</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="mt">
+      <summary>Ver los 20 chips</summary>
+      <p class="mono mt" data-lista-caravanas></p>
+    </details>
+    <p class="chico mt" style="margin-bottom:0">Cada ternero quedó dado de baja por venta, con el peso promedio en su ficha. Quedan para vender machos <span class="mono">…1020</span> a <span class="mono">…1034</span> y hembras <span class="mono">…1045</span> a <span class="mono">…1060</span>.</p>
+  </section>
+
+  <!-- Venta general: animal por animal -->
+  <section class="card oculto" data-variante="general">
+    <h2>Animales vendidos</h2>
+    <div class="tabla-wrap responsive mt">
+      <table class="tabla">
+        <thead><tr><th>Caravana</th><th>Categoría</th><th>Edad</th><th>Último tacto</th><th class="num">Peso de venta</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B133</a></td><td data-label="Categoría">Vaca</td><td data-label="Edad">8 años</td><td data-label="Último tacto">Vacía · 14/04/2026</td><td data-label="Peso de venta" class="num">410 kg <small>(prom.)</small></td></tr>
+          <tr><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 B102</a></td><td data-label="Categoría">Vaca</td><td data-label="Edad">10 años</td><td data-label="Último tacto">—</td><td data-label="Peso de venta" class="num">410 kg <small>(prom.)</small></td></tr>
+          <tr><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 A140</a></td><td data-label="Categoría">Vaca</td><td data-label="Edad">11 años</td><td data-label="Último tacto">Vacía · 14/04/2026</td><td data-label="Peso de venta" class="num">410 kg <small>(prom.)</small></td></tr>
+          <tr><td data-label="Caravana"><a class="caravana" href="animal-ficha.html">AB123 A151</a></td><td data-label="Categoría">Vaca</td><td data-label="Edad">9 años</td><td data-label="Último tacto">—</td><td data-label="Peso de venta" class="num">410 kg <small>(prom.)</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chico mt" style="margin-bottom:0">Cada animal quedó dado de baja por venta, con el peso promedio. Su ficha guarda toda su historia: partos, tactos, sanidad y la venta.</p>
+  </section>
+
+</main>
+
+<div class="modal-fondo" id="modal-editar">
+  <div class="modal" role="dialog" aria-labelledby="t-editar" style="max-width:560px">
+    <div class="modal-cab"><h2 id="t-editar">Corregir la venta</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="campo"><label for="ed-fecha">Fecha de la venta <span class="req">*</span></label><input class="input" id="ed-fecha" type="date" value="2027-02-21"></div>
+        <div class="campo"><label for="ed-comprador">Comprador <span class="req">*</span></label><input class="input" id="ed-comprador" value="Consignataria El Ombú"></div>
+        <div class="campo"><label for="ed-kilos">Kilos del lote <span class="req">*</span></label><input class="input" id="ed-kilos" inputmode="decimal" value="4.600"><span class="ayuda">Al cambiarlos se recalculan los kilos promedio por cabeza.</span></div>
+        <div class="campo"><label for="ed-precio">Precio por kilo, en pesos <span class="req">*</span></label><input class="input" id="ed-precio" inputmode="decimal" value="3.800"></div>
+        <div class="campo"><label for="ed-dolar">Dólar del día, en pesos</label><input class="input" id="ed-dolar" inputmode="decimal" value="1.450" placeholder="Opcional"><span class="ayuda">Opcional. Si lo borrás, la venta queda solo en pesos.</span></div>
+        <div class="campo"><label for="ed-obs">Observación</label><textarea class="input" id="ed-obs" rows="2" placeholder="Opcional">Primera tanda de terneros del año</textarea></div>
+      </div>
+      <p class="chico mt">Para cambiar los animales, anulá la venta y cargala de nuevo. Los cambios quedan en la auditoría.</p>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario" data-guardar="Venta corregida">Guardar</button></div>
+  </div>
+</div>
+
+<div class="modal-fondo" id="modal-anular">
+  <div class="modal" role="dialog" aria-labelledby="t-anular" style="max-width:520px">
+    <div class="modal-cab"><h2 id="t-anular">Anular la venta</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="modal-cuerpo">
+      <div class="aviso danger" style="margin-bottom:1rem"><i data-ico="aviso"></i><div>La venta queda en el historial, tachada, y los animales <strong>vuelven a estar activos</strong>, sin la baja ni el peso de venta.</div></div>
+      <div class="campo"><label for="an-motivo">Motivo <span class="req">*</span></label><textarea class="input" id="an-motivo" placeholder="Ej.: Se cargó dos veces"></textarea></div>
+    </div>
+    <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn btn-peligro-lleno" data-guardar="Venta anulada">Anular jornada</button></div>
+  </div>
+</div>
+
+<script>
+  // Variante: venta de terneros (por defecto) o venta general (#general)
+  (function () {
+    var general = location.hash === "#general";
+    document.querySelectorAll("[data-variante]").forEach(function (el) {
+      el.classList.toggle("oculto", (el.dataset.variante === "general") !== general);
+    });
+    if (general) { document.getElementById("ed-kilos").value = "1.640"; document.getElementById("ed-precio").value = "2.600"; }
+    var lista = [];
+    for (var k = 1010; k <= 1019; k++) lista.push("03200000000" + k);
+    for (k = 1035; k <= 1044; k++) lista.push("03200000000" + k);
+    document.querySelector("[data-lista-caravanas]").textContent = lista.join(" · ");
+    window.addEventListener("hashchange", function () { location.reload(); });
+  })();
+</script>
+
+</body>
+</html>

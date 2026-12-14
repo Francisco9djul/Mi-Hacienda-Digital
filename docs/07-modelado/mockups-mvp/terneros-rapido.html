@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carga rápida de terneros — Mi Hacienda Digital</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/app.js" defer></script>
+  <style>
+    /* Aire entre las secciones del formulario */
+    form > .seccion-form { margin: 2rem 0 .75rem; }
+    /* Rangos: que entren el chip de 15 números y la raza sin cortarse */
+    [data-rangos] td { padding: .6rem .5rem; }
+    [data-rangos] [data-desde] { min-width: 12rem; }
+    [data-rangos] [data-hasta], [data-rangos] [data-saltear] { min-width: 7rem; }
+    [data-rangos] [data-raza] { min-width: 10rem; }
+    [data-rangos] [data-sexo] { min-width: 7rem; }
+  </style>
+</head>
+<body data-layout="app" data-nav="animales" data-codigo="P05c">
+
+<main class="contenido">
+
+  <a class="volver" href="animales.html"><i data-ico="volver"></i> Volver a Animales</a>
+  <div class="encabezado">
+    <div>
+      <h1>Carga rápida de terneros</h1>
+    </div>
+  </div>
+
+  <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>Solo con caravana electrónica. Cada uno resta 1 de los <strong>sin identificar</strong>. Para más datos, usá <a href="animal-nuevo.html">Nuevo animal</a>.</div></div>
+
+  <form class="card" onsubmit="return false">
+    <div class="form-grid">
+      <div class="campo"><label for="fecha">Fecha en que los caravaneaste <span class="req">*</span></label><input class="input" id="fecha" type="date" value="2027-02-21"></div>
+      <div class="campo"><label for="obs">Observación</label><input class="input" id="obs" placeholder="Opcional. Ej.: Lote para la venta de febrero"></div>
+    </div>
+
+    <p class="seccion-form">Chips por rango</p>
+    <div class="tabla-wrap responsive">
+      <table class="tabla">
+        <thead><tr><th>Sexo</th><th>Raza</th><th>Desde (chip)</th><th>Hasta</th><th>Saltear (opcional)<br><small style="font-weight:400;text-transform:none">Si hay algún salto de caravana</small></th><th class="num">Cantidad</th><th></th></tr></thead>
+        <tbody data-rangos>
+          <tr data-rango>
+            <td data-label="Sexo"><select class="input" data-sexo><option value="M" selected>Macho</option><option value="H">Hembra</option></select></td>
+            <td data-label="Raza"><select class="input" data-raza aria-label="Raza"><option selected>Aberdeen Angus</option><option>Hereford</option><option>Cruza</option></select></td>
+            <td data-label="Desde"><input class="input mono" data-desde value="032000000001010" inputmode="numeric" placeholder="15 números" aria-label="Desde"><span class="ayuda" data-sugerencia></span></td>
+            <td data-label="Hasta"><input class="input mono" data-hasta value="034" inputmode="numeric" maxlength="3" placeholder="Ej.: 034" aria-label="Hasta: los últimos 3 números"><span class="ayuda mono" data-hasta-completo></span></td>
+            <td data-label="Saltear"><input class="input mono" data-saltear value="021" placeholder="Ej.: 021, 028" aria-label="Chips a saltear"></td>
+            <td data-label="Cantidad" class="num" data-cantidad>—</td>
+            <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-rango>Quitar</button></td>
+          </tr>
+          <tr data-rango>
+            <td data-label="Sexo"><select class="input" data-sexo><option value="M">Macho</option><option value="H" selected>Hembra</option></select></td>
+            <td data-label="Raza"><select class="input" data-raza aria-label="Raza"><option selected>Aberdeen Angus</option><option>Hereford</option><option>Cruza</option></select></td>
+            <td data-label="Desde"><input class="input mono" data-desde value="032000000001035" inputmode="numeric" placeholder="15 números" aria-label="Desde"><span class="ayuda" data-sugerencia></span></td>
+            <td data-label="Hasta"><input class="input mono" data-hasta value="060" inputmode="numeric" maxlength="3" placeholder="Ej.: 060" aria-label="Hasta: los últimos 3 números"><span class="ayuda mono" data-hasta-completo></span></td>
+            <td data-label="Saltear"><input class="input mono" data-saltear placeholder="Ej.: 041" aria-label="Chips a saltear"></td>
+            <td data-label="Cantidad" class="num" data-cantidad>—</td>
+            <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-rango>Quitar</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-chico mt" type="button" data-agregar-rango>+ Agregar otro rango</button>
+    <div class="mt lista-errores" data-errores-rango></div>
+
+    <p class="seccion-form">Terneros que se van a cargar</p>
+    <div class="tabla-wrap responsive" style="max-height:360px;overflow-y:auto">
+      <table class="tabla">
+        <thead><tr><th>Caravana electrónica (chip)</th><th>Categoría</th><th>Raza</th><th></th></tr></thead>
+        <tbody data-vista></tbody>
+        <tbody data-sueltos></tbody>
+      </table>
+    </div>
+    <button class="btn btn-chico mt" type="button" data-agregar-suelto>+ Agregar un ternero suelto</button>
+
+    <div class="aviso info mt"><i data-ico="info"></i><div data-resumen></div></div>
+    <div class="aviso warn mt oculto" data-aviso-sin><i data-ico="aviso"></i><div></div></div>
+
+    <div class="form-pie">
+      <a class="btn" href="animales.html">Cancelar</a>
+      <button class="btn btn-primario btn-grande" type="button" id="btn-alta" data-guardar="Terneros dados de alta" data-ir="animales.html">DAR DE ALTA</button>
+    </div>
+  </form>
+
+</main>
+
+<script>
+  var SIN_IDENTIFICAR = 15;
+  var FIJO = 11; // los chips de una tanda comparten los primeros 11 números: cambian los últimos 4
+  // Último chip cargado en un ternero o ternera (para sugerir el "Desde")
+  var ULTIMO = "032000000001009";
+  // Chips ya cargados (activos o dados de baja): ...1001 a ...1009, terneros vendidos el año pasado, y los de otros animales
+  var EXISTENTES = {};
+  for (var i = 1; i <= 9; i++) EXISTENTES["03200000000100" + i] = "un ternero vendido el 21/02/2026";
+  EXISTENTES["032000000000081"] = "la vaca AB123 B081";
+  EXISTENTES["032000000000094"] = "la vaca AB123 B094";
+
+  function pad(n, ancho) { var s = String(n); while (s.length < ancho) s = "0" + s; return s; }
+  // Completa un chip escrito a medias con el principio del chip base: "034" → 032000000001034
+  function completar(texto, base) {
+    var d = String(texto || "").replace(/\D/g, "");
+    if (!d) return "";
+    if (d.length >= 15 || !base) return d;
+    return base.slice(0, 15 - d.length) + d;
+  }
+  function numero(chip) { return parseInt(chip.slice(FIJO), 10); }
+  function siguiente(chip) { return chip && chip.length === 15 ? chip.slice(0, FIJO) + pad(numero(chip) + 1, 15 - FIJO) : ""; }
+  // Muestra el chip con los números que cambian en negrita
+  function ver(chip) { return '<span class="mono">' + chip.slice(0, FIJO) + "<strong>" + chip.slice(FIJO) + "</strong></span>"; }
+
+  function leerRangos() {
+    var filas = document.querySelectorAll("[data-rango]"), anterior = ULTIMO, todos = [], errores = [], vistos = {}, malRango = false;
+    filas.forEach(function (fila) {
+      fila.querySelector("[data-quitar-rango]").classList.toggle("oculto", filas.length < 2);
+      var sexo = fila.querySelector("[data-sexo]").value, raza = fila.querySelector("[data-raza]").value;
+      var desdeTxt = fila.querySelector("[data-desde]").value.replace(/\D/g, ""), hastaTxt = fila.querySelector("[data-hasta]").value;
+      var hasta = completar(hastaTxt, desdeTxt), celda = fila.querySelector("[data-cantidad]");
+      // Sugerencia: el chip que sigue al rango anterior (o al último chip cargado)
+      var sug = fila.querySelector("[data-sugerencia]"), prox = siguiente(anterior);
+      sug.innerHTML = prox && desdeTxt !== prox
+        ? 'Sigue el <span class="mono">…' + prox.slice(FIJO) + '</span> · <a href="#" data-usar="' + prox + '">usar</a>' : "";
+      fila.querySelector("[data-hasta-completo]").textContent = desdeTxt.length === 15 && hastaTxt.replace(/\D/g, "").length < 15 && hasta ? "= " + hasta : "";
+      celda.textContent = "—"; celda.style.color = "";
+      if (!desdeTxt || !hastaTxt.trim()) return;
+      var mal = "";
+      if (desdeTxt.length !== 15) mal = "El chip del desde tiene 15 números (escribiste " + desdeTxt.length + ").";
+      else if (hasta.length !== 15) mal = "Revisá el hasta: el chip tiene 15 números.";
+      else if (hasta.slice(0, FIJO) !== desdeTxt.slice(0, FIJO)) mal = "Desde y hasta tienen que empezar igual: solo cambian los últimos números.";
+      else if (numero(hasta) < numero(desdeTxt)) mal = "El hasta es menor que el desde.";
+      else if (numero(hasta) - numero(desdeTxt) > 300) mal = "El rango es muy grande: revisá los números.";
+      if (mal) { celda.textContent = "⚠ " + mal; celda.style.color = "var(--rojo)"; malRango = true; return; }
+      var saltear = {};
+      fila.querySelector("[data-saltear]").value.split(/[,\s]+/).forEach(function (s) {
+        var c = completar(s, desdeTxt); if (c) saltear[c] = true;
+      });
+      var n = 0;
+      for (var k = numero(desdeTxt); k <= numero(hasta); k++) {
+        var c = desdeTxt.slice(0, FIJO) + pad(k, 15 - FIJO);
+        if (saltear[c]) continue;
+        if (EXISTENTES[c]) errores.push('<span class="mono">' + c + "</span> ya está cargado (" + EXISTENTES[c] + "): salteálo o cambiá el rango.");
+        else if (vistos[c]) errores.push('<span class="mono">' + c + "</span> está en dos rangos.");
+        vistos[c] = true;
+        todos.push({ chip: c, sexo: sexo, raza: raza });
+        n++;
+      }
+      celda.textContent = n;
+      anterior = hasta;
+    });
+    return { todos: todos, errores: errores, vistos: vistos, malRango: malRango };
+  }
+
+  function revisar() {
+    var r = leerRangos();
+    var err = document.querySelector("[data-errores-rango]");
+    err.innerHTML = r.errores.slice(0, 5).map(function (e) { return '<span class="error-txt">⚠ ' + e + "</span>"; }).join("") +
+      (r.errores.length > 5 ? '<span class="error-txt">… y ' + (r.errores.length - 5) + " más.</span>" : "");
+
+    // Vista previa: una fila por ternero
+    document.querySelector("[data-vista]").innerHTML = r.todos.map(function (t) {
+      return "<tr><td>" + ver(t.chip) + "</td><td>" + (t.sexo === "M" ? "Ternero" : "Ternera") + "</td><td>" + t.raza + "</td><td></td></tr>";
+    }).join("");
+
+    var m = 0, h = 0, malSuelto = false, razas = {};
+    r.todos.forEach(function (t) { if (t.sexo === "M") m++; else h++; razas[t.raza] = (razas[t.raza] || 0) + 1; });
+    var chipsVistos = Object.assign({}, r.vistos);
+    document.querySelectorAll("[data-suelto]").forEach(function (fila) {
+      if (fila.querySelector("[data-sexo-suelto]").value === "M") m++; else h++;
+      var rz = fila.querySelector("[data-raza-suelto]").value; razas[rz] = (razas[rz] || 0) + 1;
+      var input = fila.querySelector("[data-chip-suelto]"), v = input.value.replace(/\s/g, ""), e = fila.querySelector(".error-txt"), msj = "";
+      if (!v) msj = "Escribí el chip.";
+      else if (!/^\d{15}$/.test(v)) msj = "El chip tiene 15 números (escribiste " + v.length + ").";
+      else if (EXISTENTES[v]) msj = "Este chip ya está cargado (" + EXISTENTES[v] + ").";
+      else if (chipsVistos[v]) msj = "Este chip está repetido.";
+      if (v) chipsVistos[v] = true;
+      e.textContent = msj ? "⚠ " + msj : ""; e.classList.toggle("oculto", !msj);
+      input.classList.toggle("con-error", !!msj);
+      if (msj) malSuelto = true;
+    });
+
+    var total = m + h, btn = document.getElementById("btn-alta");
+    var queda = Math.max(0, SIN_IDENTIFICAR - total);
+    document.querySelector("[data-resumen]").innerHTML = "<strong>" + m + " terneros + " + h + " terneras = " + total +
+      "</strong> (" + Object.keys(razas).map(function (k) { return razas[k] + " " + k; }).join(", ") + ") · los sin identificar bajan de " + SIN_IDENTIFICAR + " a " + queda + ".";
+    var aviso = document.querySelector("[data-aviso-sin]");
+    aviso.classList.toggle("oculto", total <= SIN_IDENTIFICAR);
+    aviso.querySelector("div").innerHTML = "Cargás <strong>" + total + "</strong> terneros y hay <strong>" + SIN_IDENTIFICAR + "</strong> sin identificar: no quedan animales sin identificar, revisá la cantidad. Podés guardar igual y quedan en 0; conviene cargar un <a href=\"animales.html\">conteo</a> después.";
+    btn.disabled = total === 0 || r.errores.length > 0 || r.malRango || malSuelto;
+    btn.textContent = "DAR DE ALTA " + total + " TERNEROS";
+    btn.dataset.guardar = total + " terneros dados de alta (" + m + " machos y " + h + " hembras)";
+  }
+
+  (function () {
+    var rangos = document.querySelector("[data-rangos]"), sueltos = document.querySelector("[data-sueltos]");
+    rangos.addEventListener("input", revisar);
+    rangos.addEventListener("change", revisar);
+    rangos.addEventListener("click", function (e) {
+      var q = e.target.closest("[data-quitar-rango]");
+      if (q) { q.closest("[data-rango]").remove(); revisar(); return; }
+      var u = e.target.closest("[data-usar]");
+      if (u) { e.preventDefault(); u.closest("[data-rango]").querySelector("[data-desde]").value = u.dataset.usar; revisar(); }
+    });
+    document.querySelector("[data-agregar-rango]").addEventListener("click", function () {
+      var fila = rangos.querySelector("[data-rango]").cloneNode(true);
+      fila.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+      rangos.appendChild(fila);
+      revisar();
+      fila.querySelector("[data-desde]").focus();
+    });
+    document.querySelector("[data-agregar-suelto]").addEventListener("click", function () {
+      var tr = document.createElement("tr");
+      tr.setAttribute("data-suelto", "");
+      tr.innerHTML = '<td><input class="input mono" data-chip-suelto inputmode="numeric" placeholder="15 números" aria-label="Chip"><span class="error-txt oculto"></span></td>' +
+        '<td><select class="input" data-sexo-suelto><option value="M">Ternero</option><option value="H">Ternera</option></select></td>' +
+        '<td><select class="input" data-raza-suelto aria-label="Raza"><option selected>Aberdeen Angus</option><option>Hereford</option><option>Cruza</option></select></td>' +
+        '<td><button class="btn-link btn" type="button" data-quitar-suelto>Quitar</button></td>';
+      sueltos.appendChild(tr);
+      revisar();
+      tr.querySelector("input").focus();
+    });
+    sueltos.addEventListener("change", revisar);
+    sueltos.addEventListener("click", function (e) {
+      var q = e.target.closest("[data-quitar-suelto]");
+      if (q) { q.closest("[data-suelto]").remove(); revisar(); }
+    });
+    revisar();
+  })();
+</script>
+
+</body>
+</html>

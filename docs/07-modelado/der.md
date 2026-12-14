@@ -18,7 +18,7 @@
 - **Reingresos:** un animal trasladado que vuelve se reactiva (mismo registro) y el reingreso queda en `REINGRESO` (RN-019).
 - **Plan sanitario con condiciones:** cada ítem tiene ventana de meses, una o más categorías (`PLAN_ITEM_CATEGORIA`) y condiciones opcionales de sexo, edad y preñez, para representar el [plan real de Los Álamos](../relevamiento/plan-sanitario-establecimiento.md).
 - **Caravanas (2026-12-08):** el productor usa solo las oficiales de SENASA, así que no hay caravana interna. Con la llegada de la caravana electrónica, un animal puede tener dos: la de número (`VISUAL`) y la electrónica (`ELECTRONICA`, el chip), y con el tiempo recaravanear la de número (el chip es único del animal y no se reemplaza). Por eso van en una tabla aparte, `CARAVANA`, con tipo y vigencia (`desde`, `hasta`), en lugar de dos columnas de `ANIMAL`. Todo animal tiene al menos una caravana vigente y como mucho una de cada tipo (RN-001). Recaravanear cierra la caravana de número vigente; las cerradas quedan para el historial y la búsqueda.
-- **Animales sin identificar (RN-034, 2026-12-08):** los animales sin caravana (sobre todo los terneros al pie) no son filas de `ANIMAL`. Son un único número, `ESTABLECIMIENTO.sin_identificar`, y cada cambio queda en `MOVIMIENTO_SIN_IDENTIFICAR` con su motivo y el registro que lo originó (parición, alta, compra, muerte sin identificar o corrección). La parición guarda sexo, pelaje y estado de cada cría en el evento de la madre, sin crear animales. Las jornadas que incluyen animales sin identificar (vacunación, desparasitación, castración) guardan la cantidad en `JORNADA.sin_identificar`, sin eventos por animal.
+- **Animales sin identificar (RN-034, 2026-12-08):** los animales sin caravana (sobre todo los terneros al pie) no son filas de `ANIMAL`. Son un único número, `ESTABLECIMIENTO.sin_identificar`, y cada cambio queda en `MOVIMIENTO_SIN_IDENTIFICAR` con su motivo y el registro que lo originó (parición, alta, compra, muerte sin identificar o conteo del total de cabezas). La parición guarda sexo, pelaje y estado de cada cría en el evento de la madre, sin crear animales. Las jornadas que incluyen animales sin identificar (vacunación, desparasitación, castración) guardan la cantidad en `JORNADA.sin_identificar`, sin eventos por animal.
 - **Preparado para offline (RNF-015):** las claves son UUID, así el cliente puede generarlas. Las tablas de datos que carga el usuario tienen además `creado_en` (fecha de carga), distinta de la fecha del hecho; no se repite en el diagrama.
 - **Productos y series (2026-12-02):** el catálogo `PRODUCTO_SANITARIO` guarda vacunas, antiparasitarios, medicamentos y análisis en una sola tabla, distinguidos por `tipo` (en el [diagrama de clases](diagrama-de-clases.md) son subclases). El producto dice *qué es* (carbunclo, retiro, refuerzo, si es obligatorio) y es lo que usan el plan y los avisos. El laboratorio y el vencimiento no son del producto sino de cada **serie** (el frasco concreto), así que van en `SERIE_PRODUCTO`: una fila por serie guardada en el campo, con su vencimiento y estado. Una vacunación o desparasitación puede usar más de una serie (se terminó un frasco y se abrió otro), así que la relación es de muchos a muchos (`EVENTO_SERIE`): cada evento de la jornada queda con todas las series usadas, porque no se sabe a qué animal le tocó cada una. Las series se crean al cargar la jornada; las que quedan con producto siguen `EN_USO` y generan avisos. Los avisos de vencimiento se calculan (RN-010).
 - **Un establecimiento:** la tabla `ESTABLECIMIENTO` existe para guardar datos y configuración. Las demás tablas no llevan clave de establecimiento, porque el sistema no es multi-empresa en la v1.0.
@@ -38,6 +38,7 @@ erDiagram
     ANIMAL ||--|{ CARAVANA : tiene
     ANIMAL ||--o{ PESADA : tiene
     ANIMAL ||--o{ CAMBIO_CATEGORIA : tiene
+    JORNADA |o--o{ CAMBIO_CATEGORIA : "yerra"
     CATEGORIA ||--o{ CAMBIO_CATEGORIA : "anterior / nueva"
 
     ANIMAL |o--o{ EVENTO_SANITARIO : recibe
@@ -51,7 +52,6 @@ erDiagram
     CATEGORIA ||--o{ PLAN_ITEM_CATEGORIA : "incluida en"
 
     ANIMAL ||--o{ EVENTO_REPRODUCTIVO : "tiene (hembra)"
-    ANIMAL |o--o{ EVENTO_REPRODUCTIVO : "destetado en"
     ANIMAL |o--o{ EVENTO_REPRODUCTIVO : "toro del servicio individual"
     TEMPORADA_SERVICIO ||--o{ EVENTO_REPRODUCTIVO : agrupa
     TEMPORADA_SERVICIO ||--o{ TEMPORADA_TORO : tiene
@@ -86,7 +86,6 @@ erDiagram
         string cuig
         string localidad
         string dias_avisos
-        int edad_destete_dias
         int sin_identificar
     }
     USUARIO {
@@ -131,6 +130,7 @@ erDiagram
         uuid categoria_id FK
         string pelaje
         string origen
+        string forma_alta
         string tipo_nacimiento
         string toro_inseminacion
         string establecimiento_inseminacion
@@ -142,6 +142,7 @@ erDiagram
         string estado
         date fecha_baja
         string motivo_baja
+        date caravana_perdida_desde
         string causa_muerte
         string observaciones
     }
@@ -167,6 +168,7 @@ erDiagram
         uuid categoria_nueva_id FK
         date fecha
         bool automatico
+        uuid jornada_id FK
     }
     PRODUCTO_SANITARIO {
         uuid id PK
@@ -276,8 +278,6 @@ erDiagram
         string sexo_cria2
         string pelaje_cria2
         string estado_cria2
-        uuid cria_id FK
-        decimal peso_destete
         string observaciones
         bool anulado
         string motivo_anulacion
@@ -288,8 +288,8 @@ erDiagram
         string comprador
         int cantidad
         decimal kilos_totales
-        decimal desbaste_pct
         decimal precio_kg
+        decimal tipo_cambio
         decimal comision_pct
         decimal gastos
         decimal total
@@ -341,6 +341,7 @@ erDiagram
         uuid animal_id FK
         uuid evento_sanitario_id FK
         uuid jornada_id FK
+        int cabezas_contadas
         string observacion
         uuid usuario_id FK
         bool anulado
@@ -367,6 +368,7 @@ erDiagram
         string tipo
         string descripcion
         int sin_identificar
+        int vaquillonas
         uuid usuario_id FK
         datetime creada
     }
@@ -390,34 +392,39 @@ erDiagram
 |---|---|---|
 | `USUARIO.rol` | `ADMINISTRADOR`, `PEON`, `CONSULTA` | Ver [roles y permisos](roles-y-permisos.md) |
 | `ANIMAL.sexo` | `M`, `H` | Se toma de `CATEGORIA.sexo`; solo se elige en el alta de un ternero (RN-006) |
+| `ANIMAL.forma_alta` | `INDIVIDUAL`, `CARGA_RAPIDA`, `IMPORTACION` | Cómo se dio de alta. `CARGA_RAPIDA` (RF-054, RN-038): ternero o ternera del campo, solo con caravana `ELECTRONICA`, con la raza elegida para su rango (por defecto, la del establecimiento), `tipo_nacimiento` = `SERVICIO_NATURAL`, `tipo_edad` = `DIENTES` con `LECHE_TERNERO` y `pelaje` vacío hasta que se complete |
 | `ANIMAL.origen` | `NACIDO`, `COMPRADO`, `OTRO` | `NACIDO` ("del campo") resta 1 a `ESTABLECIMIENTO.sin_identificar` al darlo de alta (RN-034); `COMPRADO` no |
 | `ANIMAL.tipo_nacimiento` | `SERVICIO_NATURAL` (por defecto), `INSEMINACION`; obligatorio | Con `SERVICIO_NATURAL`, `padre_id` es opcional (un toro del campo, si se sabe). Con `INSEMINACION`, `toro_inseminacion`, `establecimiento_inseminacion` y `observacion_inseminacion` (texto) son opcionales y `padre_id` queda vacío. No hay entidades de inseminación ni de pajuelas |
 | `ANIMAL.estado` | `ACTIVO`, `BAJA`, `ANULADO` | `ANULADO`: alta anulada por error (RN-037); no cuenta en stock ni reportes, sus caravanas se cierran y quedan libres. Deshacer una baja la vuelve a `ACTIVO`, limpia los datos de baja (quedan en `AUDITORIA`) y reabre las caravanas |
-| `ANIMAL.motivo_baja` | `VENTA`, `MUERTE`, `TRASLADO`, `CARAVANA_PERDIDA`, `OTRO` | `causa_muerte` solo si es `MUERTE`. `TRASLADO` es el pase a otro campo del productor. `CARAVANA_PERDIDA` no saca al animal del stock: suma 1 a `ESTABLECIMIENTO.sin_identificar` (RN-021, RN-034) |
+| `ANIMAL.motivo_baja` | `VENTA`, `MUERTE`, `TRASLADO`, `OTRO` | `causa_muerte` solo si es `MUERTE`. `TRASLADO` es el pase a otro campo del productor. Perder la caravana no es una baja (ver `caravana_perdida_desde`) |
+| `ANIMAL.caravana_perdida_desde` | Fecha, opcional | Marca "Perdió la caravana". No es una baja: el animal sigue activo, cuenta entre los animales con caravana del conteo y no mueve `sin_identificar`. Se vuelve nulo al recaravanear (se cierra la `CARAVANA` de número vigente y se inserta la nueva) o con "La encontré". Queda en `AUDITORIA` (RN-021) |
 | `CARAVANA.tipo` | `VISUAL`, `ELECTRONICA` | `VISUAL` es la caravana de número de SENASA y `ELECTRONICA`, el chip. El usuario elige qué caravana tiene el animal: de número, electrónica o las dos (RN-013) |
 | `CARAVANA.numero` | Texto | `VISUAL`: formato `AA999A999`, en mayúsculas y sin espacios. Los 5 primeros caracteres son el código del establecimiento de origen. `ELECTRONICA`: 15 dígitos ⚠️ formato a validar. Único por tipo entre las caravanas vigentes (RN-001): índice único parcial sobre `(tipo, numero)` donde `hasta` es nulo. Se carga a mano (sin lector en la v1.0) |
-| `CARAVANA.desde`, `CARAVANA.hasta` | Fechas | `hasta` nulo = vigente. Todo `ANIMAL` tiene al menos una vigente y como mucho una de cada tipo. Un animal sin caravana no se registra: cuenta en `ESTABLECIMIENTO.sin_identificar` (RN-034). Al recaravanear se cierra la caravana de número vigente con la fecha y se inserta la nueva. La `ELECTRONICA` no se reemplaza: es única del animal. Corregir una caravana mal escrita actualiza `numero` sin cerrar nada y queda en `AUDITORIA` (RN-013). La baja cierra las vigentes con la fecha de baja y el reingreso las vuelve a abrir. Si un animal pierde la caravana y no conserva la otra, no se sabe cuál es: sus caravanas no cambian y sus casos se cargan sin identificar (RN-021) |
+| `CARAVANA.desde`, `CARAVANA.hasta` | Fechas | `hasta` nulo = vigente. Todo `ANIMAL` tiene al menos una vigente y como mucho una de cada tipo. Un animal sin caravana no se registra: cuenta en `ESTABLECIMIENTO.sin_identificar` (RN-034). Al recaravanear se cierra la caravana de número vigente con la fecha y se inserta la nueva. La `ELECTRONICA` no se reemplaza: es única del animal. Corregir una caravana mal escrita actualiza `numero` sin cerrar nada y queda en `AUDITORIA` (RN-013). La baja cierra las vigentes con la fecha de baja y el reingreso las vuelve a abrir. Si un animal pierde la caravana, su caravana sigue vigente hasta que se la cambia (RN-021) |
 | `ESTABLECIMIENTO.cuig` | `AA999` | CUIG: código del establecimiento ante SENASA (AB123), primera parte de la caravana de número de los animales nacidos en el campo. Se completa solo al cargar una caravana de número de un animal del campo. `CARAVANA.numero` guarda el número completo, así que cambiar este código no modifica las caravanas ya cargadas |
 | `PRODUCTO_SANITARIO.via_aplicacion` | `INYECTABLE`, `POUR_ON`, `BANO_ASPERSION`, `ORAL`, `OTRA` | |
 | `EVENTO_SANITARIO.objetivo` | `INTERNOS`, `MOSCA`, `PIOJO`, `SARNA`, `OTRO` | Solo en `DESPARASITACION` |
 | `PLAN_SANITARIO_ITEM.aplicaciones_minimas` | Entero ≥ 1 | Aplicaciones que hay que completar en la ventana (RN-022) |
 | `ANIMAL.madre_id` | Opcional | Solo si el productor conoce la madre al dar de alta al animal (RF-013). Se puede corregir (RN-025) |
-| `ESTABLECIMIENTO.sin_identificar` | Entero ≥ 0 | Animales sin caravana, sin categoría (RN-034). Lo corrige el administrador (RF-052) y cambia solo con la parición, la compra, las altas del campo, las bajas por caravana perdida y las muertes sin identificar. Nunca negativo |
-| `MOVIMIENTO_SIN_IDENTIFICAR.motivo` | `PARICION`, `COMPRA`, `ALTA`, `MUERTE`, `CARAVANA_PERDIDA`, `CORRECCION` | `cambio` es +n o −n y `cantidad_resultante`, el número después del cambio (si quedaría negativo, se guarda 0). `CORRECCION` requiere `observacion` y queda en `AUDITORIA`. Con el historial se calcula el stock a una fecha. Al anular el registro de origen, el movimiento queda `anulado` y se revierte |
-| `JORNADA.sin_identificar` | Entero ≥ 0, opcional | En `VACUNACION` y `DESPARASITACION`, animales sin identificar que además recibieron el producto (no más que `ESTABLECIMIENTO.sin_identificar`). En `CASTRACION`, terneros castrados. No crean eventos por animal ni se heredan al dar de alta (RN-023, RN-034) |
+| `ESTABLECIMIENTO.sin_identificar` | Entero ≥ 0 | Animales sin caravana, sin categoría (RN-034). Sale del último conteo del administrador (cabezas contadas − animales con caravana activos, RF-052) y cambia solo con la parición, la compra, las altas del campo, las bajas por caravana perdida y las muertes sin identificar. Nunca negativo |
+| `MOVIMIENTO_SIN_IDENTIFICAR.motivo` | `PARICION`, `COMPRA`, `ALTA`, `MUERTE`, `CONTEO` | `cambio` es +n o −n y `cantidad_resultante`, el número después del cambio (si quedaría negativo, se guarda 0). `CONTEO` guarda `cabezas_contadas` (no menor que los animales con caravana activos), su `cambio` es la diferencia con lo esperado y queda en `AUDITORIA`; si es menor que lo esperado, `observacion` es obligatoria. Un movimiento de `PARICION`, `COMPRA` o `MUERTE` con `fecha` igual o anterior al último `CONTEO` se guarda con `cambio` 0 (ese conteo ya lo incluía); un `ALTA` con esa fecha recalcula el `CONTEO` (cabezas contadas − con caravana a esa fecha). Con el historial se calcula el stock a una fecha. Al anular el registro de origen, el movimiento queda `anulado` y se revierte |
+| `JORNADA.sin_identificar` | Entero ≥ 0, opcional | En `VACUNACION` y `DESPARASITACION`, animales sin identificar que además recibieron el producto (no más que `ESTABLECIMIENTO.sin_identificar`). En `YERRA` (castración), terneros castrados sin caravana; los que tienen caravana se registran como `CAMBIO_CATEGORIA` a ternero capado con `jornada_id`. No crean eventos por animal ni se heredan al dar de alta (RN-023, RN-034) |
+| `JORNADA.vaquillonas` | Entero ≥ 0, solo en `YERRA` | Cantidad de vaquillonas que hay, como dato de la yerra. No crea animales ni mueve el stock. ⚠️ Supuesto — a validar con el productor: qué cuenta como vaquillonas en la yerra (decisión del alumno, 2026-12-12). |
 | `COMPRA.terneros_al_pie` | Entero ≥ 0 | Terneros sin caravana que vinieron con las vacas: suman a `sin_identificar` (RF-043) |
 | `PLAN_SANITARIO_ITEM.mes_desde`, `mes_hasta` | 1 a 12 | Ventana de aplicación. Si `mes_hasta` < `mes_desde`, cruza el año (por ejemplo, 12 a 1) |
 | `PLAN_SANITARIO_ITEM.sexo` | `M`, `H` o vacío | Vacío significa ambos sexos |
 | `ANIMAL.tipo_edad` | `FECHA`, `APROXIMADA`, `DIENTES`; obligatorio | Cómo se cargó la edad (RN-035). Con `APROXIMADA`, `fecha_nacimiento` = alta − edad cargada; con `DIENTES`, alta − la edad más alta del estado. En los dos casos es estimada y se muestra como tal. La edad no se guarda: se calcula desde `fecha_nacimiento` (obligatoria, real o estimada), así que avanza sola. `raza_id` y `pelaje` también son obligatorios |
 | `ANIMAL.denticion` | `LECHE_TERNERO`, `LECHE`, `DOS_DIENTES`, `CUATRO_DIENTES`, `SEIS_DIENTES`, `BOCA_LLENA`, `RASAMIENTO_PINZAS`, `RASAMIENTO_1_MEDIANOS`, `RASAMIENTO_2_MEDIANOS`, `RASAMIENTO_EXTREMOS`, `SIN_DIENTES` | Solo con `tipo_edad = DIENTES`: el estado de la boca que se vio en el alta. No cambia; el estado actual no se guarda: se calcula con la edad de hoy (RN-035) |
-| `CATEGORIA.edad_min_meses`, `edad_max_meses` | Enteros, opcionales (vacío = sin límite) | Rango de edad de la categoría (RN-036). Valores iniciales: Ternero 0–12, Vaquillona 6–36, Vaca 24–, Novillito 0–24, Novillo 25–, Torito 12–24, Toro 24–. Los dientes que se ofrecen al cargar salen de este rango |
-| `CAMBIO_CATEGORIA.automatico` | Booleano | `true` cuando lo hizo el sistema, como el paso de ternero a vaquillona o torito a los 12 meses o de novillito a novillo y de torito a toro a los 24 (RN-036) |
-| `CATEGORIA.sexo` | `M`, `H`, `AMBOS` | Valores iniciales: Ternero (`AMBOS`: el sexo del animal dice si es ternero o ternera), Vaquillona, Vaca, Novillito, Novillo, Torito, Toro |
+| `CATEGORIA.edad_min_meses`, `edad_max_meses` | Enteros, opcionales (vacío = sin límite) | Rango de edad de la categoría (RN-036). Valores iniciales: Ternero 0–12, Ternero capado 0–12, Vaquillona 6–36, Vaca 24–, Novillito 12–24, Novillo 25–, Torito 12–24, Toro 24–. Los dientes que se ofrecen al cargar salen de este rango |
+| `CAMBIO_CATEGORIA.automatico` | Booleano | `true` cuando lo hizo el sistema, como el paso de ternero a vaquillona o torito y de ternero capado a novillito a los 12 meses o de novillito a novillo y de torito a toro a los 24 (RN-036) |
+| `CAMBIO_CATEGORIA.jornada_id` | FK, opcional | La jornada de yerra (castración) que pasó al ternero macho con caravana a ternero capado (RN-006). Al sacar ese animal de la yerra (al corregirla) o al anularla, el cambio se anula y vuelve a ternero; al agregar uno al corregirla, se crea su cambio a ternero capado. Queda en `AUDITORIA` |
+| `CATEGORIA.sexo` | `M`, `H`, `AMBOS` | Valores iniciales: Ternero (`AMBOS`: el sexo del animal dice si es ternero o ternera), Ternero capado (`M`), Vaquillona, Vaca, Novillito, Novillo, Torito, Toro |
 | `PRODUCTO_SANITARIO.tipo` | `VACUNA`, `ANTIPARASITARIO`, `ANTIBIOTICO`, `VITAMINA`, `ANALISIS`, `OTRO` | |
 | `EVENTO_SANITARIO.tipo` | `VACUNACION`, `TRATAMIENTO`, `DESPARASITACION`, `ENFERMEDAD`, `ANALISIS` | `ANALISIS` usa `producto_id` (raspaje, sangrado) y `resultado_analisis`. `ENFERMEDAD` usa `enfermedad_id`, `causa_probable` y `evolucion`, sin producto. `TRATAMIENTO` usa `caso_id`, `producto_id`, `dosis`, `duracion_dias` y `fin_retiro` |
 | `EVENTO_SANITARIO.resultado_analisis` | `NEGATIVO`, `POSITIVO`, `SOSPECHOSO` | Solo en `ANALISIS`. `POSITIVO` genera alerta |
 | `PLAN_SANITARIO_ITEM.cada_anios` | 1 o 2 | 2 = año por medio (sangrado) |
-| `VENTA.total` | Decimal | Bruto: `kilos_totales` × (1 − `desbaste_pct`) × `precio_kg`. `neto` = total − comisión − `gastos`. Peso promedio = kilos netos ÷ `cantidad` (RN-020) |
+| `VENTA.total` | Decimal | Bruto en pesos: `kilos_totales` × `precio_kg`. `neto` = total − comisión − `gastos`. Peso promedio = `kilos_totales` ÷ `cantidad`. En dólares (calculados, no se guardan): precio por kilo = `precio_kg` ÷ `tipo_cambio`, total = `total` ÷ `tipo_cambio` (RN-020) |
+| `VENTA.tipo_cambio` | Decimal, opcional | Dólar del día: pesos por dólar que carga el productor en la venta si quiere. Sin él no hay importes en dólares (RN-020) |
 | `COBRO_CUOTA.cobrada` | Booleano | La venta está cobrada cuando todas sus cuotas lo están (RN-026) |
 | `ANIMAL.apartado` | `VENTA`, `DESCARTE` o vacío | Animales apartados (RF-045) |
 | `SUPLEMENTACION.tipo` | `ROLLO`, `SILO`, `PARCELA`, `OTRO` | `ROLLO` y `SILO` descuentan de `RESERVA` (RF-046) |
@@ -443,13 +450,12 @@ erDiagram
 | `EVENTO_SANITARIO.evolucion` en un caso sin identificar | `MUERTO` | Resta 1 a `sin_identificar` con un `MOVIMIENTO_SIN_IDENTIFICAR` de motivo `MUERTE`; al anular el caso se revierte (RN-028) |
 | `RECORDATORIO.animal_id` | Opcional | Nulo en un caso sin identificar; entonces `evento_sanitario_id` es obligatorio y el aviso muestra sus datos |
 | `ENFERMEDAD.nombre` | Texto | Valores iniciales: Diarrea, Neumonía, Ombligo, Otra |
-| `EVENTO_REPRODUCTIVO.tipo` | `CELO`, `SERVICIO`, `TACTO`, `PARICION`, `ABORTO`, `DESTETE` | Los atributos usados dependen del tipo (ver abajo) |
+| `EVENTO_REPRODUCTIVO.tipo` | `CELO`, `SERVICIO`, `TACTO`, `PARICION`, `ABORTO` | Los atributos usados dependen del tipo (ver abajo) |
 | `EVENTO_REPRODUCTIVO.resultado_tacto` | `PRENADA`, `VACIA` | |
 | `EVENTO_REPRODUCTIVO.tipo_parto` | `NORMAL`, `ASISTIDO`, `CESAREA` | |
 | `EVENTO_REPRODUCTIVO.estado_cria`, `estado_cria2` | `VIVA`, `MUERTA` | Solo en `PARICION`; los de la segunda cría, si son mellizos. Cada `VIVA` suma 1 a `sin_identificar` (RN-005, RN-034); no se crea ningún animal. `MUERTA` cuenta en la mortalidad de terneros (RN-016). `sexo_cria` y `pelaje_cria` sirven para el conteo de la parición |
-| `EVENTO_REPRODUCTIVO.cria_id` | FK, solo en `DESTETE` | El animal destetado, siempre con caravana (RN-018). `hembra_id` queda vacío si no se conoce la madre |
 | `JORNADA.fecha` | Fecha | El día de trabajo. Todos los eventos de la jornada la toman; lo hecho otro día va en otra jornada (RN-023) |
-| `JORNADA.tipo` | `VACUNACION`, `DESPARASITACION`, `TACTO`, `SERVICIO`, `PESADA`, `DESTETE`, `VENTA`, `ENFERMEDAD`, `ANALISIS`, `COMPRA`, `CASTRACION`, `ALIMENTACION` | |
+| `JORNADA.tipo` | `VACUNACION`, `DESPARASITACION`, `TACTO`, `SERVICIO`, `PESADA`, `VENTA`, `VENTA_TERNEROS`, `ENFERMEDAD`, `ANALISIS`, `COMPRA`, `YERRA`, `ALIMENTACION` | |
 
 ### Atributos usados por cada tipo de evento reproductivo
 
@@ -460,7 +466,6 @@ erDiagram
 | `TACTO` | fecha, resultado_tacto, meses_gestacion (opcional), fecha_probable_parto (solo si hay meses de gestación; si no, se usa el período de parición de la temporada, RN-008) |
 | `PARICION` | fecha, tipo_parto, sexo_cria, pelaje_cria, estado_cria y, si son mellizos, sexo_cria2, pelaje_cria2, estado_cria2 |
 | `ABORTO` | fecha, observaciones |
-| `DESTETE` | fecha, cria_id (el ternero destetado, con caravana), peso_destete |
 
 > **Alternativa a evaluar en la etapa 2:** dividir `EVENTO_REPRODUCTIVO` en una tabla por tipo (herencia tabla-por-tipo) si los campos nulos complican las validaciones. Se decide al implementar el esquema en Prisma, el ORM elegido.
 
@@ -514,3 +519,18 @@ erDiagram
 | 0.44 | 2026-12-09 | Francisco Garcia Martinez | `CARAVANA`: la electrónica no se reemplaza, solo se corrige (RN-013) |
 | 0.45 | 2026-12-09 | Francisco Garcia Martinez | `ANIMAL.estado` con `ANULADO` (anular el alta) y deshacer una baja (RN-037) |
 | 0.46 | 2026-12-09 | Francisco Garcia Martinez | `fecha_nacimiento`, `tipo_edad`, `raza_id`, `pelaje` y `tipo_nacimiento` obligatorios; `MONTA` pasa a `SERVICIO_NATURAL` |
+| 0.47 | 2026-12-10 | Francisco Garcia Martinez | `MOVIMIENTO_SIN_IDENTIFICAR`: `CORRECCION` pasa a `CONTEO`, con `cabezas_contadas` (RN-034) |
+| 0.48 | 2026-12-11 | Francisco Garcia Martinez | `MOVIMIENTO_SIN_IDENTIFICAR`: cambio 0 para eventos con fecha igual o anterior al último conteo; `observacion` obligatoria en un `CONTEO` menor que lo esperado (RN-034) |
+| 0.49 | 2026-12-11 | Francisco Garcia Martinez | El destete deja de ser un evento por animal: se quitan `DESTETE` de `EVENTO_REPRODUCTIVO`, `cria_id` y `peso_destete`; nuevo `JORNADA.cantidad` (terneros destetados, RN-018) |
+| 0.50 | 2026-12-11 | Francisco Garcia Martinez | `CAMBIO_CATEGORIA.jornada_id`: la castración de terneros con caravana los pasa a novillito ligado a la jornada (RN-006) |
+| 0.51 | 2026-12-12 | Francisco Garcia Martinez | Nuevo `ANIMAL.caravana_perdida_desde`; se quita `CARAVANA_PERDIDA` de `motivo_baja` y de `MOVIMIENTO_SIN_IDENTIFICAR.motivo` (RN-021) |
+| 0.52 | 2026-12-12 | Francisco Garcia Martinez | `JORNADA.tipo`: `CASTRACION` pasa a `YERRA`; nuevo `JORNADA.vaquillonas` |
+| 0.53 | 2026-12-12 | Francisco Garcia Martinez | `CAMBIO_CATEGORIA.jornada_id`: al corregir la yerra se agregan o se sacan terneros con caravana |
+| 0.54 | 2026-12-12 | Francisco Garcia Martinez | Nueva categoría Ternero capado (0–12 meses, `M`); Novillito de 12 a 24; la yerra crea el `CAMBIO_CATEGORIA` a ternero capado |
+| 0.55 | 2026-12-12 | Francisco Garcia Martinez | Se quita el destete: sin `DESTETE` en `JORNADA.tipo`, sin `JORNADA.cantidad` ni `edad_destete_dias` |
+| 0.56 | 2026-12-14 | Francisco Garcia Martinez | `ANIMAL.forma_alta` (individual, carga rápida o importación): la carga rápida de terneros deja el pelaje vacío (RF-054, RN-038) |
+| 0.57 | 2026-12-14 | Francisco Garcia Martinez | `JORNADA.tipo`: `VENTA_TERNEROS` (venta por rango, RN-038); `VENTA` queda para la venta general |
+| 0.58 | 2026-12-14 | Francisco Garcia Martinez | `ANIMAL.forma_alta`: la carga rápida de terneros da de alta solo la caravana electrónica (RN-038) |
+| 0.59 | 2026-12-14 | Francisco Garcia Martinez | `VENTA`: sin `desbaste_pct`; nuevo `tipo_cambio` (dólar del día) y los importes en dólares calculados (RN-020) |
+| 0.60 | 2026-12-14 | Francisco Garcia Martinez | `ANIMAL.forma_alta`: en la carga rápida, la raza se elige por rango (RN-038) |
+| 0.61 | 2026-12-14 | Francisco Garcia Martinez | `VENTA.tipo_cambio` opcional (RN-020) |

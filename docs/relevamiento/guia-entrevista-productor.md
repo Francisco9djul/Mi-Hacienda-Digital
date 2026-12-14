@@ -113,7 +113,7 @@ Orden sugerido para lo que falta (unas 4 preguntas, sobre todo mostrar los mocku
 60. ✅ Cuando compra vacas, ¿anota el precio de compra? *(hoy no se registra: solo las ventas, RF-041)*
 61. ✅ ¿Anota la serie y el vencimiento del antiparasitario, como en las vacunas? *(RF-017; consultada por mensaje el 2026-11-28)*
 62. ✅ ¿Te serviría ver cuántos días de retiro le quedan a cada animal después de un tratamiento, una desparasitación o una vacuna, y que te avise si lo querés vender antes de que termine? *(RN-009; consultada por mensaje el 2026-11-29)*
-63. ⏳ Si en el sistema llevás un **solo número de animales sin caravana** (que sube con cada parto y baja cada vez que das de alta a un animal caravaneado), ¿te sirve? ¿Sabés siempre cuántas cabezas tenés en total para corregirlo? *(valida RN-034 y RF-052, decisión del alumno del 2026-12-08)*
+63. ⏳ Si en el sistema llevás un **solo número de animales sin caravana** (que sube con cada parto y baja cada vez que das de alta a un animal caravaneado), ¿te sirve? ¿Sabés siempre cuántas cabezas tenés en total para corregirlo? Cuando contás, ¿contás todas las cabezas o solo los que no tienen caravana? ¿Cuántos terneros sin caravana tenés en la temporada: los caravaneás al destete o antes? ¿Vendés o llevás a otro campo vacas con el ternero al pie? ¿Tenés hacienda ajena en el campo (pastaje o capitalización)? *(valida RN-034 y RF-052, decisión del alumno del 2026-12-08; dudas sumadas el 2026-12-11)*
 64. ⏳ Cuando le ponés a un animal la caravana de número y el chip juntos (el binomio), ¿tienen el mismo número o son distintos? ¿El chip trae impresos sus 15 números? *(valida RN-013 y el formato electrónico; decisión del alumno del 2026-12-08)*
 65. ⏳ ¿Están bien estas edades para cada categoría? Ternero hasta 12 meses (con el diente de leche se le estima 1 año); vaquillona de 6 meses a 3 años; vaca desde los 2 años; novillito hasta 24 meses; novillo de más de 24 meses; torito de 12 a 24 meses; toro desde los 24 meses. ¿Está bien que a los 12 meses la ternera pase sola a vaquillona y el ternero sin castrar, a torito? *(valida RN-006 y RN-036)*
 
@@ -339,3 +339,4 @@ Pendiente para el próximo encuentro: preguntas 41 a 44 (mockups; de la 43 ya op
 | 0.34 | 2026-12-09 | Francisco Garcia Martinez | Pregunta 65: torito y toro |
 | 0.35 | 2026-12-09 | Francisco Garcia Martinez | Pregunta 65: paso automático a vaquillona o torito a los 12 meses |
 | 0.36 | 2026-12-09 | Francisco Garcia Martinez | Pregunta 65: toro desde los 24 meses |
+| 0.37 | 2026-12-11 | Francisco Garcia Martinez | Pregunta 63: qué cuenta el productor, cuántos terneros sin caravana tiene, venta o traslado con ternero al pie y hacienda ajena |

@@ -5,6 +5,9 @@
    pantalla, pensado para PC primero y adaptable a celular (RNF-002).
    ========================================================================== */
 
+/* Tipografía de los títulos de cada módulo (con internet; sin conexión usa Georgia) */
+@import url("https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&display=swap");
+
 :root {
   --verde: #2e6b3f;
   --verde-osc: #1f4d2c;
@@ -158,6 +161,10 @@ small, .chico { font-size: .88rem; color: var(--gris); }
   display: flex; align-items: flex-start; justify-content: space-between;
   gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
 }
+.encabezado h1 {
+  font-family: "Bitter", Georgia, "Times New Roman", serif;
+  font-size: 2.1rem; font-weight: 800; letter-spacing: -.01em; color: var(--verde-osc);
+}
 .encabezado p { color: var(--gris); margin: 0; }
 .acciones { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
 .volver {
@@ -178,6 +185,10 @@ small, .chico { font-size: .88rem; color: var(--gris); }
 .btn:hover { border-color: #b9b3a3; background: #faf9f5; }
 .btn-primario { background: var(--verde); border-color: var(--verde); color: #fff; font-size: 1.05rem; }
 .btn-primario:hover { background: var(--verde-osc); border-color: var(--verde-osc); }
+.btn-azul { background: var(--azul); border-color: var(--azul); color: #fff; font-size: 1.05rem; }
+.btn-azul:hover { background: #134478; border-color: #134478; }
+.btn-rojo { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn-rojo:hover { background: #8c1d17; border-color: #8c1d17; color: #fff; }
 .btn-grande { font-size: 1.1rem; padding: .85rem 1.6rem; min-height: 54px; }
 .btn-peligro { color: var(--rojo); border-color: #e7b9b5; }
 .btn-peligro:hover { background: var(--rojo-claro); border-color: var(--rojo); }
@@ -288,6 +299,18 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .badge.info { background: var(--azul-claro); color: var(--azul); }
 .badge.tierra { background: var(--tierra-claro); color: var(--tierra); }
 
+/* ---------- Color de cada tipo de jornada ---------- */
+.j-vacunar      { --j: #1b5a9e; --j-claro: #e3eefa; }
+.j-desparasitar { --j: #556b10; --j-claro: #eef3da; }
+.j-enfermos     { --j: #b3261e; --j-claro: #fbe7e5; }
+.j-tacto        { --j: #6a3d9a; --j-claro: #efe7f7; }
+.j-servicio     { --j: #0f6b6b; --j-claro: #dcf1ef; }
+.j-yerra        { --j: #a8470c; --j-claro: #fde8d8; }
+.j-venta        { --j: #8a5a2b; --j-claro: #f3e8da; }
+.badge.jornada { background: var(--j-claro); color: var(--j); }
+.punto-j { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--j); margin-right: .35rem; vertical-align: middle; }
+.titulo-j { color: var(--j); }
+
 /* ---------- Mensajes ---------- */
 .aviso {
   display: flex; gap: .85rem; align-items: flex-start;
@@ -323,7 +346,8 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .campo > label, .campo > .label { font-weight: 700; font-size: 1rem; }
 .campo .req { color: var(--rojo); }
 .campo .ayuda { font-size: .88rem; color: var(--gris); }
-.campo .error-txt { font-size: .9rem; color: var(--rojo); font-weight: 600; }
+.campo .error-txt, .error-txt { font-size: .9rem; color: var(--rojo); font-weight: 600; }
+.tabla .error-txt, .lista-errores .error-txt { display: block; }
 .input, select.input, textarea.input {
   font: inherit; font-size: 1.05rem;
   padding: .65rem .85rem; min-height: 48px;
@@ -360,6 +384,14 @@ textarea.input { min-height: 96px; resize: vertical; }
   padding: 1rem 1.2rem; margin-bottom: 1.25rem;
 }
 .filtros .campo { min-width: 160px; }
+.filtros .campo.angosto { min-width: 115px; }
+/* Filtros del listado de animales: todos en una fila */
+.filtros-animales { gap: .6rem; }
+.filtros-animales .campo { flex: 1 1 0; min-width: 115px; }
+.filtros-animales .campo.ancho { flex-grow: 2; min-width: 170px; }
+.filtros-animales .campo.angosto { min-width: 95px; }
+.filtros-animales .input { width: 100%; padding-left: .6rem; padding-right: .6rem; }
+.filtros-animales .btn { flex: none; }
 .filtros .campo label { font-size: .88rem; }
 .filtros .input { min-height: 44px; padding: .5rem .75rem; font-size: 1rem; }
 
@@ -376,6 +408,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 }
 .tabs button:hover, .tabs a:hover { color: var(--texto); }
 .tabs .activo { color: var(--verde-osc); border-bottom-color: var(--verde); }
+/* Muchas pestañas (por ejemplo, los tipos de jornada): más angostas y en varias filas si no entran */
+.tabs.compactas { flex-wrap: wrap; overflow-x: visible; }
+.tabs.compactas button, .tabs.compactas a { padding: .65rem .7rem; font-size: .95rem; }
 .tab-panel { display: none; }
 .tab-panel.activo { display: block; }
 
@@ -413,6 +448,15 @@ textarea.input { min-height: 96px; resize: vertical; }
 
 /* ---------- Ficha del animal ---------- */
 .ficha-cab { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.ficha-cab.apilada { flex-direction: column; align-items: flex-start; gap: .6rem; }
+.ficha-etiquetas { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 0; }
+/* Siempre primero la categoría; después la caravana de número (amarilla) y, si tiene chip, la electrónica (azul). Sin caravana de número, solo la azul. */
+.categoria-grande {
+  background: var(--verde-osc); color: #fff; border-radius: 14px;
+  padding: .7rem 1.2rem; font-weight: 800; font-size: 2rem; line-height: 1;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12);
+}
+.caravana-grande.electronica { background: var(--azul); color: #fff; }
 .caravana-grande {
   background: #f2c14e; color: #3b2a00; border-radius: 14px 14px 14px 30px;
   padding: .7rem 1.2rem; font-family: Consolas, monospace; font-weight: 800; font-size: 2rem; line-height: 1;
@@ -599,13 +643,14 @@ textarea.input { min-height: 96px; resize: vertical; }
 @media (max-width: 640px) {
   html { font-size: 16px; }
   h1 { font-size: 1.4rem; }
+  .encabezado h1 { font-size: 1.7rem; }
   .g-4 { grid-template-columns: 1fr 1fr; }
   .tipos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .buscador { padding: .4rem .75rem; }
   .barra-der .campana { width: 40px; height: 40px; }
   .encabezado .acciones { width: 100%; }
   .encabezado .acciones .btn-primario { flex: 1; }
-  .filtros .campo { min-width: calc(50% - .5rem); flex: 1; }
+  .filtros .campo, .filtros .campo.angosto, .filtros-animales .campo.ancho, .filtros-animales .campo.angosto { min-width: calc(50% - .5rem); flex: 1; }
   .barras-h .fila { grid-template-columns: 90px 1fr 46px; }
   .grafico-v { gap: .75rem; padding: 0 .25rem; }
   .etiquetas-v { gap: .75rem; padding: .5rem .25rem 0; font-size: .8rem; }
@@ -631,3 +676,13 @@ textarea.input { min-height: 96px; resize: vertical; }
 .grilla > .card + .card { margin-top: 0; }
 .barra .usuario { padding: .25rem .9rem .25rem .25rem; min-height: auto; border-width: 1px; }
 .marca-texto small { white-space: nowrap; }
+
+/* Observación del animal en el listado: se ve el principio y se corta con "…"; el texto completo, al pasar el mouse */
+.tabla td.obs-corta { max-width: 16rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--gris); }
+@media (max-width: 760px) { .tabla td.obs-corta { max-width: none; } }
+
+/* Búsqueda por señas en el listado de animales: ocupa toda la fila de filtros y resalta lo encontrado */
+.filtros-animales .campo.fila-entera { flex: 1 1 100%; min-width: 100%; }
+.tabla td.obs-corta mark { background: var(--amarillo-claro); color: var(--texto); padding: 0 .1em; border-radius: 3px; }
+/* Mientras se busca por señas, la observación se ve entera para que se vea lo encontrado */
+.tabla.buscando td.obs-corta { white-space: normal; max-width: 24rem; }

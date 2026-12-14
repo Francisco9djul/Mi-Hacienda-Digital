@@ -13,20 +13,20 @@ El recorrido de todas las pantallas está descripto en `flujos-mockups.pdf`, que
 | P01 | Inicio de sesión | [login.html](mockups/login.html) | RF-001 |
 | P01b | Recuperar contraseña | [recuperar.html](mockups/recuperar.html) | RF-002 |
 | P02 | Tablero de inicio (con los animales sin identificar) | [inicio.html](mockups/inicio.html) | RF-034, RF-019, RF-027, RF-052 |
-| P03 | Listado de animales | [animales.html](mockups/animales.html) | RF-008, RF-033 |
-| P04 | Ficha del animal (con modales de caravana electrónica, baja, anulación, pesada, enfermedad y categoría) | [animal-ficha.html](mockups/animal-ficha.html) | RF-007, RF-009, RF-010, RF-012, RF-013, RF-038, RF-049 |
+| P03 | Listado de animales (con la pestaña Sin identificar: total de cabezas, conteo e historial) | [animales.html](mockups/animales.html) | RF-008, RF-033, RF-052 |
+| P04 | Ficha del animal (datos solo de lectura; modales de baja (con el motivo "Se cargó por error", que anula el alta), anulación, pesada, enfermedad y categoría) | [animal-ficha.html](mockups/animal-ficha.html) | RF-007, RF-009, RF-010, RF-012, RF-013, RF-038, RF-049 |
 | P05 | Nuevo animal (se elige caravana de número, electrónica o las dos; en la de número solo el número del animal; de a uno, resta de los sin identificar, aviso de reingreso) | [animal-nuevo.html](mockups/animal-nuevo.html) | RF-005, RF-006, RF-042, RN-013, RN-034 |
-| P05b | Editar animal (corrige datos mal cargados; la caravana, el origen y la madre se cambian desde la ficha) | [animal-editar.html](mockups/animal-editar.html) | RF-006 |
-| P06 | Nueva jornada (asistente de 3 pasos, 12 tipos: vacunar, enfermos, desparasitar, análisis, tacto, servicio, castración, destete, venta, compra, pesar, alimentación) | [jornada-nueva.html](mockups/jornada-nueva.html) | RF-015, RF-016, RF-017, RF-022, RF-023, RF-026, RF-038, RF-040, RF-041, RF-043, RF-046, RN-014, RN-018, RN-020, RN-021, RN-023, RN-026, RN-034 |
+| P05b | Editar animal (único lugar donde se modifican los datos: corrige lo mal cargado, cambia la caravana, agrega o corrige el chip y corrige la madre; el origen no se edita) | [animal-editar.html](mockups/animal-editar.html) | RF-006 |
+| P06 | Nueva jornada (asistente de 3 pasos, 11 tipos: vacunar, enfermos, desparasitar, análisis, tacto, servicio, yerra, venta, compra, pesar, alimentación) | [jornada-nueva.html](mockups/jornada-nueva.html) | RF-015, RF-016, RF-017, RF-022, RF-023, RF-038, RF-040, RF-041, RF-043, RF-046, RN-014, RN-018, RN-020, RN-021, RN-023, RN-026, RN-034 |
 | P07 | Registrar parto (una o dos crías, que suman a los sin identificar) | [paricion.html](mockups/paricion.html) | RF-024, RN-005, RN-016, RN-034 |
 | P08 | Reportes: stock, índices y conteo de parición, terneros (mortalidad y enfermedades), ventas, compras y cobros en cuotas, bajas, cobertura | [reportes.html](mockups/reportes.html) | RF-028 a RF-033, RF-039, RF-041, RF-043 |
 | P09 | Importar planilla | [importar.html](mockups/importar.html) | RF-014 |
 | P10 | Jornadas | [jornadas.html](mockups/jornadas.html) | RF-015, RF-020 |
-| P11 | Detalle de jornada | [jornada-detalle.html](mockups/jornada-detalle.html) | RF-020, RF-047, RF-049 |
+| P11 | Detalle de jornada (con "Sumar un animal que faltó") | [jornada-detalle.html](mockups/jornada-detalle.html) | RF-020, RF-047, RF-049 |
 | P12 | Pendientes (alertas) | [alertas.html](mockups/alertas.html) | RF-019, RF-027, RF-038, RF-047, RF-048 |
 | P13 | Sanidad (con animales enfermos y análisis) | [sanidad.html](mockups/sanidad.html) | RF-016, RF-017, RF-019, RF-020, RF-038, RF-040 |
 | P14 | Plan sanitario anual | [plan-sanitario.html](mockups/plan-sanitario.html) | RF-018 |
-| P15 | Reproducción (con los animales sin identificar y su historial) | [reproduccion.html](mockups/reproduccion.html) | RF-021 a RF-027, RF-052 |
+| P15 | Reproducción | [reproduccion.html](mockups/reproduccion.html) | RF-021 a RF-027 |
 | P16 | Catálogos | [catalogos.html](mockups/catalogos.html) | RF-035 |
 | P17 | Usuarios y auditoría | [usuarios.html](mockups/usuarios.html) | RF-003, RF-004, RF-050 |
 | P18 | Establecimiento y respaldo | [configuracion.html](mockups/configuracion.html) | RF-036, RF-037 |
@@ -336,3 +336,98 @@ Variante **tacto por lote**: el paso 2 muestra una tabla para cargar el resultad
 | 0.63 | 2026-12-09 | Francisco Garcia Martinez | P04: "Anular el alta" (solo si no tiene eventos vigentes, RN-037); P08 (bajas): "Deshacer" la baja con motivo (RN-037) |
 | 0.64 | 2026-12-09 | Francisco Garcia Martinez | P05, P05b y P06 (compra): edad, raza, pelaje y cómo nació obligatorios, y "servicio natural" en vez de "monta"; P04: "Nació por: Servicio natural"; P09: la planilla explica cada columna (obligatoria u opcional, valores y reglas) y los errores de ejemplo incluyen edad que no coincide con la categoría y datos obligatorios faltantes |
 | 0.65 | 2026-12-09 | Francisco Garcia Martinez | Estilos: el contenido de cada pantalla queda centrado; P09: la zona para subir el archivo y la explicación de las columnas van una debajo de la otra, a todo el ancho |
+| 0.66 | 2026-12-09 | Francisco Garcia Martinez | P04: los datos de la ficha son solo de lectura (se quitan Cambiar caravana, Agregar caravana electrónica y Corregir madre); P05b: esas tres acciones y sus modales pasan a Editar |
+| 0.67 | 2026-12-10 | Francisco Garcia Martinez | P04: sin botón "Anular el alta"; se anula desde Dar de baja con el motivo "Se cargó por error" (no cuenta como baja, RN-037) |
+| 0.68 | 2026-12-10 | Francisco Garcia Martinez | P04, Dar de baja: aviso con lo que implica cada motivo; el peso aparece solo en Venta y la causa solo en Muerte; observaciones en todos |
+| 0.69 | 2026-12-10 | Francisco Garcia Martinez | P04, Dar de baja: "Se cargó por error" anula también los eventos del animal (antes bloqueaba) |
+| 0.70 | 2026-12-10 | Francisco Garcia Martinez | P04: encabezado con etiquetas (primero la categoría, después la caravana de número en amarillo y la electrónica en azul; sin caravana de número, solo la azul); Datos con todos los datos (caravanas incluidas, categoría antes que sexo) y las observaciones |
+| 0.71 | 2026-12-10 | Francisco Garcia Martinez | P04: sin "Vacuna" en Registrar evento; P11: "Sumar un animal que faltó" (fecha propia, serie de la jornada u otra); P12: al resolver un faltante identificado se suma a la jornada (RN-027) |
+| 0.72 | 2026-12-10 | Francisco Garcia Martinez | P03: el buscador dice "Caravana de número o electrónica" y la lista muestra el chip debajo de la caravana |
+| 0.73 | 2026-12-10 | Francisco Garcia Martinez | P03: pestaña "Sin identificar" con total de cabezas, último conteo, historial y "Cargar un conteo" (calcula conteo − con caravana); sale de P15 (RN-034, RF-052) |
+| 0.74 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): si el conteo es menor que lo esperado, una ventana pregunta si contó bien y pide por qué hay menos (RN-034) |
+| 0.75 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): aviso en "Cargar un conteo" que explica cuándo contar (RN-034) |
+| 0.76 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): "Cargar un conteo" más ancho, campos uno debajo del otro (cabezas, fecha con la de hoy y observación) y cálculo de los sin identificar como una cuenta |
+| 0.77 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): la ventana "¿Las contaste bien?" muestra la misma cuenta de los sin identificar |
+| 0.78 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): aviso rojo del conteo menor que los animales con caravana como cuenta, con qué revisar |
+| 0.79 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): el conteo muestra en grande cuántos sin identificar suma o resta ("+2", "−3") |
+| 0.80 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): el aviso del conteo pide registrar antes partos, caravaneos, ventas, compras, traslados y muertes (RN-034) |
+| 0.81 | 2026-12-11 | Francisco Garcia Martinez | MVP (sin jornada de compra): P05 con origen "Comprado" pregunta si vino con un ternero al pie sin caravana, que suma 1 a los sin identificar; el aviso del conteo de P03 nombra los animales comprados (RN-034) |
+| 0.82 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): las tarjetas de total de cabezas, con caravana, sin identificar y último conteo pasan a la pestaña "Con caravana", arriba del listado; en "Sin identificar" queda la parición y el historial (RF-052) |
+| 0.83 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita la tarjeta de parición de la pestaña "Sin identificar" (es de Reproducción) |
+| 0.84 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): tarjetas de arriba del listado más chicas y sin descripción |
+| 0.85 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita del subtítulo la cantidad de animales con caravana y sin identificar (ya está en las tarjetas) |
+| 0.86 | 2026-12-11 | Francisco Garcia Martinez | Mockups y MVP: títulos de los módulos con la tipografía Bitter, más grandes (2.1rem; 1.7rem en el celular) |
+| 0.87 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): aviso de la pestaña "Sin identificar" más corto y simple |
+| 0.88 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): las tarjetas de total de cabezas, con caravana, sin identificar y último conteo también en la pestaña "Sin identificar" |
+| 0.89 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): el aviso de "Sin identificar" suma la compra con ternero al pie |
+| 0.90 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita la nota de debajo del historial de "Sin identificar" |
+| 0.91 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): "Cargar un conteo" pasa al encabezado, al lado de "Nuevo animal"; se quitan "Castrar" y "Dar de alta un animal" de la pestaña "Sin identificar" |
+| 0.92 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): botón "Cargar un conteo" en azul (nueva clase `btn-azul`) |
+| 0.93 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): se quita del aviso del conteo la frase sobre lo que queda sin cargar |
+| 0.94 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): filtros por raza y pelaje (RF-008) |
+| 0.95 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): filtros de pelaje y estado más angostos y botón "Limpiar" en rojo (nueva clase `btn-rojo`) |
+| 0.96 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): filtros del listado en una sola fila (caravana con etiqueta corta, sexo, pelaje y estado angostos) |
+| 0.97 | 2026-12-11 | Francisco Garcia Martinez | Mockups y MVP: hover del botón rojo (`btn-rojo`) en rojo oscuro |
+| 0.98 | 2026-12-11 | Francisco Garcia Martinez | P03 (mockups y MVP): los botones del encabezado cambian con la pestaña: "Importar planilla" y "Nuevo animal" en "Con caravana"; "Cargar un conteo" en "Sin identificar" (`data-solo-tab` en `app.js`) |
+| 0.99 | 2026-12-11 | Francisco Garcia Martinez | MVP: P05 ofrece el reingreso al escribir la caravana de un animal dado de baja por traslado (A120), con fecha y observación; P04 explica cómo registrarlo (RF-042, RN-019) |
+| 1.00 | 2026-12-11 | Francisco Garcia Martinez | MVP: se quitan el celo de la ficha (P04) y el servicio individual de Reproducción (P15) y de la jornada de servicio (P06); el texto de la castración dice que solo queda la cantidad |
+| 1.01 | 2026-12-11 | Francisco Garcia Martinez | MVP: la castración (P06) se guarda en un solo paso, con fecha, cantidad de terneros y observación, y queda en el historial de jornadas (P10) |
+| 1.02 | 2026-12-11 | Francisco Garcia Martinez | MVP: nuevo detalle de la jornada de castración (`jornada-castracion.html`, variante de P11): fecha, cantidad, total de la temporada, observación, corregir y anular; se abre desde el historial de jornadas |
+| 1.03 | 2026-12-11 | Francisco Garcia Martinez | MVP: Jornadas (P10) con una pestaña "Todas" ordenada por fecha y una por tipo, cada una con sus columnas (vacuna y series, preñadas y vacías, terneros castrados, kilos y promedio de venta…); se quita el filtro "Tipo"; nueva clase `tabs compactas` |
+| 1.04 | 2026-12-11 | Francisco Garcia Martinez | MVP: pestañas de Jornadas (P10) sin emoji ni cantidad; el total de jornadas va arriba de cada tabla |
+| 1.05 | 2026-12-11 | Francisco Garcia Martinez | MVP: el detalle de la castración muestra solo los datos, con el formato de la ficha del animal (fecha, terneros, observación y quién la cargó); se quitan las tarjetas y las castraciones de la temporada |
+| 1.06 | 2026-12-11 | Francisco Garcia Martinez | MVP: el detalle de la castración se titula solo "Castración", sin la línea de carga repetida y con los datos uno debajo del otro |
+| 1.07 | 2026-12-11 | Francisco Garcia Martinez | Destete como cantidad (RN-018): en P06 (mockups y MVP) se guarda en un solo paso con fecha, terneros y observación, y la venta ya no lo registra por animal; en el MVP, pestaña Destete de P10 sin peso y nuevo detalle `jornada-destete.html` (variante de P11) |
+| 1.08 | 2026-12-11 | Francisco Garcia Martinez | MVP: la castración (P06) suma las caravanas de los terneros con caravana, que pasan a novillito; el detalle y la pestaña Castración de P10 separan sin caravana y con caravana (RN-006) |
+| 1.09 | 2026-12-11 | Francisco Garcia Martinez | MVP: la castración (P06) vuelve a los tres pasos: total de terneros castrados, después cuáles tienen caravana (pasan a novillito) y resumen; P10 y el detalle muestran total, con caravana y sin caravana |
+| 1.10 | 2026-12-11 | Francisco Garcia Martinez | MVP: en el paso 2 de la castración (P06), una caravana por campo con "+ Agregar otra caravana", como en la vacunación; cada una avisa si es un ternero macho, otra categoría, repetida o inexistente, y la cuenta de con y sin caravana se actualiza sola |
+| 1.11 | 2026-12-11 | Francisco Garcia Martinez | MVP, P06: los campos de caravana de las jornadas (castración, vacunación, desparasitación, enfermos y venta) aceptan la caravana de número, con o sin AB123, o el chip de 15 números; la castración y enfermos reconocen el chip y muestran a qué animal corresponde |
+| 1.12 | 2026-12-12 | Francisco Garcia Martinez | P03 (mockups y MVP): columna Observaciones en el listado, cortada con "…" y completa al pasar el mouse |
+| 1.13 | 2026-12-12 | Francisco Garcia Martinez | "Perdió la caravana" deja de ser una baja (mockups y MVP): botón y ventana en P04 con la marca en la ficha ("Ponerle caravana nueva" y "La encontré"); en P03, filtro "Perdieron la caravana" y la marca en AB123 B102; P05b (Editar) avisa que el recaravaneo quita la marca; en el MVP, P06 avisa en enfermos si el animal la perdió |
+| 1.14 | 2026-12-12 | Francisco Garcia Martinez | P03 (mockups y MVP): buscador "Buscar por señas" que filtra el listado por cualquier parte de la observación, sin mayúsculas ni tildes, y resalta lo encontrado |
+| 1.15 | 2026-12-12 | Francisco Garcia Martinez | P03: el buscador pasa a llamarse "Buscar por observaciones"; la etiqueta "Perdió la caravana" va en rojo en P03 y P04 |
+| 1.16 | 2026-12-12 | Francisco Garcia Martinez | MVP: la castración pasa a llamarse **Yerra** en P06, P10, el inicio y el detalle (`jornada-castracion.html` pasa a `jornada-yerra.html`), y suma la cantidad de vaquillonas |
+| 1.17 | 2026-12-12 | Francisco Garcia Martinez | MVP, detalle de la yerra: Corregir incluye las caravanas de los terneros castrados, con "+ Agregar otra caravana" y Quitar; avisa quién pasa a novillito y quién vuelve a ternero |
+| 1.18 | 2026-12-12 | Francisco Garcia Martinez | MVP, P10: cada pestaña por tipo también muestra la columna Tipo en cada fila |
+| 1.19 | 2026-12-12 | Francisco Garcia Martinez | MVP, P10: las pestañas por tipo van en orden alfabético, después de Todas |
+| 1.20 | 2026-12-12 | Francisco Garcia Martinez | MVP: nueva categoría Ternero capado en el alta, la edición, el listado, el catálogo, la importación y la yerra (a los 12 meses pasa a novillito) |
+| 1.21 | 2026-12-12 | Francisco Garcia Martinez | P05: el buscador por observaciones va debajo de los demás filtros |
+| 1.22 | 2026-12-12 | Francisco Garcia Martinez | MVP, P03 y P04: la madre se busca por caravana o chip; si no existe o es macho, avisa y no deja guardar |
+| 1.23 | 2026-12-12 | Francisco Garcia Martinez | MVP, P05 y P06: el reingreso también se registra desde la ficha del animal dado de baja (en el listado, con el estado Dados de baja); el filtro Estado filtra la tabla |
+| 1.24 | 2026-12-12 | Francisco Garcia Martinez | MVP, P11: en el tacto las caravanas se agregan de a una, cada una con su P o V (sin la caja para pegar caravanas) |
+| 1.25 | 2026-12-12 | Francisco Garcia Martinez | MVP: se quita el destete (tipo de jornada, pestaña de Jornadas, detalle `jornada-destete.html` y % de destete de los reportes) |
+| 1.26 | 2026-12-14 | Francisco Garcia Martinez | MVP: nueva P05c, carga rápida de terneros (rangos de caravanas por sexo, caravanas a saltear, desde sugerido, chip opcional y terneros solo con chip), con acceso desde Animales, Inicio y Parición; P06, venta: los terneros se eligen por rango con los disponibles a la vista y los otros animales se agregan de a una caravana (RF-054, RN-038) |
+| 1.27 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta: se quita la lista de caravanas para pegar; quedan los rangos y los "Animales sueltos" (un ternero con una caravana fuera de los rangos u otro animal) |
+| 1.28 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta: se quita el aviso de período de retiro del paso 2 |
+| 1.29 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06: dos tipos de venta, "Venta de terneros" (rangos y sueltos) y "Venta" general (de a una caravana, con categoría, edad y último tacto); nueva P11c, registro de la venta (de terneros por rango o general con enlace a cada ficha), con corregir y anular; Jornadas enlaza cada venta a su registro |
+| 1.30 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06: un solo tipo de jornada "Venta", con un selector "Tipo de venta" (de terneros o general) en los datos |
+| 1.31 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06 y P11c, venta: los kilos se muestran en dos filas, kilos del lote y kilos promedio por cabeza |
+| 1.32 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05c, P06 y P11c: los terneros que se venden llevan solo la caravana electrónica; la carga rápida y la venta de terneros van por rango de chips (el hasta y los que se saltean, con los últimos números), sin caravana de número ni chip opcional |
+| 1.33 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06 y P11c, venta: precio por kilo en pesos y dólar del día, con el precio por kilo en dólares y el total en pesos y en dólares calculados; se quita el desbaste |
+| 1.34 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05c: columna Raza en cada rango (se aplica a todos los terneros del rango) y en los terneros sueltos; el resumen cuenta por raza |
+| 1.35 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05c: la pantalla usa el ancho completo para que entren la raza y el chip en los rangos |
+| 1.36 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05c: se quitan los textos de ayuda de los rangos y de los terneros sueltos, y la indicación para probar el error; más espacio alrededor de los subtítulos; sin la bajada del título; aviso inicial más corto; sexo en singular (Macho o Hembra) en los rangos de la carga rápida y de la venta; aclaración corta de qué es Saltear |
+| 1.37 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta: se quita el aviso de los datos de la venta (baja por venta, solo animales con caravana, confirma el Administrador) y el recuadro con el precio en dólares y el total; esos importes se ven en el paso 2, al confirmar y en el registro |
+| 1.38 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06 y P11c, venta: el dólar del día es opcional; sin él, los importes se muestran solo en pesos |
+| 1.39 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta de terneros: se quitan la ayuda del hasta y de Saltear y la indicación para probar el error; el resultado de cada rango muestra solo la cantidad; en los animales sueltos se quitan el botón "+ Agregar otro animal" y su ayuda (se agrega otro con Enter) |
+| 1.40 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta de terneros: al tocar un disponible se reemplaza la fila de su sexo (o una vacía) en lugar de agregar otra; se pueden quitar todas las filas y, sin ninguna, se agrega una |
+| 1.41 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta de terneros: los disponibles se cortan en los chips de terneros ya vendidos o dados de baja (solo los que nunca se cargaron van a Saltear) y el rango avisa si un chip ya está dado de baja |
+| 1.42 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta de terneros: los lotes disponibles se muestran como tarjetas en una fila que se desliza (con flechas ‹ ›); el lote elegido se agrega como rango nuevo (o en una fila vacía) y sale de la lista; más lotes de ejemplo |
+| 1.43 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05c y P06: el hasta acepta solo los últimos 3 números y muestra debajo el chip completo ("= 032…"); al elegir un lote en la venta, el hasta y Saltear se cargan con los últimos 3 números |
+| 1.44 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta de terneros: el total al final se muestra en recuadros (machos + hembras + sueltos = total destacado) y dice "terneros/as" en vez de "animales" |
+| 1.45 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta de terneros: vuelve el botón "+ Agregar otro animal suelto" |
+| 1.46 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta de terneros, confirmación: una fila de terneros y otra de terneras con la cantidad y los rangos con los últimos 4 números (…1010 a …1019), sin los chips completos; el resumen y el botón se arman con lo elegido en el paso 2 |
+| 1.47 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06 (confirmación) y P11c, venta: una fila por importe (precio por kilo en pesos y en dólares, dólar del día, total en pesos y en dólares); sin dólar, solo las filas en pesos |
+| 1.48 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, venta: se quitan los avisos de baja por venta de la confirmación; en la venta, el título dice "Venta de terneros" o "Venta general" en lugar de "Nueva jornada" (el resto del encabezado y los pasos no cambian) |
+| 1.49 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06: se quita la bajada del título ("Cargá de una vez…") y la confirmación queda centrada |
+| 1.50 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06: los pasos (Qué hiciste, Animales, Confirmar) van debajo del título |
+| 1.51 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, confirmación de la venta de terneros: la cantidad dice "10 cabezas" para no confundirla con los números de los chips |
+| 1.52 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06, paso 1: los tipos de jornada sin emoji, con el nombre más grande y una breve descripción que aparece solo al pasar el mouse; mismo tamaño que antes y un brillo verde suave al pasar el mouse |
+| 1.53 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06: dos títulos, "Nueva jornada:" y abajo el tipo elegido (Vacunación, Enfermos, Desparasitación, Tacto, Servicio, Yerra, Venta de terneros o Venta general) |
+| 1.54 | 2026-12-14 | Francisco Garcia Martinez | MVP: se quitan los emojis de las jornadas (tipos, títulos, confirmación, listado de Jornadas, registro de la venta, detalle, últimas jornadas de Inicio y accesos de la ficha, Sanidad y Reproducción); quedan solo los íconos de los accesos de Inicio |
+| 1.55 | 2026-12-14 | Francisco Garcia Martinez | MVP: cada tipo de jornada tiene su color (Vacunación azul, Desparasitación oliva, Enfermos rojo, Tacto violeta, Servicio verde azulado, Yerra naranja, Venta marrón) en las etiquetas de Jornadas e Inicio y en las pestañas de Jornadas; los botones de Nueva jornada siguen con el hover verde |
+| 1.56 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06 y P11c, venta: observación opcional en los datos de la venta; se muestra en la confirmación si se cargó y en el registro (también se corrige) |
+| 1.57 | 2026-12-14 | Francisco Garcia Martinez | MVP, P06: opciones del tipo de venta, "Terneros/as" y "General (vacas, toros, vaquillonas, etc.)" |
+| 1.58 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05 (Animales): tres terneros de la carga rápida y una vaca de ejemplo solo con caravana electrónica (se ve solo el chip de 15 números) |
+| 1.59 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05b (Nuevo animal): se quitan la bajada del título, la ayuda del reingreso del aviso y la indicación para probarlo |
+| 1.60 | 2026-12-14 | Francisco Garcia Martinez | MVP, P05b (Nuevo animal): "Origen y padres" se separa en dos subtítulos, "Origen" y "Padres" |
