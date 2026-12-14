@@ -35,7 +35,7 @@ flowchart TD
     E4 --> E43[4.3 Alertas sanitarias]
 
     E5 --> E51[5.1 Celo, servicio y tacto]
-    E5 --> E52[5.2 Parición, aborto y destete]
+    E5 --> E52[5.2 Parición y aborto]
     E5 --> E53[5.3 Alertas reproductivas]
 
     E6 --> E61[6.1 Tablero y stock]
@@ -71,7 +71,7 @@ flowchart TD
 | 4.3 | Alertas sanitarias | Incremento 3 | 14 | RF-019 |
 | **5** | **Módulo de reproducción** | | **35** | |
 | 5.1 | Temporada de servicio, tactos con período de parición, celos (opcional) | Incremento 4 | 13 | RF-021 a RF-023 |
-| 5.2 | Pariciones con alta de cría, abortos, destetes | Incremento 4 | 14 | RF-024 a RF-026 |
+| 5.2 | Pariciones con alta de cría y abortos | Incremento 4 | 14 | RF-024 y RF-025 |
 | 5.3 | Alertas reproductivas | Incremento 4 | 8 | RF-027 |
 | **6** | **Reportes y estadísticas** | | **25** | |
 | 6.1 | Tablero de inicio y stock | Incremento 5 | 8 | RF-028, RF-034 |
@@ -94,3 +94,4 @@ flowchart TD
 | 0.3 | 2026-11-03 | Francisco Garcia Martinez | Nombre del proyecto: Mi Hacienda Digital (antes Mi Yerra Digital) |
 | 0.4 | 2026-12-08 | Francisco Garcia Martinez | RF-053 (caravanas electrónicas a varios animales) en el paquete 3.3 |
 | 0.5 | 2026-12-08 | Francisco Garcia Martinez | Se quita RF-053 |
+| 0.6 | 2026-12-12 | Francisco Garcia Martinez | 5.2 sin el destete (RF-026) |

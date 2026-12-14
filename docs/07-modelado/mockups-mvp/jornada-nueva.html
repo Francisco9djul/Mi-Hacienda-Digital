@@ -6,15 +6,43 @@
   <title>Nueva jornada — Mi Hacienda Digital</title>
   <link rel="stylesheet" href="assets/estilos.css">
   <script src="assets/app.js" defer></script>
+  <style>
+    /* Venta de terneros: tramos disponibles en una fila que se desliza */
+    .carrusel { display: flex; align-items: center; gap: .4rem; }
+    .carrusel .disponibles { flex: 1; min-width: 0; display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x proximity; padding: .25rem .1rem .6rem; }
+    .disponibles .disp { flex: 0 0 auto; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 11rem; padding: .7rem .9rem; border: 2px solid var(--borde); border-radius: var(--radio); background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+    .disponibles .disp:hover { border-color: var(--verde); }
+    .disponibles .disp small { color: var(--gris); }
+    /* Tipos de jornada: mismo tamaño que antes, nombre grande y un brillo verde suave al pasar el mouse */
+    #tipos .tipo { min-height: 7.5rem; display: flex; flex-direction: column; gap: .2rem; align-items: center; justify-content: center; font-size: 1.35rem;
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+    #tipos .tipo:hover { background: linear-gradient(180deg, #fff 0%, var(--verde-claro) 100%); border-color: var(--verde);
+      box-shadow: 0 6px 18px -6px rgba(46, 107, 63, .4); transform: translateY(-2px); }
+    #tipos .tipo.activo:hover { transform: none; }
+    /* La descripción aparece solo al pasar el mouse */
+    #tipos .tipo small { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .25s ease, opacity .25s ease; }
+    #tipos .tipo:hover small, #tipos .tipo:focus-visible small { max-height: 2.5rem; opacity: 1; }
+    /* Encabezado: "Nueva jornada:" y abajo el tipo elegido */
+    .tipo-jornada { margin: .15rem 0 0; font-size: 1.6rem; color: var(--verde); }
+    /* Venta de terneros: total al final */
+    .resumen-venta { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .resumen-venta > div { flex: 1 1 8rem; padding: .7rem 1rem; border: 1px solid var(--borde); border-radius: var(--radio); background: #fff; }
+    .resumen-venta span { display: block; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+    .resumen-venta strong { font-size: 1.6rem; line-height: 1.2; }
+    .resumen-venta .total { flex-grow: 1.5; background: var(--verde-claro); border-color: var(--verde); }
+    .resumen-venta .total span, .resumen-venta .total small { color: var(--verde-osc); }
+    .resumen-venta small { margin-left: .35rem; font-weight: 700; }
+    .resumen-venta .op { align-self: center; font-size: 1.6rem; font-weight: 800; color: var(--gris); }
+  </style>
 </head>
 <body data-layout="app" data-nav="jornadas" data-codigo="P06">
 
 <main class="contenido" data-tabs-ambito>
 
-  <div class="encabezado">
+  <div class="encabezado" style="flex-direction:column;align-items:flex-start">
     <div>
-      <h1>Nueva jornada</h1>
-      <p>Cargá de una vez lo que hiciste con muchos animales: en la manga, en la venta o con los terneros.</p>
+      <h1>Nueva jornada:</h1>
+      <h2 id="titulo-jornada" class="tipo-jornada">Vacunación</h2>
     </div>
     <div class="pasos" id="pasos">
       <span class="paso activo" data-paso="1"><span class="n">1</span> Qué hiciste</span><span class="linea"></span>
@@ -34,14 +62,13 @@
     <section class="card">
       <h2>¿Qué hiciste?</h2>
       <div class="tipos" id="tipos" style="margin-top:1rem">
-        <button class="tipo activo" type="button" data-valor="vacunar"><span class="emoji">💉</span>Vacunar<small>Carbunclo, aftosa…</small></button>
-        <button class="tipo" type="button" data-valor="enfermos"><span class="emoji">🤒</span>Enfermos<small>Diarrea, neumonía…</small></button>
-        <button class="tipo" type="button" data-valor="desparasitar"><span class="emoji">🪱</span>Desparasitar<small>Mosca, piojo, internos…</small></button>
-        <button class="tipo" type="button" data-valor="tacto"><span class="emoji">🩺</span>Tacto<small>Preñada o vacía</small></button>
-        <button class="tipo" type="button" data-valor="servicio"><span class="emoji">🐂</span>Servicio<small>Poner los toros</small></button>
-        <button class="tipo" type="button" data-valor="castrar"><span class="emoji">✂️</span>Yerra</button>
-        <button class="tipo" type="button" data-valor="destete"><span class="emoji">🍼</span>Destete<small>Cantidad de terneros</small></button>
-        <button class="tipo" type="button" data-valor="venta"><span class="emoji">🚛</span>Venta<small>Con peso y destete</small></button>
+        <button class="tipo activo" type="button" data-valor="vacunar">Vacunar<small>Carbunclo, aftosa…</small></button>
+        <button class="tipo" type="button" data-valor="enfermos">Enfermos<small>Diarrea, neumonía…</small></button>
+        <button class="tipo" type="button" data-valor="desparasitar">Desparasitar<small>Mosca, piojo, internos…</small></button>
+        <button class="tipo" type="button" data-valor="tacto">Tacto<small>Preñada o vacía</small></button>
+        <button class="tipo" type="button" data-valor="servicio">Servicio<small>Poner los toros</small></button>
+        <button class="tipo" type="button" data-valor="castrar">Yerra<small>Castrar terneros</small></button>
+        <button class="tipo" type="button" data-valor="venta">Venta<small>Terneros, vacas, toros…</small></button>
       </div>
     </section>
 
@@ -175,20 +202,15 @@
       </div>
 
 
-      <!-- Destete -->
-      <div class="form-grid campos-tipo oculto" data-para="destete">
-        <div class="campo"><label for="des-fecha">Fecha del destete <span class="req">*</span></label><input class="input" id="des-fecha" type="date" value="2027-05-18"></div>
-        <div class="campo"><label for="des-cant">¿Cuántos terneros destetaste? <span class="req">*</span></label><input class="input" id="des-cant" type="number" min="1" inputmode="numeric" value="12"><span class="ayuda">Con caravana o sin caravana: solo se guarda la cantidad.</span></div>
-        <div class="campo completo"><label for="des-obs">Observación</label><input class="input" id="des-obs" placeholder="Opcional. Ej.: Terneras que quedan para reposición"></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>Se guarda en el <strong>historial de jornadas</strong> con la fecha y la cantidad, y suma al <strong>% de destete</strong>. No queda en ninguna ficha. Si los terneros se venden, no hace falta cargarlo: la venta ya los cuenta como destetados.</div></div>
-      </div>
-
-      <!-- Venta -->
-      <div class="form-grid campos-tipo oculto" data-para="venta">
+      <!-- Venta (de terneros y general) -->
+      <div class="form-grid campos-tipo oculto" data-para="venta venta-general">
+        <div class="campo completo"><label for="venta-tipo">Tipo de venta <span class="req">*</span></label><select class="input" id="venta-tipo" onchange="elegirTipo(this.value)"><option value="venta">Terneros/as</option><option value="venta-general">General (vacas, toros, vaquillonas, etc.)</option></select></div>
         <div class="campo"><label>Fecha <span class="req">*</span></label><input class="input" type="date" value="2027-02-21"></div>
         <div class="campo"><label>Comprador <span class="req">*</span></label><input class="input" value="Consignataria El Ombú"></div>
-        <div class="campo"><label>Kilos del lote <span class="req">*</span></label><input class="input" inputmode="decimal" value="11.300"><span class="ayuda">Se pesa el lote entero: cada animal queda con el promedio (el peso de venta).</span></div>
-        <div class="completo aviso warn"><i data-ico="aviso"></i><div>Todos los animales quedan <strong>dados de baja por venta</strong>. Los terneros vendidos cuentan como <strong>destetados</strong> en el % de destete. Solo se venden animales con caravana: si caravaneaste terneros para venderlos, dalos de alta antes. Solo el Administrador puede confirmar una venta.</div></div>
+        <div class="campo"><label>Kilos del lote <span class="req">*</span></label><input class="input" id="venta-kilos" inputmode="decimal" value="4.600"><span class="ayuda">Se pesa el lote entero: cada animal queda con el promedio (el peso de venta).</span></div>
+        <div class="campo"><label for="venta-precio">Precio por kilo, en pesos <span class="req">*</span></label><input class="input" id="venta-precio" inputmode="decimal" value="3.800"><span class="ayuda">Lo que te pagan por cada kilo.</span></div>
+        <div class="campo"><label for="venta-dolar">Dólar del día, en pesos</label><input class="input" id="venta-dolar" inputmode="decimal" value="1.450" placeholder="Opcional"><span class="ayuda">Opcional: si lo cargás, la venta también se calcula en dólares.</span></div>
+        <div class="campo completo"><label for="venta-obs">Observación</label><textarea class="input" id="venta-obs" rows="2" placeholder="Opcional. Ej.: Primera tanda de terneros del año"></textarea></div>
       </div>
 
 
@@ -196,7 +218,6 @@
       <div class="form-pie">
         <a class="btn" href="jornadas.html">Cancelar</a>
         <button class="btn btn-primario btn-grande" id="btn-siguiente" type="button" onclick="irPaso(2)">SIGUIENTE: ELEGIR ANIMALES →</button>
-        <button class="btn btn-primario btn-grande oculto" id="btn-guardar-directo" type="button" data-guardar="Destete registrado. Quedó en el historial de jornadas." data-ir="jornadas.html">GUARDAR</button>
       </div>
     </section>
   </div>
@@ -409,26 +430,72 @@
       <p class="chico mt" data-tacto-cuenta></p>
     </section>
 
-    <!-- Destete / venta: animales con caravana (RN-014, RN-018) -->
+    <!-- Venta: animales con caravana, elegidos por rango (RN-014, RN-018, RN-038) -->
     <section class="card lista-tipo oculto" data-para="venta">
-      <div class="card-titulo"><h3>Terneros con caravana</h3><span class="chico">Solo animales ya dados de alta</span></div>
-      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Los caravaneaste hoy? Primero dalos de alta de a uno en <a href="animal-nuevo.html">Nuevo animal</a> (cada uno resta 1 de los 15 sin identificar) y después volvé acá. No se puede vender un animal sin identificar.</div></div>
+      <div class="card-titulo"><h3>Terneros con caravana electrónica</h3><span class="chico">Solo animales ya dados de alta</span></div>
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Los caravaneaste hoy? Cargalos primero en la <a href="terneros-rapido.html">carga rápida de terneros</a> (por rango de chips) y después volvé acá. No se puede vender un animal sin identificar.</div></div>
       <div class="campo">
-        <label for="car-terneros">Caravanas (una por línea o separadas con comas). Puede ser la de número o el chip de 15 números; en la de número, el código del establecimiento <span class="mono">AB123</span> se completa solo.</label>
-        <div class="fila-inputs"><span class="mono" style="font-weight:800">AB123</span><textarea class="input mono" id="car-terneros" style="min-height:90px">C051, C052, C053, C054, C055, C056, C057, C058, C059, C060, … (50 números) …, C099, C100</textarea></div>
-        <span class="error-txt">⚠ AB123 C100 no está dado de alta. Cargalo en Nuevo animal o sacalo de la lista.</span>
+        <span class="label">Disponibles para vender</span>
+        <div class="carrusel">
+          <button class="btn btn-chico" type="button" data-deslizar="-1" aria-label="Ver los anteriores">‹</button>
+          <div class="disponibles" data-venta-disponibles></div>
+          <button class="btn btn-chico" type="button" data-deslizar="1" aria-label="Ver los siguientes">›</button>
+        </div>
+        <span class="ayuda">Deslizá para ver todos los lotes. Tocá uno para cargarlo como rango: desaparece de la lista y, si quitás el rango, vuelve.</span>
       </div>
-      <div class="acciones mt">
-        <span class="badge ok" style="font-size:1rem">✔ 49 encontrados: 26 terneros y 23 terneras</span>
+      <div class="tabla-wrap responsive mt">
+        <table class="tabla">
+          <thead><tr><th>Sexo</th><th>Desde (chip)</th><th>Hasta</th><th>Saltear (opcional)</th><th>Resultado</th><th></th></tr></thead>
+          <tbody data-venta-rangos>
+            <tr data-venta-rango>
+              <td data-label="Sexo"><select class="input" data-sexo><option value="M" selected>Macho</option><option value="H">Hembra</option></select></td>
+              <td data-label="Desde"><input class="input mono" data-desde value="032000000001010" inputmode="numeric" placeholder="15 números" aria-label="Desde"></td>
+              <td data-label="Hasta"><input class="input mono" data-hasta value="019" inputmode="numeric" maxlength="3" placeholder="Ej.: 019" aria-label="Hasta: los últimos 3 números"><span class="ayuda mono" data-hasta-completo></span></td>
+              <td data-label="Saltear"><input class="input mono" data-saltear placeholder="Ej.: 015" aria-label="Chips a saltear"></td>
+              <td data-label="Resultado" data-venta-estado></td>
+              <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-venta>Quitar</button></td>
+            </tr>
+            <tr data-venta-rango>
+              <td data-label="Sexo"><select class="input" data-sexo><option value="M">Macho</option><option value="H" selected>Hembra</option></select></td>
+              <td data-label="Desde"><input class="input mono" data-desde value="032000000001035" inputmode="numeric" placeholder="15 números" aria-label="Desde"></td>
+              <td data-label="Hasta"><input class="input mono" data-hasta value="044" inputmode="numeric" maxlength="3" placeholder="Ej.: 044" aria-label="Hasta: los últimos 3 números"><span class="ayuda mono" data-hasta-completo></span></td>
+              <td data-label="Saltear"><input class="input mono" data-saltear placeholder="Ej.: 041" aria-label="Chips a saltear"></td>
+              <td data-label="Resultado" data-venta-estado></td>
+              <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-venta>Quitar</button></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+      <button class="btn btn-chico mt" type="button" data-agregar-venta>+ Agregar otro rango</button>
+      <div class="mt lista-errores" data-venta-errores></div>
       <div class="campo mt">
-        <label for="car-otros">Otros animales de la venta (por caravana)</label>
-        <input class="input mono" id="car-otros" placeholder="Opcional. Caravana de número o chip">
-        <span class="ayuda">Por ejemplo, vacas vacías o viejas. Si se pesan aparte, conviene cargarlas en otra venta.</span>
+        <span class="label">Animales sueltos (opcional)</span>
+        <div data-venta-otros>
+          <div class="fila-inputs mt" data-venta-otro><input class="input mono" placeholder="Chip o caravana de número. Ej.: 032000000001090 o C061" aria-label="Caravana o chip"><button class="btn-link btn" type="button" data-quitar-otro>Quitar</button></div>
+        </div>
+        <span class="ayuda" data-venta-otros-estado></span>
+        <button class="btn btn-chico" type="button" data-agregar-otro style="align-self:flex-start">+ Agregar otro animal suelto</button>
       </div>
-      <div class="aviso warn mt"><i data-ico="aviso"></i><div>Los <strong>49 terneros</strong> están en <strong>período de retiro hasta el 06/03/2027</strong>: les quedan 13 días por la desparasitación del 30/01/2027. Podés venderlos igual.</div></div>
-      <div class="aviso info mt"><i data-ico="info"></i><div>49 terneros · 11.300 kg − 3 % de desbaste = 10.961 kg → <strong>peso promedio de 224 kg</strong> por animal. Los terneros cuentan como destetados en el % de destete.</div></div>
+      <div class="resumen-venta mt" data-venta-cuenta></div>
+      <div class="aviso info mt"><i data-ico="info"></i><div data-venta-peso></div></div>
     </section>
+
+    <!-- Venta general: de a una caravana, con la ficha de cada animal (RN-018, RN-038) -->
+    <section class="card lista-tipo oculto" data-para="venta-general">
+      <div class="card-titulo"><h3>Animales que vendés</h3><span class="chico"><kbd>Enter</kbd> agrega otra caravana</span></div>
+      <p class="chico">Escribí la caravana de cada animal (la de número o el chip). Para los terneros con chip caravaneados para vender, elegí <strong>De terneros</strong> en el tipo de venta.</p>
+      <div data-vg>
+        <div data-vg-fila style="margin-bottom:.5rem"><div class="fila-inputs"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B133"><button class="btn-link btn" type="button" data-quitar-vg>Quitar</button></div><span class="ayuda" data-vg-estado></span></div>
+        <div data-vg-fila style="margin-bottom:.5rem"><div class="fila-inputs"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B102"><button class="btn-link btn" type="button" data-quitar-vg>Quitar</button></div><span class="ayuda" data-vg-estado></span></div>
+        <div data-vg-fila style="margin-bottom:.5rem"><div class="fila-inputs"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 A140"><button class="btn-link btn" type="button" data-quitar-vg>Quitar</button></div><span class="ayuda" data-vg-estado></span></div>
+        <div data-vg-fila style="margin-bottom:.5rem"><div class="fila-inputs"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 A151"><button class="btn-link btn" type="button" data-quitar-vg>Quitar</button></div><span class="ayuda" data-vg-estado></span></div>
+      </div>
+      <button class="btn btn-chico mt" type="button" data-agregar-vg>+ Agregar otra caravana</button>
+      <p class="chico mt">Para probar: <span class="mono">B047</span> está dada de baja y <span class="mono">B990</span> no existe.</p>
+      <div class="acciones mt"><span class="badge ok" style="font-size:1rem" data-vg-cuenta></span></div>
+      <div class="aviso info mt"><i data-ico="info"></i><div data-vg-peso></div></div>
+    </section>
+
 
 
 
@@ -440,11 +507,11 @@
 
   <!-- ================= PASO 3 ================= -->
   <div class="tab-panel" id="j-3">
-    <section class="card" style="max-width:760px">
+    <section class="card" style="max-width:760px;margin:0 auto">
       <h2>Revisá antes de guardar</h2>
       <div data-resumen="general">
       <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
-        <div class="dato"><dt>Jornada</dt><dd id="resumen-tipo">💉 Vacunación</dd></div>
+        <div class="dato"><dt>Jornada</dt><dd id="resumen-tipo">Vacunación</dd></div>
         <div class="dato"><dt>Detalle</dt><dd>Carbunclo · serie 4410 de Laboratorio Norte (vence 03/2027) <small>· y las que agregues</small></dd></div>
         <div class="dato"><dt>Categorías</dt><dd>Vacas (3) · Vaquillonas (5) · Novillitos (1)</dd></div>
         <div class="dato"><dt>Fecha</dt><dd>10/10/2026</dd></div>
@@ -462,9 +529,51 @@
         <button class="btn btn-primario btn-grande" type="button" data-guardar="Guardado: vacunación de 9 animales" data-ir="jornada-detalle.html">CONFIRMAR 9 ANIMALES</button>
       </div>
       </div>
+      <div data-resumen="venta" class="oculto">
+      <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
+        <div class="dato"><dt>Jornada</dt><dd>Venta de terneros</dd></div>
+        <div class="dato"><dt>Fecha</dt><dd>21/02/2027</dd></div>
+        <div class="dato"><dt>Comprador</dt><dd>Consignataria El Ombú</dd></div>
+        <div class="dato oculto" data-res-obs><dt>Observación</dt><dd></dd></div>
+        <div class="dato"><dt>Terneros</dt><dd data-res-m></dd></div>
+        <div class="dato"><dt>Terneras</dt><dd data-res-h></dd></div>
+        <div class="dato oculto" data-res-sueltos-fila><dt>Sueltos</dt><dd data-res-sueltos></dd></div>
+        <div class="dato"><dt>Kilos del lote</dt><dd data-res-kilos></dd></div>
+        <div class="dato"><dt>Kilos promedio por cabeza</dt><dd data-res-prom></dd></div>
+        <div class="dato"><dt>Precio por kilo en pesos</dt><dd data-res-precio></dd></div>
+        <div class="dato" data-res-usd><dt>Precio por kilo en dólares</dt><dd data-res-precio-usd></dd></div>
+        <div class="dato" data-res-usd><dt>Dólar del día</dt><dd data-res-dolar></dd></div>
+        <div class="dato"><dt>Total en pesos</dt><dd data-res-total></dd></div>
+        <div class="dato" data-res-usd><dt>Total en dólares</dt><dd data-res-total-usd></dd></div>
+      </dl>
+      <div class="form-pie">
+        <button class="btn" type="button" onclick="irPaso(2)">← Volver</button>
+        <button class="btn btn-primario btn-grande" type="button" data-res-confirmar data-guardar="Venta registrada: 20 terneros (10 machos y 10 hembras)" data-ir="jornada-venta.html">CONFIRMAR LA VENTA DE 20 TERNEROS/AS</button>
+      </div>
+      </div>
+      <div data-resumen="venta-general" class="oculto">
+      <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
+        <div class="dato"><dt>Jornada</dt><dd>Venta general</dd></div>
+        <div class="dato"><dt>Fecha</dt><dd>21/02/2027</dd></div>
+        <div class="dato"><dt>Comprador</dt><dd>Consignataria El Ombú</dd></div>
+        <div class="dato oculto" data-res-obs><dt>Observación</dt><dd></dd></div>
+        <div class="dato"><dt>Animales</dt><dd><span class="mono">AB123 B133</span>, <span class="mono">AB123 B102</span>, <span class="mono">AB123 A140</span> y <span class="mono">AB123 A151</span> (4 vacas)</dd></div>
+        <div class="dato"><dt>Kilos del lote</dt><dd>1.640 kg</dd></div>
+        <div class="dato"><dt>Kilos promedio por cabeza</dt><dd>410 kg</dd></div>
+        <div class="dato"><dt>Precio por kilo en pesos</dt><dd>$ 2.600</dd></div>
+        <div class="dato"><dt>Precio por kilo en dólares</dt><dd>USD 1,79</dd></div>
+        <div class="dato"><dt>Dólar del día</dt><dd>$ 1.450</dd></div>
+        <div class="dato"><dt>Total en pesos</dt><dd><strong>$ 4.264.000</strong></dd></div>
+        <div class="dato"><dt>Total en dólares</dt><dd><strong>USD 2.940,69</strong></dd></div>
+      </dl>
+      <div class="form-pie">
+        <button class="btn" type="button" onclick="irPaso(2)">← Volver</button>
+        <button class="btn btn-primario btn-grande" type="button" data-guardar="Venta registrada: 4 animales" data-ir="jornada-venta.html#general">CONFIRMAR LA VENTA DE 4 ANIMALES</button>
+      </div>
+      </div>
       <div data-resumen="castrar" class="oculto">
       <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
-        <div class="dato"><dt>Jornada</dt><dd>✂️ Yerra</dd></div>
+        <div class="dato"><dt>Jornada</dt><dd>Yerra</dd></div>
         <div class="dato"><dt>Fecha</dt><dd>25/09/2026</dd></div>
         <div class="dato"><dt>Terneros castrados</dt><dd>17</dd></div>
         <div class="dato"><dt>Con caravana</dt><dd><span class="mono">AB123 C061</span> y <span class="mono">AB123 C062</span> → pasan a <strong>Ternero capado</strong></dd></div>
@@ -484,29 +593,35 @@
 
 <script>
   var NOMBRES = {
-    vacunar: ["Datos de la vacunación", "💉 Vacunación"],
-    enfermos: ["Datos de los animales enfermos", "🤒 Enfermos"],
-    desparasitar: ["Datos de la desparasitación", "🪱 Desparasitación"],
-    tacto: ["Datos del tacto", "🩺 Tacto"],
-    servicio: ["Datos de la temporada de servicio", "🐂 Servicio"],
-    destete: ["Datos del destete", "🍼 Destete"],
-    castrar: ["Datos de la yerra", "✂️ Yerra"],
-    venta: ["Datos de la venta", "🚛 Venta"]
+    vacunar: ["Datos de la vacunación", "Vacunación"],
+    enfermos: ["Datos de los animales enfermos", "Enfermos"],
+    desparasitar: ["Datos de la desparasitación", "Desparasitación"],
+    tacto: ["Datos del tacto", "Tacto"],
+    servicio: ["Datos de la temporada de servicio", "Servicio"],
+    castrar: ["Datos de la yerra", "Yerra"],
+    venta: ["Datos de la venta", "Venta de terneros"],
+    "venta-general": ["Datos de la venta", "Venta general"]
   };
 
+  var TITULOS = { vacunar: "Vacunación", enfermos: "Enfermos", desparasitar: "Desparasitación", tacto: "Tacto", servicio: "Servicio", castrar: "Yerra", venta: "Venta de terneros", "venta-general": "Venta general" };
+
   function elegirTipo(tipo) {
-    document.querySelectorAll(".campos-tipo").forEach(function (c) { c.classList.toggle("oculto", c.dataset.para !== tipo); });
+    document.querySelectorAll(".campos-tipo").forEach(function (c) { c.classList.toggle("oculto", c.dataset.para.split(" ").indexOf(tipo) < 0); });
     document.querySelectorAll(".lista-tipo").forEach(function (c) { c.classList.toggle("oculto", c.dataset.para.split(" ").indexOf(tipo) < 0); });
-    document.querySelectorAll("#tipos .tipo").forEach(function (t) { t.classList.toggle("activo", t.dataset.valor === tipo); });
+    document.querySelectorAll("#tipos .tipo").forEach(function (t) { t.classList.toggle("activo", t.dataset.valor === (tipo === "venta-general" ? "venta" : tipo)); });
     document.getElementById("titulo-datos").textContent = NOMBRES[tipo][0];
+    // El título dice qué jornada se está cargando (lo demás de la página no cambia)
+    document.getElementById("titulo-jornada").textContent = TITULOS[tipo] || "";
     document.getElementById("resumen-tipo").textContent = NOMBRES[tipo][1];
-    document.getElementById("card-animales").classList.toggle("oculto", ["vacunar", "desparasitar", "enfermos", "castrar", "tacto", "alimentar"].indexOf(tipo) >= 0);
-    // El destete se guarda en un solo paso: es una cantidad, no se eligen animales
-    var directo = tipo === "destete";
-    document.querySelectorAll("[data-resumen]").forEach(function (r) { r.classList.toggle("oculto", r.dataset.resumen !== (tipo === "castrar" ? "castrar" : "general")); });
-    document.getElementById("pasos").classList.toggle("oculto", directo);
-    document.getElementById("btn-siguiente").classList.toggle("oculto", directo);
-    document.getElementById("btn-guardar-directo").classList.toggle("oculto", !directo);
+    document.getElementById("card-animales").classList.toggle("oculto", ["vacunar", "desparasitar", "enfermos", "castrar", "tacto", "venta", "venta-general", "alimentar"].indexOf(tipo) >= 0);
+    document.querySelectorAll("[data-resumen]").forEach(function (r) { r.classList.toggle("oculto", r.dataset.resumen !== (["castrar", "venta", "venta-general"].indexOf(tipo) >= 0 ? tipo : "general")); });
+    var kilos = document.getElementById("venta-kilos");
+    if (tipo === "venta" || tipo === "venta-general") {
+      document.getElementById("venta-tipo").value = tipo;
+      kilos.value = tipo === "venta" ? "4.600" : "1.640";
+      document.getElementById("venta-precio").value = tipo === "venta" ? "3.800" : "2.600";
+      kilos.dispatchEvent(new Event("input"));
+    }
   }
 
   function irPaso(n) {
@@ -733,6 +848,251 @@
       fila.querySelector("[data-enfermo-caravana]").focus();
     });
 
+    // Venta: importes en pesos y en dólares (RN-020)
+    function numVenta(id) { return parseFloat(document.getElementById(id).value.replace(/\./g, "").replace(",", ".")) || 0; }
+    function pesos(x) { return "$ " + Math.round(x).toLocaleString("es-AR"); }
+    function dolares(x) { return "USD " + x.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function importesVenta(n, quienes) {
+      var kilos = numVenta("venta-kilos"), precio = numVenta("venta-precio"), dolar = numVenta("venta-dolar"), total = kilos * precio;
+      // El dólar es opcional: sin él, la cuenta queda solo en pesos
+      var html = "Precio por kilo: <strong>" + pesos(precio) + "</strong>" + (dolar ? " = <strong>" + dolares(precio / dolar) + "</strong> (dólar a " + pesos(dolar) + ")" : "") + "<br>" +
+        "Total de la venta: <strong>" + pesos(total) + "</strong>" + (dolar ? " = <strong>" + dolares(total / dolar) + "</strong>" : "");
+      return "Kilos del lote: <strong>" + kilos.toLocaleString("es-AR") + " kg</strong><br>Kilos promedio por cabeza: <strong>" + (n ? Math.round(kilos / n) : 0) + " kg</strong> (" + n + " " + (quienes || "animales") + ")<br>" + html;
+    }
+
+    // Venta: la observación (opcional) se muestra en la confirmación solo si se cargó
+    (function () {
+      var obs = document.getElementById("venta-obs");
+      function mostrar() {
+        document.querySelectorAll("[data-res-obs]").forEach(function (f) {
+          f.classList.toggle("oculto", !obs.value.trim());
+          f.querySelector("dd").textContent = obs.value.trim();
+        });
+      }
+      obs.addEventListener("input", mostrar);
+      mostrar();
+    })();
+
+    // Venta: terneros por rango de chips, solo los ya dados de alta (RN-018, RN-038)
+    (function () {
+      // Terneros activos con chip: ...1010 a ...1034 machos (el ...1021 se rompió) y ...1035 a ...1060 hembras
+      var FIJO = 11; // los chips de una tanda comparten los primeros 11 números
+      var BASE = "03200000000";
+      var TERNEROS_VENTA = {};
+      for (var k = 1010; k <= 1060; k++) if (k !== 1021) TERNEROS_VENTA[BASE + k] = k <= 1034 ? "M" : "H";
+      // Otros lotes de la carga rápida: ...1101 a ...1112 machos, ...1113 a ...1125 hembras y ...1201 a ...1208 machos
+      for (k = 1101; k <= 1125; k++) TERNEROS_VENTA[BASE + k] = k <= 1112 ? "M" : "H";
+      for (k = 1201; k <= 1208; k++) TERNEROS_VENTA[BASE + k] = "M";
+      var MAX_SALTO = 5; // más chips seguidos sin cargar que esto ya es otro lote
+      // Chips de terneros ya vendidos o dados de baja: cortan el tramo de los disponibles (no van a "Saltear")
+      var BAJA = {};
+      // Un ternero con un chip fuera de los rangos (sin caravana de número)
+      CHIPS["032000000001090"] = "chip 032000000001090";
+      var OTROS = { "AB123 C061": "Ternero", "AB123 C063": "Ternero", "AB123 B133": "Vaca vacía", "AB123 B081": "Vaca", "chip 032000000001090": "Ternero" };
+      var rangos = document.querySelector("[data-venta-rangos]"), otros = document.querySelector("[data-venta-otros]");
+      var MOLDE = rangos.querySelector("[data-venta-rango]").cloneNode(true); // para agregar una fila aunque se quiten todas
+      function pad(n, ancho) { var s = String(n); while (s.length < ancho) s = "0" + s; return s; }
+      function completar(texto, base) {
+        var d = String(texto || "").replace(/\D/g, "");
+        if (!d) return "";
+        if (d.length >= 15 || !base) return d;
+        return base.slice(0, 15 - d.length) + d;
+      }
+      function numero(chip) { return parseInt(chip.slice(FIJO), 10); }
+      function chipN(pref, n) { return pref + pad(n, 15 - FIJO); }
+      function corto(chip) { return "…" + chip.slice(FIJO); }
+      function disponibles(vendidos) {
+        // Agrupa los activos no elegidos en tramos de chips seguidos, por sexo
+        var claves = Object.keys(TERNEROS_VENTA).sort(), tramos = [], t = null;
+        claves.forEach(function (c) {
+          var sx = TERNEROS_VENTA[c], n = numero(c);
+          if (vendidos[c]) { t = null; return; }
+          var corta = false;
+          if (t) for (var j = t.hasta + 1; j < n; j++) if (BAJA[chipN(t.pref, j)]) corta = true;
+          if (t && n - t.hasta - 1 > MAX_SALTO) corta = true;
+          if (t && !corta && t.sexo === sx && t.pref === c.slice(0, FIJO)) {
+            // Los chips que faltan en el medio porque nunca se cargaron (rotos o perdidos) van a "Saltear"
+            for (var k = t.hasta + 1; k < n; k++) t.saltear.push(pad(k, 15 - FIJO));
+            t.hasta = n; t.cant++;
+          }
+          else { t = { sexo: sx, pref: c.slice(0, FIJO), desde: n, hasta: n, cant: 1, saltear: [] }; tramos.push(t); }
+        });
+        return tramos;
+      }
+      function revisar() {
+        var filas = rangos.querySelectorAll("[data-venta-rango]"), elegidos = {}, m = 0, h = 0, errores = [], tramosRes = { M: [], H: [] };
+        filas.forEach(function (fila) {
+          var sexo = fila.querySelector("[data-sexo]").value, d = fila.querySelector("[data-desde]").value.replace(/\D/g, ""), a = completar(fila.querySelector("[data-hasta]").value, d);
+          // El hasta se escribe con los últimos 3 números: abajo se ve el chip completo
+          fila.querySelector("[data-hasta-completo]").textContent = d.length === 15 && a.length === 15 ? "= " + a : "";
+          var est = fila.querySelector("[data-venta-estado]"), n = 0, malas = 0;
+          est.textContent = ""; est.style.color = "";
+          if (!d || !a) return;
+          if (d.length !== 15 || a.length !== 15 || d.slice(0, FIJO) !== a.slice(0, FIJO) || numero(a) < numero(d)) { est.textContent = "⚠ Revisá el desde y el hasta: el chip tiene 15 números y solo cambian los últimos."; est.style.color = "var(--rojo)"; return; }
+          var saltear = {};
+          fila.querySelector("[data-saltear]").value.split(/[,\s]+/).forEach(function (x) { var c = completar(x, d); if (c) saltear[c] = true; });
+          for (var k = numero(d); k <= numero(a); k++) {
+            var c = chipN(d.slice(0, FIJO), k);
+            if (saltear[c]) continue;
+            var sx = TERNEROS_VENTA[c];
+            if (!sx && BAJA[c]) { errores.push("El chip " + c + " ya está dado de baja (" + BAJA[c] + "): salteálo."); malas++; }
+            else if (!sx) { errores.push("El chip " + c + " no está dado de alta: salteálo o cargalo en la carga rápida de terneros."); malas++; }
+            else if (sx !== sexo) { errores.push("El chip " + c + " es de " + (sx === "M" ? "un ternero" : "una ternera") + ": este rango es de " + (sexo === "M" ? "machos" : "hembras") + "."); malas++; }
+            else if (elegidos[c]) { errores.push("El chip " + c + " está en dos rangos."); malas++; }
+            else { elegidos[c] = true; n++; if (sx === "M") m++; else h++; }
+          }
+          est.textContent = malas ? "⚠ " + n + " bien · " + malas + " con error" : "✔ " + n + (sexo === "M" ? " terneros" : " terneras");
+          if (n) tramosRes[sexo].push(corto(d) + " a " + corto(a));
+          est.style.color = malas ? "var(--rojo)" : "var(--verde)";
+        });
+        document.querySelector("[data-venta-errores]").innerHTML = errores.slice(0, 5).map(function (e) { return '<span class="error-txt">⚠ ' + e + "</span>"; }).join("");
+        document.querySelector("[data-venta-disponibles]").innerHTML = disponibles(elegidos).map(function (t) {
+          return '<button class="disp" type="button" data-usar-tramo="' + t.sexo + "|" + chipN(t.pref, t.desde) + "|" + chipN(t.pref, t.hasta) + "|" + t.saltear.map(function (x) { return x.slice(-3); }).join(", ") + '">' +
+            '<span class="badge ' + (t.sexo === "M" ? "info" : "tierra") + '">' + (t.sexo === "M" ? "Machos" : "Hembras") + "</span>" +
+            '<strong class="mono">' + corto(chipN(t.pref, t.desde)) + (t.cant > 1 ? " a " + corto(chipN(t.pref, t.hasta)) : "") + "</strong>" +
+            "<small>" + t.cant + (t.sexo === "M" ? (t.cant === 1 ? " ternero" : " terneros") : (t.cant === 1 ? " ternera" : " terneras")) + (t.saltear.length ? " · sin el " + t.saltear.map(function (x) { return "…" + x; }).join(", ") : "") + "</small></button>";
+        }).join("") || '<span class="chico">No quedan terneros con chip para vender.</span>';
+        // Otros animales
+        var o = 0, msjs = [];
+        otros.querySelectorAll("[data-venta-otro]").forEach(function (f) {
+          f.querySelector("[data-quitar-otro]").classList.toggle("oculto", otros.children.length < 2);
+          var id = identificar(f.querySelector("input").value);
+          if (id.vacio) return;
+          if (id.error) msjs.push(id.error);
+          else if (OTROS[id.caravana]) { o++; msjs.push("✔ " + id.caravana + " · " + OTROS[id.caravana]); }
+          else msjs.push("⚠ " + id.caravana + " no está dada de alta.");
+        });
+        document.querySelector("[data-venta-otros-estado]").textContent = msjs.join(" · ");
+        var total = m + h + o;
+        document.querySelector("[data-venta-cuenta]").innerHTML =
+          "<div><span>Machos</span><strong>" + m + "</strong></div>" +
+          '<b class="op">+</b><div><span>Hembras</span><strong>' + h + "</strong></div>" +
+          (o ? '<b class="op">+</b><div><span>' + (o === 1 ? "Suelto" : "Sueltos") + "</span><strong>" + o + "</strong></div>" : "") +
+          '<b class="op">=</b><div class="total"><span>Total</span><strong>' + total + "</strong><small>terneros/as</small></div>";
+        document.querySelector("[data-venta-peso]").innerHTML = importesVenta(total, "terneros/as");
+        function cabezas(n) { return n + (n === 1 ? " cabeza" : " cabezas"); }
+        // Paso 3: solo la cantidad y, de cada rango, los últimos 4 números del primero y del último chip
+        function filaRes(cant, tramos) { return "<strong>" + cabezas(cant) + "</strong>" + (tramos.length ? ' · <span class="mono">' + tramos.join(", ") + "</span>" : ""); }
+        document.querySelector("[data-res-m]").innerHTML = filaRes(m, tramosRes.M);
+        document.querySelector("[data-res-h]").innerHTML = filaRes(h, tramosRes.H);
+        document.querySelector("[data-res-sueltos-fila]").classList.toggle("oculto", !o);
+        document.querySelector("[data-res-sueltos]").innerHTML = "<strong>" + cabezas(o) + "</strong>";
+        var kilos = numVenta("venta-kilos"), precio = numVenta("venta-precio"), dolar = numVenta("venta-dolar");
+        document.querySelector("[data-res-kilos]").textContent = kilos.toLocaleString("es-AR") + " kg";
+        document.querySelector("[data-res-prom]").textContent = (total ? Math.round(kilos / total) : 0) + " kg";
+        // Una fila por importe; las de dólares solo si se cargó el dólar del día
+        document.querySelector("[data-res-precio]").textContent = pesos(precio);
+        document.querySelector("[data-res-total]").innerHTML = "<strong>" + pesos(kilos * precio) + "</strong>";
+        document.querySelectorAll("[data-res-usd]").forEach(function (f) { f.classList.toggle("oculto", !dolar); });
+        document.querySelector("[data-res-precio-usd]").textContent = dolar ? dolares(precio / dolar) : "";
+        document.querySelector("[data-res-dolar]").textContent = dolar ? pesos(dolar) : "";
+        document.querySelector("[data-res-total-usd]").innerHTML = dolar ? "<strong>" + dolares(kilos * precio / dolar) + "</strong>" : "";
+        var conf = document.querySelector("[data-res-confirmar]");
+        conf.textContent = "CONFIRMAR LA VENTA DE " + total + " TERNEROS/AS";
+        conf.dataset.guardar = "Venta registrada: " + total + " terneros/as (" + m + " machos y " + h + " hembras" + (o ? ", " + o + (o === 1 ? " suelto" : " sueltos") : "") + ")";
+      }
+      function agregarRango(sexo, desde, hasta, saltear) {
+        var filas = [].slice.call(rangos.querySelectorAll("[data-venta-rango]"));
+        function vacia(f) { return !f.querySelector("[data-desde]").value.trim(); }
+        // Un lote elegido va a una fila vacía o, si no hay, a una nueva: no pisa otro rango, así lo elegido no vuelve a la lista
+        var fila = filas.find(vacia);
+        var nueva = !fila;
+        if (nueva) fila = MOLDE.cloneNode(true);
+        fila.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+        if (sexo) { fila.querySelector("[data-sexo]").value = sexo; fila.querySelector("[data-desde]").value = desde; fila.querySelector("[data-hasta]").value = hasta.slice(-3); fila.querySelector("[data-saltear]").value = saltear || ""; }
+        if (nueva) rangos.appendChild(fila);
+        revisar();
+        fila.querySelector(sexo ? "[data-hasta]" : "[data-desde]").focus();
+      }
+      rangos.addEventListener("input", revisar);
+      rangos.addEventListener("change", revisar);
+      rangos.addEventListener("click", function (e) {
+        var q = e.target.closest("[data-quitar-venta]");
+        if (q) { q.closest("[data-venta-rango]").remove(); revisar(); }
+      });
+      document.querySelector("[data-agregar-venta]").addEventListener("click", function () { agregarRango(); });
+      document.querySelectorAll("[data-deslizar]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lista = document.querySelector("[data-venta-disponibles]");
+          if (lista.scrollBy) lista.scrollBy({ left: +b.dataset.deslizar * 240, behavior: "smooth" });
+        });
+      });
+      document.querySelector("[data-venta-disponibles]").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-usar-tramo]");
+        if (!b) return;
+        var p = b.dataset.usarTramo.split("|");
+        agregarRango(p[0], p[1], p[2], p[3]);
+      });
+      function agregarOtro() {
+        var f = otros.querySelector("[data-venta-otro]").cloneNode(true);
+        f.querySelector("input").value = "";
+        otros.appendChild(f);
+        revisar();
+        f.querySelector("input").focus();
+      }
+      otros.addEventListener("input", revisar);
+      document.querySelector("[data-agregar-otro]").addEventListener("click", agregarOtro);
+      otros.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); agregarOtro(); } });
+      otros.addEventListener("click", function (e) {
+        var q = e.target.closest("[data-quitar-otro]");
+        if (q) { q.closest("[data-venta-otro]").remove(); revisar(); }
+      });
+      ["venta-kilos", "venta-precio", "venta-dolar"].forEach(function (id) { document.getElementById(id).addEventListener("input", revisar); });
+      revisar();
+    })();
+
+    // Venta general: cada animal por su caravana, con su categoría y edad (RN-018)
+    (function () {
+      var VENDIBLES = {
+        "AB123 B133": ["Vaca", "8 años", "vacía en el tacto del 14/04/2026"],
+        "AB123 B102": ["Vaca", "10 años", ""],
+        "AB123 A140": ["Vaca", "11 años", "vacía en el tacto del 14/04/2026"],
+        "AB123 A151": ["Vaca", "9 años", ""],
+        "AB123 B081": ["Vaca", "7 años", "preñada en el tacto del 14/04/2026"],
+        "AB123 C022": ["Novillito", "1 año y 9 meses", ""],
+        "GH234 A007": ["Toro", "6 años", ""]
+      };
+      var DE_BAJA = { "AB123 B047": "murió el 20/04/2026" };
+      var lista = document.querySelector("[data-vg]");
+      function revisar() {
+        var filas = lista.querySelectorAll("[data-vg-fila]"), vistas = {}, n = 0, cats = {};
+        filas.forEach(function (fila) {
+          fila.querySelector("[data-quitar-vg]").classList.toggle("oculto", filas.length < 2);
+          var id = identificar(fila.querySelector("input").value), c = id.caravana, msj = "", bien = false;
+          if (id.vacio) msj = "";
+          else if (id.error) msj = id.error;
+          else if (vistas[c]) msj = "⚠ Ya cargaste este animal" + (id.chip ? " (el chip es de " + c + ")." : ".");
+          else if (DE_BAJA[c]) msj = "⚠ Está dado de baja (" + DE_BAJA[c] + "): no se puede vender.";
+          else if (!VENDIBLES[c]) msj = "⚠ No está dada de alta. Revisá el número o sacala.";
+          else {
+            var a = VENDIBLES[c]; bien = true; n++; cats[a[0]] = (cats[a[0]] || 0) + 1;
+            msj = "✔ " + (id.chip ? "Chip de " + c + " · " : "") + a[0] + " · " + a[1] + (a[2] ? " · " + a[2] : "") + (PERDIDAS[c] ? " · ⚠ perdió la caravana el " + PERDIDAS[c] + " (se vende igual)" : "");
+          }
+          if (c) vistas[c] = true;
+          var est = fila.querySelector("[data-vg-estado]");
+          est.textContent = msj; est.style.color = bien ? "var(--verde)" : "var(--rojo)";
+        });
+        document.querySelector("[data-vg-cuenta]").textContent = "✔ " + n + (n === 1 ? " animal" : " animales") + (n ? ": " + Object.keys(cats).map(function (k) { return cats[k] + " " + k.toLowerCase() + (cats[k] > 1 ? "s" : ""); }).join(", ") : "");
+        document.querySelector("[data-vg-peso]").innerHTML = importesVenta(n);
+      }
+      function agregar() {
+        var fila = lista.querySelector("[data-vg-fila]").cloneNode(true);
+        fila.querySelector("input").value = "";
+        lista.appendChild(fila);
+        revisar();
+        fila.querySelector("input").focus();
+      }
+      lista.addEventListener("input", revisar);
+      lista.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); agregar(); } });
+      lista.addEventListener("click", function (e) {
+        var q = e.target.closest("[data-quitar-vg]");
+        if (q) { q.closest("[data-vg-fila]").remove(); revisar(); }
+      });
+      document.querySelector("[data-agregar-vg]").addEventListener("click", agregar);
+      ["venta-kilos", "venta-precio", "venta-dolar"].forEach(function (id) { document.getElementById(id).addEventListener("input", revisar); });
+      revisar();
+    })();
+
     // Filas de animales que faltaron sin identificar (RN-027)
     document.addEventListener("click", function (e) {
       var agregar = e.target.closest("[data-agregar-faltante]");
@@ -786,6 +1146,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll('[data-para="vacunar"], [data-para="desparasitar"]').forEach(function (sec) {
       var aviso = sec.querySelector("[data-serie-vencida]");
+      if (!aviso) return;
       function revisar() {
         var fechas = [].map.call(sec.querySelectorAll('input[type="date"]'), function (i) { return i.value; }).filter(Boolean).sort();
         var ultima = fechas[fechas.length - 1];

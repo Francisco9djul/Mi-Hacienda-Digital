@@ -21,7 +21,7 @@
 | Iniciar sesión / recuperar contraseña | RF-001, RF-002 | ✔ | ✔ | ✔ |
 | Gestionar usuarios | RF-003 | CLMB | — | — |
 | Ver auditoría | RF-004 | L | — | — |
-| Animales: alta y modificación | RF-005, RF-006 | CLM | CLM | L |
+| Animales: alta y modificación (incluida la carga rápida de terneros) | RF-005, RF-006, RF-054 | CLM | CLM | L |
 | Animales: baja y reingreso | RF-007, RF-042 | B | — | — |
 | Animales sin identificar: ver | RF-052 | L | L | L |
 | Animales sin identificar: corregir la cantidad (con motivo) | RF-052 | M | — (lo mueven solos la parición y las altas que carga) | — |
@@ -45,7 +45,7 @@
 | Animales apartados | RF-045 | CLMB | CLM | L |
 | Alimentación y reservas | RF-046 | CLMB | CLM | L |
 | Historial sanitario | RF-020 | L | L | L |
-| Eventos reproductivos | RF-021 a RF-026 | CLMB | CLM | L |
+| Eventos reproductivos | RF-021 a RF-025 | CLMB | CLM | L |
 | Alertas reproductivas | RF-027 | L | L | L |
 | Reportes y tablero | RF-028 a RF-032, RF-034, RF-039 | L | L | L |
 | Exportar PDF y Excel | RF-033 | ✔ | ✔ | ✔ |
@@ -83,3 +83,5 @@
 | 0.16 | 2026-12-08 | Francisco Garcia Martinez | Agregar caravanas electrónicas a varios animales (RF-053): administrador y peón |
 | 0.17 | 2026-12-08 | Francisco Garcia Martinez | Se quita RF-053 |
 | 0.18 | 2026-12-09 | Francisco Garcia Martinez | Anular el alta y deshacer una baja: solo el Administrador (RN-037) |
+| 0.19 | 2026-12-12 | Francisco Garcia Martinez | Eventos reproductivos sin RF-026 (destete) |
+| 0.20 | 2026-12-14 | Francisco Garcia Martinez | La carga rápida de terneros (RF-054) tiene los mismos permisos que el alta |

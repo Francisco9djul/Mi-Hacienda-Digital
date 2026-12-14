@@ -32,7 +32,6 @@ classDiagram
         +string cuig
         +string localidad
         +List~int~ diasAvisos
-        +int edadDesteteDias
         +int sinIdentificar
         +sumarSinIdentificar(cantidad, motivo, origen)
         +restarSinIdentificar(cantidad, motivo, origen) bool
@@ -71,6 +70,7 @@ classDiagram
         +TipoEdad tipoEdad
         +Denticion denticion
         +EstadoAnimal estado
+        +FormaAlta formaAlta
         +Date caravanaPerdidaDesde
         +Raza raza
         +Categoria categoria
@@ -128,6 +128,12 @@ classDiagram
         +edadInicialEnMeses() int
         +desdeEdad(meses)$ Denticion
     }
+    class FormaAlta {
+        <<enumeration>>
+        INDIVIDUAL
+        CARGA_RAPIDA
+        IMPORTACION
+    }
     class EstadoAnimal {
         <<enumeration>>
         ACTIVO
@@ -146,6 +152,7 @@ classDiagram
     Animal --> TipoNacimiento
     Animal --> Denticion
     Animal --> EstadoAnimal
+    Animal --> FormaAlta
 
     class Caravana {
         +TipoCaravana tipo
@@ -349,7 +356,6 @@ classDiagram
         +TipoJornada tipo
         +string descripcion
         +int sinIdentificar
-        +int cantidad
         +int vaquillonas
         +Usuario usuario
         +List~Evento~ eventos
@@ -376,14 +382,16 @@ classDiagram
         +string comprador
         +int cantidad
         +decimal kilosTotales
-        +decimal desbastePct
         +decimal precioKg
+        +decimal tipoCambio
         +decimal comisionPct
         +decimal gastos
         +List~CobroCuota~ cuotas
         +total() decimal
         +neto() decimal
         +pesoPromedio() decimal
+        +precioKgUsd() decimal
+        +totalUsd() decimal
         +cobrada() bool
     }
     class CobroCuota {
@@ -539,3 +547,6 @@ classDiagram
 | 0.45 | 2026-12-12 | Francisco Garcia Martinez | "Perdió la caravana" deja de ser un motivo de baja y de `MotivoSinIdentificar`: `Animal.caravanaPerdidaDesde`, `marcarCaravanaPerdida()` y `caravanaEncontrada()` (RN-021) |
 | 0.46 | 2026-12-12 | Francisco Garcia Martinez | La castración pasa a ser la jornada de yerra, con `Jornada.vaquillonas` |
 | 0.47 | 2026-12-12 | Francisco Garcia Martinez | La yerra pasa al ternero a ternero capado, que a los 12 meses pasa solo a novillito (RN-006, RN-036) |
+| 0.48 | 2026-12-12 | Francisco Garcia Martinez | Se quitan `Jornada.cantidad` y `edadDesteteDias` (sin destete) |
+| 0.49 | 2026-12-14 | Francisco Garcia Martinez | `Animal.formaAlta` y enum `FormaAlta` (carga rápida de terneros, RF-054) |
+| 0.50 | 2026-12-14 | Francisco Garcia Martinez | `Venta`: sin `desbastePct`; `tipoCambio`, `precioKgUsd()` y `totalUsd()` (RN-020) |

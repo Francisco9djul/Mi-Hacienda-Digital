@@ -177,9 +177,9 @@ Aplicación **web**, pensada para usarse **en la computadora** del productor y *
 
 - Registro y seguimiento individual de animales, incluida la importación inicial desde planillas.
 - Módulo de sanidad con plan sanitario y alertas de vencimientos.
-- Módulo de reproducción: temporada de servicio, tactos, pariciones, abortos, destetes y celos (opcional).
+- Módulo de reproducción: temporada de servicio, tactos, pariciones, abortos y celos (opcional).
 - Carga por **jornada** (un mismo evento para muchos animales), pensada para pasar al sistema lo anotado en la manga.
-- Reportes e índices: stock, preñez, parición, destete y mortandad, con exportación a PDF y Excel.
+- Reportes e índices: stock, preñez, parición y mortandad, con exportación a PDF y Excel.
 - Usuarios con roles.
 - Respaldo de datos.
 
@@ -223,7 +223,7 @@ Quedan para la v2.0: la instalación, la base local en el dispositivo, la cola d
 | **M1 — Usuarios y seguridad** | Inicio de sesión, recuperación de contraseña, ABM de usuarios, roles, auditoría. |
 | **M2 — Animales** | Alta, modificación y baja; ficha con historial; búsqueda; categorías; pesadas; genealogía; importación desde planillas. |
 | **M3 — Sanidad** | Vacunaciones y tratamientos (individuales o por jornada), casos de enfermedad, plan sanitario, períodos de retiro, alertas. |
-| **M4 — Reproducción** | Temporada de servicio con toros en grupo, tacto, parición con alta de la cría, aborto, destete, alertas reproductivas, celo (opcional). |
+| **M4 — Reproducción** | Temporada de servicio con toros en grupo, tacto, parición con alta de la cría, aborto, alertas reproductivas, celo (opcional). |
 | **M5 — Reportes** | Tablero de inicio, stock por categoría, índices reproductivos, mortandad, mortalidad y enfermedades de terneros, cobertura sanitaria, exportación. |
 | **M6 — Configuración** | Datos del establecimiento, catálogos (razas, categorías, productos, toros y enfermedades), respaldo. |
 
@@ -308,3 +308,4 @@ flowchart LR
 | 0.6 | 2026-11-03 | Francisco Garcia Martinez | Datos del productor reemplazados por datos ficticios (nombre, establecimiento, ubicación, códigos SENASA y montos) para publicar el repositorio |
 | 0.7 | 2026-11-06 | Francisco Garcia Martinez | Stack elegido (React, Node.js con NestJS y PostgreSQL), hosting en Render y Neon con sus límites, y estrategia de respaldos; repositorio público en los recursos técnicos; experiencia del alumno en JS/TS registrada |
 | 0.8 | 2026-11-28 | Francisco Garcia Martinez | Preparación en la v1.0 para la PWA de la v2.0 (celular o notebook en el campo) |
+| 0.9 | 2026-12-12 | Francisco Garcia Martinez | Alcance sin el destete |

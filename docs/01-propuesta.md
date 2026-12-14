@@ -94,8 +94,8 @@ Desarrollar una aplicación web para la gestión integral del rodeo bovino del e
 |---|---|---|---|---|---|---|
 | **OE-01** | Centralizar el registro individual de todos los animales del establecimiento. | Ficha por animal con caravana, categoría, raza e historial. | 100% del rodeo activo cargado en el sistema. | Importación inicial desde planillas (RF-014). | Resuelve P1 y P5. | Al finalizar el módulo de animales (etapa 3). |
 | **OE-02** | Controlar la sanidad del rodeo con alertas de vencimientos. | Registro de vacunas y tratamientos con alertas. | 0 vacunas obligatorias vencidas sin alerta previa durante la prueba. | Alertas calculadas a partir del plan sanitario. | Resuelve P2 y P6. | Al finalizar la etapa 4. |
-| **OE-03** | Llevar el control reproductivo completo del rodeo de cría. | Celos, servicios, tactos, pariciones y destetes. | 100% de los eventos de la temporada registrados y vinculados a cada vaca. | Carga por jornada en la manga. | Resuelve P3. | Al finalizar la etapa 5. |
-| **OE-04** | Obtener stock e índices productivos sin cálculos manuales. | Reportes de stock, preñez, parición, destete y mortandad. | Reporte generado en menos de 1 minuto, con valores iguales al cálculo manual de control. | Calculados con los datos ya cargados. | Resuelve P4. | Al finalizar la etapa 6. |
+| **OE-03** | Llevar el control reproductivo completo del rodeo de cría. | Celos, servicios, tactos y pariciones. | 100% de los eventos de la temporada registrados y vinculados a cada vaca. | Carga por jornada en la manga. | Resuelve P3. | Al finalizar la etapa 5. |
+| **OE-04** | Obtener stock e índices productivos sin cálculos manuales. | Reportes de stock, preñez, parición y mortandad. | Reporte generado en menos de 1 minuto, con valores iguales al cálculo manual de control. | Calculados con los datos ya cargados. | Resuelve P4. | Al finalizar la etapa 6. |
 | **OE-05** | Garantizar acceso seguro según el rol de cada usuario. | Usuarios con roles y permisos. | 100% de las funcionalidades restringidas según la matriz de roles. | Control de acceso por rol estándar. | Protege los datos del establecimiento. | Transversal, verificado en la etapa 7. |
 | **OE-06** | Lograr que el productor use el sistema de forma autónoma. | Interfaz simple y capacitación. | El productor completa las cargas frecuentes sin ayuda después de una capacitación de 1 hora. | Diseño para PC, letra grande, lenguaje de campo. | Sin adopción no hay beneficio. | Al cierre del proyecto (etapa 7). |
 
@@ -157,3 +157,4 @@ quadrantChart
 | 0.8 | 2026-11-03 | Francisco Garcia Martinez | Nombre del proyecto: Mi Hacienda Digital (antes Mi Yerra Digital) |
 | 0.9 | 2026-11-03 | Francisco Garcia Martinez | Registros actuales validados con el cuaderno de campo |
 | 0.10 | 2026-11-03 | Francisco Garcia Martinez | Datos del productor reemplazados por datos ficticios (nombre, establecimiento, ubicación, códigos SENASA y montos) para publicar el repositorio |
+| 0.11 | 2026-12-12 | Francisco Garcia Martinez | OE-03 y OE-04 sin el destete |

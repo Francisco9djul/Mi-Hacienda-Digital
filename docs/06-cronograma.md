@@ -64,7 +64,7 @@ gantt
 
     section 5. Reproducción
     Servicio, tacto, parto y aborto    :e51, 2027-01-13, 7d
-    Destete y alertas reproductivas    :e52, after e51, 3d
+    Alertas reproductivas              :e52, after e51, 3d
     H5 Reproducción                    :milestone, h5, 2027-01-22, 0d
 
     section 6. Reportes
@@ -97,7 +97,7 @@ En cada hito se prueba solo la parte MVP de los requisitos. El detalle de lo que
 | — | 19/10 – 13/12/2026 | Relevamiento y diseño (etapas 1 y 2) | Mockups |
 | I1 | 14 – 22/12/2026 | Login, usuarios, configuración, animales, sin identificar e importación | **Beta**: el rodeo cargado |
 | I2 | 26/12/2026 – 12/01/2027 | Jornadas, enfermos, plan sanitario, productos y alertas sanitarias | Una vacunación real |
-| I3 | 13 – 22/01/2027 | Servicio, tacto, parto, aborto, destete y alertas reproductivas | Una parición real |
+| I3 | 13 – 22/01/2027 | Servicio, tacto, parto, aborto y alertas reproductivas | Una parición real |
 | I4 | 23/01 – 01/02/2027 | Tablero, reportes, pruebas y ajustes | Entrega de la v1.0 |
 
 ## 6. Seguimiento
@@ -115,3 +115,4 @@ En cada hito se prueba solo la parte MVP de los requisitos. El detalle de lo que
 | 0.3 | 2026-11-03 | Francisco Garcia Martinez | Nombre del proyecto: Mi Hacienda Digital (antes Mi Yerra Digital) |
 | 0.4 | 2026-12-11 | Francisco Garcia Martinez | Replanificación: solo el MVP, 2 a 4 hs por día, beta el 22/12/2026 y v1.0 en local el 01/02/2027 (sin despliegue), receso de Navidad y Año Nuevo, reserva de 6 a 8 hs por día; hitos con los requisitos actuales |
 | 0.5 | 2026-12-11 | Francisco Garcia Martinez | H5: sin el celo (RF-021) ni el servicio individual, que quedan fuera del MVP |
+| 0.6 | 2026-12-12 | Francisco Garcia Martinez | Etapa 5 e I3 sin el destete |

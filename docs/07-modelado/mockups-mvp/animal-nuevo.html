@@ -15,11 +15,10 @@
   <div class="encabezado">
     <div>
       <h1>Nuevo animal</h1>
-      <p>Solo se cargan animales con caravana: una vaca comprada, o los terneros que caravaneaste en el destete o antes de venderlos. Los campos con <span style="color:var(--rojo)">*</span> son obligatorios. Los demás (madre, padre, datos de la inseminación y observaciones) se pueden completar después.</p>
     </div>
   </div>
 
-  <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Nació un ternero? No lo cargues acá: registrá el <a href="paricion.html">parto</a> desde la madre y el ternero suma a los <strong>animales sin identificar</strong> (hoy 15). Cuando lo caravanees, lo das de alta acá, de a uno.<br>¿Vuelve un animal de otro de tus campos? Escribí su caravana: si lo habías dado de baja por traslado, el sistema te ofrece <strong>registrar el reingreso</strong> con toda su historia.</div></div>
+  <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>¿Nació un ternero? No lo cargues acá: registrá el <a href="paricion.html">parto</a> desde la madre y el ternero suma a los <strong>animales sin identificar</strong> (hoy 15). Cuando lo caravanees, lo das de alta acá o, si son terneros para vender, en la <a href="terneros-rapido.html">carga rápida de terneros</a>.</div></div>
 
   <form class="card">
     <div class="form-grid">
@@ -43,7 +42,6 @@
         <span class="ayuda" id="ayuda-propio">AB123 es el código de tu establecimiento (se configura en <a href="configuracion.html">Configuración</a>): escribí solo el número del animal. <a href="#" onclick="otroCampo(true); return false">¿Viene de otro campo?</a></span>
         <span class="ayuda oculto" id="ayuda-otro">Escribí el código del campo de origen y el número del animal, como dice su caravana. <a href="#" onclick="otroCampo(false); return false">Es de mi campo</a></span>
         <span class="error-txt oculto" id="err-car"></span>
-        <span class="ayuda">Para probar el reingreso, escribí <strong>A120</strong>.</span>
       </div>
       <div class="aviso warn completo oculto" id="aviso-reingreso"><i data-ico="aviso"></i><div>
         <strong>La caravana AB123 A120 es de un novillito que llevaste a otro campo el 10/07/2026.</strong> ¿Volvió? No lo cargues como un animal nuevo: registrá el reingreso y vuelve a estar activo con toda su historia.
@@ -128,7 +126,7 @@
         <select class="input" id="pel"><option value="">Elegí…</option><option selected>Negro</option><option>Colorado</option></select>
       </div>
 
-      <p class="seccion-form completo">Origen y padres</p>
+      <p class="seccion-form completo">Origen</p>
 
       <div class="campo completo">
         <span class="label">Origen</span>
@@ -149,6 +147,8 @@
         <span class="ayuda">Si el ternero ya tiene caravana, dalo de alta aparte, como otro animal comprado.</span>
       </div>
       <div class="aviso info completo oculto" id="aviso-al-pie"><i data-ico="info"></i><div>El ternero suma 1 a los <strong>animales sin identificar</strong>: hoy hay 15 y pasan a <strong>16</strong>. Cuando lo caravanees, lo das de alta como "Del campo".</div></div>
+
+      <p class="seccion-form completo">Padres</p>
 
       <div class="campo">
         <label for="madre">Madre (caravana)</label>

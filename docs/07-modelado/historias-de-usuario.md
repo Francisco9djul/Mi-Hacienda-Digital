@@ -9,7 +9,7 @@
 ## Índice por módulo
 
 - [M1 — Usuarios y seguridad](#m1--usuarios-y-seguridad) (HU-01 a HU-04, HU-49 y HU-50)
-- [M2 — Animales](#m2--animales) (HU-05 a HU-15, HU-41 a HU-43, HU-45, HU-46 y HU-52)
+- [M2 — Animales](#m2--animales) (HU-05 a HU-15, HU-41 a HU-43, HU-45, HU-46, HU-52 y HU-54)
 - [M3 — Sanidad](#m3--sanidad) (HU-16 a HU-20, HU-38, HU-40, HU-44, HU-47 y HU-51)
 - [M4 — Reproducción](#m4--reproducción) (HU-21 a HU-27)
 - [M5 — Reportes](#m5--reportes) (HU-28 a HU-34, HU-39 y HU-48)
@@ -91,7 +91,7 @@
   - El número del animal tiene que ser 1 letra y 3 números, y el del chip, 15 números; si no, me avisa con un ejemplo.
   - Al guardar, se abre la ficha del animal.
   - La raza viene preseleccionada en Aberdeen Angus, la raza del establecimiento, y se puede cambiar.
-  - Cargo los animales de a uno. Si el origen es "del campo", cada animal resta 1 a los **animales sin identificar** y el sistema me muestra cuántos quedan. Si no alcanzan, me avisa ("no quedan animales sin identificar, revisá la cantidad") y me deja guardar (RN-034). Un animal comprado no los cambia.
+  - Cargo los animales de a uno (los terneros que caravaneo para vender, también en la carga rápida, HU-54). Si el origen es "del campo", cada animal resta 1 a los **animales sin identificar** y el sistema me muestra cuántos quedan. Si no alcanzan, me avisa ("no quedan animales sin identificar, revisá la cantidad") y me deja guardar (RN-034). Un animal comprado no los cambia.
   - El animal empieza su historial con el alta: no hereda lo que se le aplicó cuando estaba sin identificar.
 
 ### HU-06 — Modificar datos de un animal
@@ -185,10 +185,11 @@
 - **Criterios de aceptación:**
   - Selecciono animales por filtro (categoría, sexo), por selección en el listado o **escribiendo o pegando una lista de caravanas**. La vacunación no usa caravanas: se elige por categoría (HU-16).
   - Las caravanas inexistentes se informan antes de confirmar.
-  - Tipos de jornada: vacunación, desparasitación, enfermos, análisis, tacto, servicio, **yerra** (castración), destete, **venta**, **compra**, pesada y alimentación.
+  - Tipos de jornada: vacunación, desparasitación, enfermos, análisis, tacto, servicio, **yerra** (castración), **venta**, **compra**, pesada y alimentación.
   - La **yerra** (castración) se carga en pasos, como la vacunación: primero la fecha, el **total de terneros castrados**, la **cantidad de vaquillonas que hay** (solo como dato) y una observación; después, las caravanas de los que **tienen caravana**; al final confirmo el resumen. Los demás (total menos los con caravana) quedan solo como cantidad en la jornada (RN-034) y, al caravanearlos, los doy de alta como terneros capados (o novillitos, si ya tienen un año). Los con caravana quedan con la castración en su ficha y pasan solos a ternero capado y, al cumplir 12 meses, a novillito (RN-006); si incluyo un animal que no es ternero macho, el sistema me avisa y no lo deja guardar. Al **corregir la yerra** puedo cambiar la fecha, las cantidades, las vaquillonas, la observación y también **agregar o sacar terneros con caravana**: el que agrego pasa a ternero capado y el que saco vuelve a ternero. Los tratamientos se cargan con el animal enfermo (HU-38).
-  - En la venta solo elijo animales con caravana: los que no la tienen primero los doy de alta (HU-05, RN-018). El destete y los terneros sin caravana de la yerra son solo una cantidad.
-  - En la jornada de venta cargo la fecha, la cantidad y los **kilos totales del lote**: cada animal queda con el peso promedio (RN-020). Los animales se dan de baja por venta. Los terneros vendidos cuentan como destetados en el % de destete (RN-014). Los datos comerciales se cargan en el mismo paso (HU-41).
+  - En la jornada de venta elijo el **tipo de venta**: **de terneros** o **general**. En la venta general (por ejemplo, 8 vacas viejas) agrego cada animal por su caravana o su chip y veo su categoría, edad y último tacto; queda dado de baja con toda su historia. Al guardar cualquiera de las dos veo el registro de la venta, con sus datos y sus animales, y lo puedo corregir o anular.
+  - En la venta solo elijo animales con caravana: los que no la tienen primero los doy de alta (HU-05 o, los terneros, en la carga rápida, HU-54). Los terneros los elijo por rango de chips de la caravana electrónica (sexo, desde, hasta y los que salteo) y el sistema me muestra los rangos que quedan para vender (RN-038). Un ternero con un chip fuera de los rangos, u otro animal, lo agrego suelto por su chip o caravana. Los terneros sin caravana de la yerra son solo una cantidad.
+  - En la jornada de venta cargo la fecha, la cantidad y los **kilos totales del lote**: cada animal queda con el peso promedio (RN-020). Los animales se dan de baja por venta. Los datos comerciales se cargan en el mismo paso (HU-41).
   - Para tacto, pesada y venta puedo cargar un valor distinto por animal en una tabla.
   - Al confirmar, se crea un evento por animal, todos vinculados a la misma jornada.
 
@@ -196,7 +197,7 @@
 **Como** productor, **quiero** anotar a quién vendí, los kilos, el precio por kilo, el total y cuándo cobro, **para** tener las ventas en un solo lugar y no olvidarme de ningún cobro.
 - RF-041 · Prioridad **S** · 5 pts
 - **Criterios de aceptación:**
-  - En la jornada de venta cargo comprador, kilos del lote, % de desbaste, precio por kilo, % de comisión y gastos. El sistema calcula kilos netos, peso promedio, bruto y neto (RN-020).
+  - En la jornada de venta cargo comprador, kilos del lote, precio por kilo en pesos, el dólar del día si quiero, % de comisión y gastos. El sistema calcula el peso promedio y el bruto y el neto en pesos; si cargué el dólar, también el precio por kilo y los totales en dólares (RN-020).
   - Cargo una o más cuotas de cobro (por ejemplo, 50 % a 30 días y 50 % a 60 días) y marco cada una como cobrada (RN-026).
   - Veo un listado de las ventas del período (cabezas, kilos, bruto y neto) con las cuotas pendientes y vencidas.
   - Si algún animal de la venta está en período de retiro, el sistema me avisa cuál y cuántos días le quedan, pero me deja confirmar la venta (RN-009).
@@ -250,6 +251,20 @@
   - Entre un conteo y otro, el número se ajusta solo con los partos, las compras, las altas y las muertes.
   - Si cargo un parto, una compra o una muerte con fecha igual o anterior al último conteo, el número no cambia, porque ese conteo ya lo incluía: queda en el historial como "ya incluido en el conteo".
   - Nunca queda en negativo: si una carga lo dejaría por debajo de 0, el sistema avisa y queda en 0.
+
+### HU-54 — Cargar rápido los terneros que caravaneo para vender
+**Como** productor, **quiero** dar de alta de una vez los terneros que caravaneo para vender, solo con el chip de la caravana electrónica y el sexo, **para** no cargarlos de a uno cuando son 50.
+- RF-054 · Prioridad **M** · 3 pts
+- Decisión del alumno (2026-12-14). ⚠️ Supuesto — a validar con el productor.
+- **Criterios de aceptación:**
+  - Cargo la fecha del caravaneo y uno o más rangos de chips: sexo, raza, desde y hasta (por ejemplo, machos Aberdeen Angus 032000000001010 a 034 y hembras 032000000001035 a 060). La raza se aplica a todos los terneros del rango; si en el medio hay otra raza, lo parto en dos rangos. El desde lo escribo completo; el hasta, solo con los últimos 3 números, porque los chips son correlativos, y debajo veo el chip completo (RN-038).
+  - Si una caravana del rango se rompió o se perdió, pongo su chip en **Saltear** y no se carga.
+  - El sistema me sugiere el desde: el chip que sigue al último que cargué, o al hasta del rango anterior.
+  - Veo la lista de terneros que se van a cargar. Si alguno tiene un chip fuera de los rangos, lo agrego aparte con su sexo.
+  - Si un chip ya está cargado en otro animal, o se repite, el sistema me lo marca y no me deja guardar.
+  - Veo el resumen (por ejemplo, 24 terneros + 26 terneras = 50) y cuánto bajan los sin identificar; si no alcanzan, me avisa y quedan en 0 (RN-034).
+  - Los terneros entran como Ternero o Ternera, con la raza de su rango y nacidos en el campo, sin pelaje ni madre ni caravana de número; los puedo completar después en Editar animal.
+  - Después los vendo por tandas en la jornada de venta, eligiéndolos por rango (HU-15).
 
 ## M3 — Sanidad
 
@@ -424,19 +439,11 @@
   - Registro fecha y causa probable.
   - La hembra vuelve a estado "vacía" y se cuenta en los índices de la temporada.
 
-### HU-26 — Registrar destetes
-**Como** productor, **quiero** registrar el destete de los terneros, **para** calcular el % de destete.
-- RF-026 · Prioridad **M** · 3 pts
-- **Criterios de aceptación:**
-  - Cargo la fecha, cuántos terneros desteté y una observación, en un solo paso. Queda en el historial de jornadas; no elijo animales ni queda en ninguna ficha (RN-018).
-  - Si los terneros se venden, no cargo el destete: la venta ya los cuenta como destetados (RN-014).
-  - Puedo corregir o anular la jornada de destete.
-
 ### HU-27 — Recibir alertas reproductivas
-**Como** productor, **quiero** saber qué vacas están por parir, cuáles quedaron vacías y qué terneros están para destetar, **para** organizar el trabajo.
+**Como** productor, **quiero** saber qué vacas están por parir y cuáles quedaron vacías, **para** organizar el trabajo.
 - RF-027 · Prioridad **S** · 3 pts
 - **Criterios de aceptación:**
-  - El tablero muestra cuándo empieza la temporada de parición, las vacas preñadas que no parieron al terminar esa temporada, las vacas vacías del último tacto y, según las fechas de los partos de la temporada, cuántas crías en edad de destete siguen sin identificar (RN-034).
+  - El tablero muestra cuándo empieza la temporada de parición, las vacas preñadas que no parieron al terminar esa temporada y las vacas vacías del último tacto.
   - Desde cada alerta veo el listado de animales y puedo exportarlo.
 
 ## M5 — Reportes
@@ -449,7 +456,7 @@
   - Puedo elegir una fecha pasada y ver el stock a esa fecha.
 
 ### HU-29 — Ver los índices reproductivos
-**Como** productor, **quiero** ver el % de preñez, parición y destete de cada temporada, **para** evaluar cómo anduvo el rodeo.
+**Como** productor, **quiero** ver el % de preñez y de parición de cada temporada, **para** evaluar cómo anduvo el rodeo.
 - RF-029 · Prioridad **M** · 5 pts
 - **Criterios de aceptación:**
   - Elijo la temporada de servicio y veo los índices calculados según el [glosario](../00-glosario.md#índices-productivos) (RN-012).
@@ -531,7 +538,7 @@
 - RF-036 · Prioridad **S** · 1 pt
 - **Criterios de aceptación:**
   - Cargo nombre, RENSPA, localidad, logo (opcional) y el código de caravana del establecimiento (AB123).
-  - Configuro los días de aviso de los vencimientos (60, 30 y 7 por defecto, RN-010) y la edad de destete.
+  - Configuro los días de aviso de los vencimientos (60, 30 y 7 por defecto, RN-010).
 
 ### HU-37 — Descargar un respaldo de mis datos
 **Como** administrador, **quiero** descargar toda mi información, **para** tener una copia propia por si pasa algo.
@@ -546,10 +553,10 @@
 
 | Prioridad | Cantidad | Puntos |
 |---|---|---|
-| Must | 34 | 119 |
+| Must | 35 | 122 |
 | Should | 15 | 38 |
 | Could | 2 | 4 |
-| **Total v1.0** | **51** | **161** |
+| **Total v1.0** | **52** | **164** |
 | Excluida (HU-11) | 1 | 2 |
 
 ## Historial de versiones
@@ -636,3 +643,13 @@
 | 0.77 | 2026-12-12 | Francisco Garcia Martinez | HU-13: la madre por caravana o chip, tiene que existir y ser hembra |
 | 0.78 | 2026-12-12 | Francisco Garcia Martinez | HU-42: reingreso también desde la ficha, buscando el animal en el listado |
 | 0.79 | 2026-12-12 | Francisco Garcia Martinez | HU-23: el tacto se carga agregando caravanas de a una, como la vacunación y la yerra |
+| 0.80 | 2026-12-12 | Francisco Garcia Martinez | Se quita HU-26 (destete); HU-15, HU-27, HU-29 y HU-36 sin destete, % de destete, alerta de crías en edad de destete ni edad de destete |
+| 0.81 | 2026-12-14 | Francisco Garcia Martinez | Nueva HU-54 (carga rápida de terneros por rango); HU-15: en la venta los terneros se eligen por rango; HU-05 la menciona |
+| 0.82 | 2026-12-14 | Francisco Garcia Martinez | HU-15: en la venta, los animales fuera de los rangos se agregan sueltos |
+| 0.83 | 2026-12-14 | Francisco Garcia Martinez | HU-15: dos tipos de venta (de terneros y general) con su registro al guardar |
+| 0.84 | 2026-12-14 | Francisco Garcia Martinez | HU-15: una sola jornada de venta con el tipo a elegir |
+| 0.85 | 2026-12-14 | Francisco Garcia Martinez | HU-15 y HU-54: los terneros que se venden llevan solo la caravana electrónica; carga rápida y venta por rango de chips (decisión del productor) |
+| 0.86 | 2026-12-14 | Francisco Garcia Martinez | HU-41: precio por kilo en pesos y dólar del día, con los totales en pesos y en dólares; sin desbaste |
+| 0.87 | 2026-12-14 | Francisco Garcia Martinez | HU-54: raza por rango en la carga rápida de terneros |
+| 0.88 | 2026-12-14 | Francisco Garcia Martinez | HU-41: el dólar del día es opcional |
+| 0.89 | 2026-12-14 | Francisco Garcia Martinez | HU-54: el hasta con los últimos 3 números y el chip completo a la vista |
