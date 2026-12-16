@@ -406,12 +406,13 @@
   - Queda registrado con fecha y observaciones en el historial reproductivo.
 
 ### HU-22 — Registrar la temporada de servicio
-**Como** productor, **quiero** registrar cuándo puse y saqué los toros y qué vacas entraron en servicio, **para** calcular los índices y saber cuándo van a parir.
+**Como** productor, **quiero** registrar cuándo puse y saqué los toros y cuáles puse, **para** calcular los índices y saber cuándo van a parir.
 - RF-022 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Cargo la temporada con fecha de entrada y de salida de los toros (por ejemplo, del 27/8 al 11/1).
-  - Elijo las hembras que entraron en servicio (por categoría o lista de caravanas, como jornada).
-  - Puedo indicar los toros del grupo (opcional). No se registra qué toro sirvió a cada vaca (RN-004).
+  - Registro un solo servicio por temporada (por año), con la fecha de entrada y de salida de los toros, sus toros y una observación. El sistema no me deja cargar un segundo servicio en el mismo año.
+  - Si durante la temporada cambio los toros (por ejemplo, del 1/9 al 31/10 con dos toros y del 1/11 al 31/12 con otros dos), cargo los cuatro y lo anoto en la observación.
+  - No cargo las vacas en el servicio: se asocian al servicio cuando cargo el tacto (HU-23).
+  - No se registra qué toro sirvió a cada vaca (RN-004).
   - Como excepción, puedo registrar un servicio individual de una vaca con un toro conocido (por ejemplo, "Don Pancho") y su fecha; el sistema calcula la fecha probable de parto.
   - La temporada se puede copiar del año anterior con las fechas actualizadas.
 
@@ -419,9 +420,10 @@
 **Como** productor, **quiero** registrar el resultado del tacto, **para** saber qué vacas están preñadas y cuáles vacías.
 - RF-023 · Prioridad **M** · 3 pts
 - **Criterios de aceptación:**
-  - Registro el resultado (preñada o vacía). Los meses de gestación son opcionales: el productor no los anota.
-  - Si está preñada, el sistema muestra el período de parición esperado según la temporada (RN-008).
-  - Puedo cargar el tacto de todo un lote en una jornada: agrego las caravanas de a una (la de número o el chip; con Enter paso a la siguiente) y en cada fila marco P o V. El sistema me dice qué animal es y me avisa si no existe, si está repetido o si no es una vaca o vaquillona.
+  - En la jornada de tacto cargo solo las vacías; las demás vacas y vaquillonas quedan preñadas. Si alguna no pasó por el tacto, puedo cargar su caravana (opcional, una o varias) y queda registrado que no se tactó; no cuenta como preñada.
+  - El tacto se asocia solo al servicio de la temporada (no tengo que elegirlo); para las preñadas, el sistema muestra el período de parición esperado según ese servicio (RN-008).
+  - Agrego las caravanas de a una (la de número o el chip; con Enter paso a la siguiente). El sistema me dice qué animal es y me avisa si no existe, si está repetido o si no es una vaca o vaquillona, y me muestra la cuenta: vacas y vaquillonas − no pasaron − vacías = preñadas.
+  - En el tacto de una vaca desde su ficha marco preñada o vacía; los meses de gestación son opcionales.
 
 ### HU-24 — Registrar pariciones
 **Como** productor, **quiero** registrar el parto con el sexo y el pelaje de cada cría, **para** tener el conteo de la parición y saber cuántos animales sin identificar tengo.

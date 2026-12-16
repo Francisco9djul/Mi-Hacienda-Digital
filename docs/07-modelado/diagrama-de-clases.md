@@ -342,10 +342,11 @@ classDiagram
     PlanSanitarioItem "*" --> "1..*" Categoria
 
     class TemporadaServicio {
-        +string nombre
-        +Date inicio
-        +Date fin
+        +int anio
+        +Date entrada
+        +Date salida
         +List~Animal~ toros
+        +string observacion
         +periodoParicion() Periodo
     }
     EventoReproductivo --> TemporadaServicio

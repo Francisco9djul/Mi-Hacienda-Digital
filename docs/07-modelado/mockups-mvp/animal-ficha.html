@@ -81,7 +81,7 @@
       <h2>Resumen</h2>
       <dl class="datos" style="grid-template-columns:1fr">
         <div class="dato"><dt>Estado reproductivo</dt><dd><span class="badge ok">Preñada</span> <small>(tacto 14/04/2026)</small></dd></div>
-        <div class="dato"><dt>Temporada de servicio</dt><dd>2025-2026 · 27/08/2025 al 11/01/2026</dd></div>
+        <div class="dato"><dt>Temporada de servicio</dt><dd>Del 27/08/2025 al 11/01/2026 <small>(temporada 2025)</small></dd></div>
         <div class="dato"><dt>Parición esperada</dt><dd>06/06 al 21/10/2026 <small>(faltan 11 días)</small></dd></div>
         <div class="dato"><dt>Partos</dt><dd>3</dd></div>
         <div class="dato"><dt>Carbunclo 2026</dt><dd><span class="badge ok">Aplicada 08/10</span></dd></div>
@@ -103,9 +103,7 @@
         <table class="tabla">
           <thead><tr><th>Fecha</th><th>Evento</th><th>Detalle</th><th>Cargó</th><th></th></tr></thead>
           <tbody>
-            <tr><td data-label="Fecha">27/08/2026</td><td data-label="Evento"><span class="badge info">Servicio</span></td><td data-label="Detalle">Temporada 2026-2027 · entró con los 4 toros (en curso)</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
-            <tr><td data-label="Fecha">14/04/2026</td><td data-label="Evento"><span class="badge ok">Tacto</span></td><td data-label="Detalle">Preñada · parición esperada del 06/06 al 21/10/2026</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
-            <tr><td data-label="Fecha">27/08/2025</td><td data-label="Evento"><span class="badge info">Servicio</span></td><td data-label="Detalle">Temporada 2025-2026 · hasta el 11/01/2026 · 4 toros</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
+            <tr><td data-label="Fecha">14/04/2026</td><td data-label="Evento"><span class="badge ok">Tacto</span></td><td data-label="Detalle">Preñada · servicio del 27/08/2025 al 11/01/2026 · parición esperada del 06/06 al 21/10/2026</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
             <tr><td data-label="Fecha">18/08/2025</td><td data-label="Evento"><span class="badge ok">Parto</span></td><td data-label="Detalle">Normal — ternera negra, viva (sumó 1 a los animales sin identificar)</td><td data-label="Cargó">Juan</td><td class="sin-label"><button class="btn-link btn" data-abrir="modal-anular">Anular</button></td></tr>
             <tr class="anulado"><td data-label="Fecha">10/04/2025</td><td data-label="Evento">Tacto</td><td data-label="Detalle">Vacía — anulado: "Se cargó a la vaca equivocada"</td><td data-label="Cargó">Juan</td><td class="sin-label"></td></tr>
           </tbody>
@@ -283,7 +281,8 @@ motivoBaja();
         <div class="campo"><span class="label">Resultado <span class="req">*</span></span>
           <div class="opciones"><label><input type="radio" name="res" checked> Preñada</label><label><input type="radio" name="res"> Vacía</label></div></div>
         <div class="campo"><label>Meses de gestación</label><input class="input" placeholder="Opcional"></div>
-        <div class="campo"><label>Parición esperada</label><input class="input" value="06/06 al 21/10/2026" disabled><span class="ayuda">Temporada de servicio 27/08/2025 – 11/01/2026 + 283 días</span></div>
+        <div class="campo"><label>Servicio</label><input class="input" value="2025 · del 27/08/2025 al 11/01/2026" disabled><span class="ayuda">El servicio de la temporada (hay uno por año).</span></div>
+        <div class="campo"><label>Parición esperada</label><input class="input" value="06/06 al 21/10/2026" disabled><span class="ayuda">Servicio + 283 días</span></div>
         <div class="campo completo"><label>Observaciones</label><textarea class="input"></textarea></div>
       </div>
       <p class="chico mt">Para el tacto de todo el rodeo usá <a href="jornada-nueva.html?tipo=tacto">Nueva jornada</a>.</p>

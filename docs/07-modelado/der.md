@@ -7,7 +7,7 @@
 - **Eventos separados por dominio:** los eventos sanitarios y reproductivos tienen atributos muy distintos, así que van en tablas separadas (`EVENTO_SANITARIO`, `EVENTO_REPRODUCTIVO`). Las pesadas y los cambios de categoría también tienen tabla propia.
 - **Jornada:** agrupa eventos cargados en una misma operación sobre varios animales (RF-015). Cada evento puede pertenecer, opcionalmente, a una jornada.
 - **Sin borrado físico (RNF-014):** los animales tienen `estado` y datos de baja. Los eventos tienen `anulado`, `motivo_anulacion` y `anulado_por`.
-- **Toros:** un toro es un `ANIMAL` macho del establecimiento. Como los toros están en grupo con las vacas, se registran **por temporada** (`TEMPORADA_TORO`) y no por servicio. La genealogía apunta a `ANIMAL` (madre y, si se conoce, padre). No hay inseminación artificial en la v1.0.
+- **Toros:** un toro es un `ANIMAL` macho del establecimiento. Como los toros están en grupo con las vacas, se registran **por temporada** (`TEMPORADA_TORO`) y no por vaca: cada temporada tiene un solo servicio (uno por año), con sus fechas, sus toros y una observación. Si el productor cambia los toros durante la temporada, se cargan todos y el cambio se anota en la observación; no se registra qué toro sirvió a cada vaca. La genealogía apunta a `ANIMAL` (madre y, si se conoce, padre). No hay inseminación artificial en la v1.0.
 - **Enfermedades:** los casos de enfermedad son eventos sanitarios de tipo `ENFERMEDAD`, con la enfermedad del catálogo, la causa probable y la evolución. Sus tratamientos son eventos de tipo `TRATAMIENTO` vinculados por `caso_id`, con producto y retiro (RN-030). Un caso sin identificar tiene `animal_id` nulo para siempre y guarda categoría, pelaje y observación: figura en el historial de enfermedades, pero en ninguna ficha (RN-021).
 - **Alertas:** se **calculan** a partir de los eventos y del plan sanitario, sin guardarse en una tabla. Así se evita mantener datos desincronizados. Si hiciera falta por rendimiento, se agregaría una tabla de caché.
 - **Cuaderno del productor (2026-11-03):** se agregaron mellizos (datos de la segunda cría en la parición), servicio individual (`toro_id`), animales apartados, cuotas de cobro (`COBRO_CUOTA`) y alimentación con stock de reservas (`SUPLEMENTACION`, `RESERVA`).
@@ -54,8 +54,9 @@ erDiagram
     ANIMAL ||--o{ EVENTO_REPRODUCTIVO : "tiene (hembra)"
     ANIMAL |o--o{ EVENTO_REPRODUCTIVO : "toro del servicio individual"
     TEMPORADA_SERVICIO ||--o{ EVENTO_REPRODUCTIVO : agrupa
-    TEMPORADA_SERVICIO ||--o{ TEMPORADA_TORO : tiene
+    TEMPORADA_SERVICIO ||--|{ TEMPORADA_TORO : tiene
     ANIMAL ||--o{ TEMPORADA_TORO : "toro en"
+    JORNADA ||--o| TEMPORADA_SERVICIO : "datos del servicio"
 
     JORNADA |o--o{ EVENTO_SANITARIO : agrupa
     JORNADA |o--o{ EVENTO_REPRODUCTIVO : agrupa
@@ -251,9 +252,11 @@ erDiagram
     }
     TEMPORADA_SERVICIO {
         uuid id PK
-        string nombre
+        int anio UK
+        uuid jornada_id FK
         date fecha_inicio
         date fecha_fin
+        string observacion
     }
     TEMPORADA_TORO {
         uuid temporada_id FK
@@ -451,7 +454,7 @@ erDiagram
 | `RECORDATORIO.animal_id` | Opcional | Nulo en un caso sin identificar; entonces `evento_sanitario_id` es obligatorio y el aviso muestra sus datos |
 | `ENFERMEDAD.nombre` | Texto | Valores iniciales: Diarrea, Neumonía, Ombligo, Otra |
 | `EVENTO_REPRODUCTIVO.tipo` | `CELO`, `SERVICIO`, `TACTO`, `PARICION`, `ABORTO` | Los atributos usados dependen del tipo (ver abajo) |
-| `EVENTO_REPRODUCTIVO.resultado_tacto` | `PRENADA`, `VACIA` | |
+| `EVENTO_REPRODUCTIVO.resultado_tacto` | `PRENADA`, `VACIA`, `NO_TACTADA` | En la jornada de tacto se cargan las `VACIA` y, opcionalmente, las `NO_TACTADA`; el resto de las vacas y vaquillonas activas recibe `PRENADA` (RF-023) |
 | `EVENTO_REPRODUCTIVO.tipo_parto` | `NORMAL`, `ASISTIDO`, `CESAREA` | |
 | `EVENTO_REPRODUCTIVO.estado_cria`, `estado_cria2` | `VIVA`, `MUERTA` | Solo en `PARICION`; los de la segunda cría, si son mellizos. Cada `VIVA` suma 1 a `sin_identificar` (RN-005, RN-034); no se crea ningún animal. `MUERTA` cuenta en la mortalidad de terneros (RN-016). `sexo_cria` y `pelaje_cria` sirven para el conteo de la parición |
 | `JORNADA.fecha` | Fecha | El día de trabajo. Todos los eventos de la jornada la toman; lo hecho otro día va en otra jornada (RN-023) |
@@ -462,8 +465,8 @@ erDiagram
 | Tipo | Atributos |
 |---|---|
 | `CELO` | fecha, observaciones |
-| `SERVICIO` | fecha y fecha_hasta (entrada y salida de los toros), temporada_id. Los toros están en `TEMPORADA_TORO`. Excepción: servicio individual de una hembra con `toro_id` y fecha (RN-004) |
-| `TACTO` | fecha, resultado_tacto, meses_gestacion (opcional), fecha_probable_parto (solo si hay meses de gestación; si no, se usa el período de parición de la temporada, RN-008) |
+| `SERVICIO` | Solo para el servicio individual de una hembra con `toro_id` y fecha (RN-004). El servicio con toros en grupo no crea eventos por hembra: es la propia `TEMPORADA_SERVICIO` (una por año, `anio` único), con la entrada y la salida de los toros (`fecha_inicio`, `fecha_fin`), sus toros (`TEMPORADA_TORO`) y una `observacion` (por ejemplo, si cambió los toros a mitad de la temporada). Las vacas se asocian en el tacto |
+| `TACTO` | fecha, resultado_tacto, meses_gestacion (opcional), temporada_id (el servicio de la temporada), fecha_probable_parto (solo si hay meses de gestación; si no, se usa el período de parición de la temporada, RN-008) |
 | `PARICION` | fecha, tipo_parto, sexo_cria, pelaje_cria, estado_cria y, si son mellizos, sexo_cria2, pelaje_cria2, estado_cria2 |
 | `ABORTO` | fecha, observaciones |
 

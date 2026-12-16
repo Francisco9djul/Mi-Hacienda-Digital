@@ -38,7 +38,7 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Yerra** | Jornada de trabajo en la manga con los terneros: marcar, señalar, vacunar y castrar. En Los Álamos los terneros **no** se caravanean en la yerra sino al destete, que muchas veces coincide con la venta. En la app, *jornada* es una carga de un mismo evento para muchos animales. |
 | **Celo** | Período en que la hembra acepta al macho. |
 | **Servicio** | Cubrir a la hembra, por **servicio natural** (toro) o **inseminación artificial (IA)**. En Los Álamos es solo servicio natural, con 4 toros juntos con las vacas: no se sabe qué toro sirvió a cada vaca. Solo hay animales comprados que nacieron por inseminación en la cabaña: se anota con una observación al darlos de alta. |
-| **Temporada de servicio** | Período del año en que se ponen los toros con las vacas o se insemina. En Los Álamos, de fines de agosto a principios de enero (por ejemplo, del 27/8 al 11/1); cambia cada año. |
+| **Temporada de servicio** | Período del año en que se ponen los toros con las vacas o se insemina. En Los Álamos, de fines de agosto a principios de enero (por ejemplo, del 27/8 al 11/1); cambia cada año. Tiene un solo servicio por año, con sus fechas, sus toros y una observación: si se cambian los toros (por ejemplo, de septiembre a octubre con dos toros y de noviembre a diciembre con otros dos), se cargan todos y el cambio se anota en la observación, sin saber qué toro sirvió a cada vaca. El tacto se asocia al servicio de su temporada. Se nombra por el año en que empieza: la temporada 2025 va de agosto de 2025 a enero de 2026. |
 | **Pajuela** | Dosis de semen congelado que se usa en la inseminación artificial. No se usa en Los Álamos. |
 | **Tacto** | Diagnóstico de preñez por palpación rectal. También puede hacerse por **ecografía**. En Los Álamos lo hace el productor en marzo – abril, sin anotar los meses de preñez. |
 | **Preñada / Vacía** | Resultado del diagnóstico: con cría en gestación o sin ella. |
@@ -81,8 +81,9 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 
 | Índice | Cálculo |
 |---|---|
-| **% de preñez** | Vacas preñadas en el tacto ÷ vacas servidas × 100 |
-| **% de parición** | Terneros nacidos ÷ vacas servidas × 100 |
+| **% de preñez** | Vacas preñadas en el tacto ÷ vacas tactadas × 100 |
+| **% de parición** | Terneros nacidos ÷ vacas tactadas × 100 |
+| **% de abortos** | Abortos registrados ÷ vacas preñadas en el tacto × 100. Un valor alto puede indicar un problema sanitario (por ejemplo, brucelosis). |
 | **% de mortalidad de terneros** | Terneros muertos (al nacer o siendo terneros) ÷ terneros nacidos en la temporada × 100 |
 | **% de terneros con diarrea / neumonía** | Terneros con al menos un caso de esa enfermedad ÷ terneros nacidos en la temporada × 100. También se le dice **morbilidad**. |
 

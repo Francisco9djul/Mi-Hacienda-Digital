@@ -62,19 +62,20 @@
     <section class="card">
       <h2>¿Qué hiciste?</h2>
       <div class="tipos" id="tipos" style="margin-top:1rem">
-        <button class="tipo activo" type="button" data-valor="vacunar">Vacunar<small>Carbunclo, aftosa…</small></button>
-        <button class="tipo" type="button" data-valor="enfermos">Enfermos<small>Diarrea, neumonía…</small></button>
-        <button class="tipo" type="button" data-valor="desparasitar">Desparasitar<small>Mosca, piojo, internos…</small></button>
-        <button class="tipo" type="button" data-valor="tacto">Tacto<small>Preñada o vacía</small></button>
         <button class="tipo" type="button" data-valor="servicio">Servicio<small>Poner los toros</small></button>
+        <button class="tipo" type="button" data-valor="tacto">Tacto<small>Preñada o vacía</small></button>
+        <button class="tipo" type="button" data-valor="parto">Parto<small>Parió o abortó</small></button>
         <button class="tipo" type="button" data-valor="castrar">Yerra<small>Castrar terneros</small></button>
+        <button class="tipo activo" type="button" data-valor="vacunar">Vacunar<small>Carbunclo, aftosa…</small></button>
+        <button class="tipo" type="button" data-valor="desparasitar">Desparasitar<small>Mosca, piojo, internos…</small></button>
+        <button class="tipo" type="button" data-valor="enfermos">Enfermos<small>Diarrea, neumonía…</small></button>
         <button class="tipo" type="button" data-valor="venta">Venta<small>Terneros, vacas, toros…</small></button>
       </div>
     </section>
 
     <section class="card">
       <h2 id="titulo-datos">Datos de la vacunación</h2>
-      <p class="chico">Se aplican a todos los animales de la jornada.</p>
+      <p class="chico" id="bajada-datos">Se aplican a todos los animales de la jornada.</p>
 
       <!-- Vacunar -->
       <div class="form-grid campos-tipo" data-para="vacunar">
@@ -177,19 +178,24 @@
       <!-- Tacto -->
       <div class="form-grid campos-tipo oculto" data-para="tacto">
         <div class="campo"><label>Fecha <span class="req">*</span></label><input class="input" type="date" value="2026-04-14"></div>
-        <div class="campo"><label>Temporada de servicio</label><select class="input"><option>2025-2026 (27/08/2025 – 11/01/2026)</option></select></div>
-        <div class="completo aviso info"><i data-ico="info"></i><div>Las preñadas van a tener una <strong>parición esperada del 06/06 al 21/10/2026</strong>, según la temporada de servicio. Los meses de gestación son opcionales.</div></div>
+        <div class="campo"><label for="tacto-servicio">Servicio</label><input class="input" id="tacto-servicio" value="2025 · del 27/08/2025 al 11/01/2026" disabled><span class="ayuda">El servicio de la temporada (hay uno por año).</span></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>Las vacas y vaquillonas que no cargues como vacías quedan <strong>preñadas</strong>, con parición esperada del <strong>06/06 al 21/10/2026</strong> según el servicio.</div></div>
       </div>
 
-      <!-- Servicio -->
+      <!-- Parto: se elige la vaca y se carga en Registrar parto (RF-024) -->
+      <div class="form-grid campos-tipo oculto" data-para="parto">
+        <div class="campo"><label for="parto-vaca">Caravana de la vaca <span class="req">*</span></label><input class="input mono" id="parto-vaca" placeholder="Ej: B081 o el chip de 15 números" value="B081"><span class="ayuda" data-parto-estado></span></div>
+      </div>
+
+      <!-- Servicio: uno solo por temporada (por año), con fechas, toros y observación (RF-022, RN-004) -->
       <div class="form-grid campos-tipo oculto" data-para="servicio">
-        <div class="campo"><label>Temporada</label><input class="input" value="2026-2027"></div>
+        <div class="campo"><label for="serv-temporada">Temporada <span class="req">*</span></label><select class="input" id="serv-temporada"><option value="2026">2026</option><option value="2027" selected>2027</option></select></div>
         <div class="campo"><span class="label">Método</span><div class="opciones"><label><input type="radio" checked disabled> Servicio natural (toros en grupo)</label></div></div>
-        <div class="campo"><label>Entran los toros <span class="req">*</span></label><input class="input" type="date" value="2026-08-27"></div>
-        <div class="campo"><label>Salen los toros</label><input class="input" type="date" value="2027-01-11"><span class="ayuda">Se puede completar después.</span></div>
-        <div class="campo completo"><span class="label">Toros del grupo (opcional)</span>
-          <div class="opciones"><label><input type="checkbox" checked> GH234 A007</label><label><input type="checkbox" checked> GH234 A011</label><label><input type="checkbox" checked> AB123 A102</label><label><input type="checkbox" checked> AB123 A115</label></div>
-          <span class="ayuda">No se registra qué toro sirvió a cada vaca: los toros van en grupo.</span></div>
+        <div class="campo"><label for="serv-desde">Entran los toros <span class="req">*</span></label><input class="input" id="serv-desde" type="date" value="2027-09-01"></div>
+        <div class="campo"><label for="serv-hasta">Salen los toros</label><input class="input" id="serv-hasta" type="date" value="2027-10-31"><span class="ayuda">Se puede completar después.</span></div>
+        <div class="campo completo"><span class="label">Toros <span class="req">*</span></span><div class="opciones" data-serv-toros><label><input type="checkbox" data-serv-toro checked> GH234 A007</label><label><input type="checkbox" data-serv-toro checked> GH234 A011</label><label><input type="checkbox" data-serv-toro> AB123 A102</label><label><input type="checkbox" data-serv-toro> AB123 A115</label></div><span class="ayuda" data-serv-estado></span></div>
+        <div class="campo completo"><label for="serv-obs">Observación</label><textarea class="input" id="serv-obs" placeholder="Ej: desde el 01/10 saqué A007 y A011 y puse A102 y A115"></textarea></div>
+        <div class="completo aviso info"><i data-ico="info"></i><div>Hay <strong>un solo servicio por año</strong>. Si durante la temporada cambiás los toros, marcalos a todos y anotá el cambio en la observación: no se registra qué toro sirvió a cada vaca.</div></div>
       </div>
 
       <!-- Yerra: castración de los terneros y cantidad de vaquillonas -->
@@ -348,22 +354,6 @@
     </section>
 
 
-    <!-- Lista simple (servicio) -->
-    <section class="card lista-tipo oculto" data-para="servicio">
-      <div class="card-titulo"><h3>5 animales en la jornada</h3><button class="btn btn-chico" type="button">Destildar todos</button></div>
-      <div class="tabla-wrap responsive">
-        <table class="tabla">
-          <thead><tr><th class="centro">✔</th><th>Caravana</th><th>Categoría</th><th>Aviso</th></tr></thead>
-          <tbody>
-            <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana" class="mono"><strong>AB123 B081</strong></td><td data-label="Categoría">Vaca</td><td data-label="Aviso">—</td></tr>
-            <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana" class="mono"><strong>AB123 B094</strong></td><td data-label="Categoría">Vaca</td><td data-label="Aviso">—</td></tr>
-            <tr class="aviso"><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana" class="mono"><strong>AB123 B102</strong></td><td data-label="Categoría">Vaca</td><td data-label="Aviso">Ya tiene esta vacuna el 08/10/2026</td></tr>
-            <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana" class="mono"><strong>AB123 C022</strong></td><td data-label="Categoría">Novillito</td><td data-label="Aviso">—</td></tr>
-            <tr><td class="centro sin-label"><input type="checkbox" checked></td><td data-label="Caravana" class="mono"><strong>GH234 A007</strong></td><td data-label="Categoría">Toro</td><td data-label="Aviso">—</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
 
     <!-- Enfermos: cada animal con su forma de identificarlo (RF-038, RN-021) -->
     <section class="card lista-tipo oculto" data-para="enfermos">
@@ -387,47 +377,29 @@
     </section>
 
 
-    <!-- Tacto: una fila por vaca, se agregan de a una (RF-021) -->
+    <!-- Tacto: solo se cargan las vacías; las demás vacas y vaquillonas quedan preñadas (RF-023) -->
     <section class="card lista-tipo oculto" data-para="tacto">
-      <div class="card-titulo"><h3>Resultado de cada vaca</h3><span class="chico"><kbd>Enter</kbd> agrega otra caravana</span></div>
-      <p class="chico">Escribí la caravana (la de número o el chip) y marcá <strong>P</strong> si está preñada o <strong>V</strong> si está vacía. Los meses de gestación son opcionales.</p>
-      <div class="tabla-wrap responsive">
-        <table class="tabla">
-          <thead><tr><th>Caravana</th><th>Resultado</th><th>Meses (opcional)</th><th>Parición esperada</th><th></th></tr></thead>
-          <tbody data-tacto>
-            <tr data-tacto-fila>
-              <td data-label="Caravana"><input class="input mono" placeholder="Ej: B081 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B081"><span class="ayuda" data-tacto-estado></span></td>
-              <td data-label="Resultado"><span class="pv"><button type="button" class="sel-p">P</button><button type="button">V</button></span></td>
-              <td data-label="Meses"><input class="input input-chico" placeholder="—" aria-label="Meses de gestación"></td>
-              <td data-label="Parición esperada" data-tacto-paricion>—</td>
-              <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></td>
-            </tr>
-            <tr data-tacto-fila>
-              <td data-label="Caravana"><input class="input mono" placeholder="Ej: B081 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B094"><span class="ayuda" data-tacto-estado></span></td>
-              <td data-label="Resultado"><span class="pv"><button type="button" class="sel-p">P</button><button type="button">V</button></span></td>
-              <td data-label="Meses"><input class="input input-chico" placeholder="—" aria-label="Meses de gestación"></td>
-              <td data-label="Parición esperada" data-tacto-paricion>—</td>
-              <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></td>
-            </tr>
-            <tr data-tacto-fila>
-              <td data-label="Caravana"><input class="input mono" placeholder="Ej: B081 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B133"><span class="ayuda" data-tacto-estado></span></td>
-              <td data-label="Resultado"><span class="pv"><button type="button">P</button><button type="button" class="sel-v">V</button></span></td>
-              <td data-label="Meses"><input class="input input-chico" placeholder="—" aria-label="Meses de gestación"></td>
-              <td data-label="Parición esperada" data-tacto-paricion>—</td>
-              <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></td>
-            </tr>
-            <tr data-tacto-fila>
-              <td data-label="Caravana"><input class="input mono" placeholder="Ej: B081 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 C004"><span class="ayuda" data-tacto-estado></span></td>
-              <td data-label="Resultado"><span class="pv"><button type="button">P</button><button type="button">V</button></span></td>
-              <td data-label="Meses"><input class="input input-chico" placeholder="—" aria-label="Meses de gestación"></td>
-              <td data-label="Parición esperada" data-tacto-paricion>—</td>
-              <td class="sin-label"><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="card-titulo"><h3>Vacías</h3><span class="chico"><kbd>Enter</kbd> agrega otra caravana</span></div>
+      <p class="chico">Cargá solo las vacías (la caravana de número o el chip). Las demás vacas y vaquillonas quedan preñadas.</p>
+      <div data-tacto-lista="vacia">
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B133"><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 A140"><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="EF789 A051"><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B147"><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B150"><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B152"><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: B133 o el chip de 15 números" aria-label="Caravana o chip" value="AB123 B160"><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
       </div>
-      <button class="btn btn-chico mt" type="button" data-agregar-tacto>+ Agregar otra caravana</button>
-      <p class="chico mt" data-tacto-cuenta></p>
+      <button class="btn btn-chico" type="button" data-agregar-tacto="vacia">+ Agregar otra vacía</button>
+
+      <div class="card-titulo" style="margin-top:2rem"><h3>¿Alguna no pasó por el tacto? <small class="chico">(opcional)</small></h3></div>
+      <p class="chico">Queda registrado que no se tactó y no se cuenta como preñada.</p>
+      <div data-tacto-lista="nopaso">
+        <div data-tacto-fila style="display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.5rem"><div style="flex:1;max-width:28rem"><input class="input mono" placeholder="Ej: C015 o el chip de 15 números" aria-label="Caravana o chip" value=""><span class="ayuda" data-tacto-estado></span></div><button class="btn-link btn" type="button" data-quitar-tacto>Quitar</button></div>
+      </div>
+      <button class="btn btn-chico" type="button" data-agregar-tacto="nopaso">+ Agregar otra</button>
+
+      <div class="resumen-venta mt" style="margin-top:1.75rem" data-tacto-cuenta></div>
     </section>
 
     <!-- Venta: animales con caravana, elegidos por rango (RN-014, RN-018, RN-038) -->
@@ -571,6 +543,36 @@
         <button class="btn btn-primario btn-grande" type="button" data-guardar="Venta registrada: 4 animales" data-ir="jornada-venta.html#general">CONFIRMAR LA VENTA DE 4 ANIMALES</button>
       </div>
       </div>
+      <div data-resumen="servicio" class="oculto">
+      <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
+        <div class="dato"><dt>Jornada</dt><dd>Servicio natural (toros en grupo)</dd></div>
+        <div class="dato"><dt>Temporada</dt><dd data-res-serv-temporada>2027</dd></div>
+        <div class="dato"><dt>Toros</dt><dd data-res-serv-toros></dd></div>
+        <div class="dato"><dt>Entran y salen</dt><dd data-res-serv-fechas></dd></div>
+        <div class="dato"><dt>Parición esperada</dt><dd data-res-paricion></dd></div>
+        <div class="dato"><dt>Observación</dt><dd data-res-serv-obs>—</dd></div>
+      </dl>
+      <div class="aviso info" style="margin-bottom:1rem"><i data-ico="info"></i><div>Las vacas se asocian a este servicio cuando cargues el tacto.</div></div>
+      <div class="form-pie">
+        <button class="btn" type="button" onclick="irPaso(1)">← Volver</button>
+        <button class="btn btn-primario btn-grande" type="button" data-res-servicio-confirmar data-guardar="Servicio guardado" data-ir="reproduccion.html#temporada">CONFIRMAR EL SERVICIO</button>
+      </div>
+      </div>
+      <div data-resumen="tacto" class="oculto">
+      <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
+        <div class="dato"><dt>Jornada</dt><dd>Tacto</dd></div>
+        <div class="dato"><dt>Fecha</dt><dd>14/04/2026</dd></div>
+        <div class="dato"><dt>Servicio</dt><dd data-res-tacto-serv></dd></div>
+        <div class="dato"><dt>Tactadas</dt><dd data-res-tacto-tact></dd></div>
+        <div class="dato"><dt>Preñadas</dt><dd data-res-tacto-pre></dd></div>
+        <div class="dato"><dt>Vacías</dt><dd data-res-tacto-vac></dd></div>
+        <div class="dato" data-res-tacto-np-fila><dt>No pasaron</dt><dd data-res-tacto-np></dd></div>
+      </dl>
+      <div class="form-pie">
+        <button class="btn" type="button" onclick="irPaso(2)">← Volver</button>
+        <button class="btn btn-primario btn-grande" type="button" data-res-tacto-confirmar data-guardar="Tacto guardado" data-ir="reproduccion.html">CONFIRMAR</button>
+      </div>
+      </div>
       <div data-resumen="castrar" class="oculto">
       <dl class="datos" style="grid-template-columns:1fr;margin:1rem 0 1.5rem">
         <div class="dato"><dt>Jornada</dt><dd>Yerra</dd></div>
@@ -597,14 +599,16 @@
     enfermos: ["Datos de los animales enfermos", "Enfermos"],
     desparasitar: ["Datos de la desparasitación", "Desparasitación"],
     tacto: ["Datos del tacto", "Tacto"],
+    parto: ["¿Qué vaca parió?", "Parto"],
     servicio: ["Datos de la temporada de servicio", "Servicio"],
     castrar: ["Datos de la yerra", "Yerra"],
     venta: ["Datos de la venta", "Venta de terneros"],
     "venta-general": ["Datos de la venta", "Venta general"]
   };
 
-  var TITULOS = { vacunar: "Vacunación", enfermos: "Enfermos", desparasitar: "Desparasitación", tacto: "Tacto", servicio: "Servicio", castrar: "Yerra", venta: "Venta de terneros", "venta-general": "Venta general" };
+  var TITULOS = { vacunar: "Vacunación", enfermos: "Enfermos", desparasitar: "Desparasitación", tacto: "Tacto", parto: "Parto", servicio: "Servicio", castrar: "Yerra", venta: "Venta de terneros", "venta-general": "Venta general" };
 
+  var tipoActual = "vacunar";
   function elegirTipo(tipo) {
     document.querySelectorAll(".campos-tipo").forEach(function (c) { c.classList.toggle("oculto", c.dataset.para.split(" ").indexOf(tipo) < 0); });
     document.querySelectorAll(".lista-tipo").forEach(function (c) { c.classList.toggle("oculto", c.dataset.para.split(" ").indexOf(tipo) < 0); });
@@ -612,9 +616,18 @@
     document.getElementById("titulo-datos").textContent = NOMBRES[tipo][0];
     // El título dice qué jornada se está cargando (lo demás de la página no cambia)
     document.getElementById("titulo-jornada").textContent = TITULOS[tipo] || "";
+    tipoActual = tipo;
+    var sinAnimales = tipo === "servicio", p2 = document.querySelector('#pasos [data-paso="2"]');
+    p2.classList.toggle("oculto", sinAnimales);
+    p2.nextElementSibling.classList.toggle("oculto", sinAnimales);
+    document.querySelector('#pasos [data-paso="3"] .n').textContent = sinAnimales ? "2" : "3";
+    document.getElementById("btn-siguiente").textContent = tipo === "parto" ? "CARGAR EL PARTO →" : sinAnimales ? "SIGUIENTE: CONFIRMAR →" : "SIGUIENTE: ELEGIR ANIMALES →";
+    document.getElementById("bajada-datos").classList.toggle("oculto", sinAnimales || tipo === "parto");
+    document.getElementById("pasos").classList.toggle("oculto", tipo === "parto");
+    if (tipo === "parto" && window.revisarParto) window.revisarParto(); else document.getElementById("btn-siguiente").disabled = false;
     document.getElementById("resumen-tipo").textContent = NOMBRES[tipo][1];
-    document.getElementById("card-animales").classList.toggle("oculto", ["vacunar", "desparasitar", "enfermos", "castrar", "tacto", "venta", "venta-general", "alimentar"].indexOf(tipo) >= 0);
-    document.querySelectorAll("[data-resumen]").forEach(function (r) { r.classList.toggle("oculto", r.dataset.resumen !== (["castrar", "venta", "venta-general"].indexOf(tipo) >= 0 ? tipo : "general")); });
+    document.getElementById("card-animales").classList.toggle("oculto", ["vacunar", "desparasitar", "enfermos", "castrar", "tacto", "parto", "servicio", "venta", "venta-general", "alimentar"].indexOf(tipo) >= 0);
+    document.querySelectorAll("[data-resumen]").forEach(function (r) { r.classList.toggle("oculto", r.dataset.resumen !== (["castrar", "venta", "venta-general", "servicio", "tacto"].indexOf(tipo) >= 0 ? tipo : "general")); });
     var kilos = document.getElementById("venta-kilos");
     if (tipo === "venta" || tipo === "venta-general") {
       document.getElementById("venta-tipo").value = tipo;
@@ -625,6 +638,10 @@
   }
 
   function irPaso(n) {
+    // El servicio no tiene paso de animales: las vacas se asocian en el tacto
+    if (tipoActual === "servicio" && n === 2) n = 3;
+    // El parto no es una jornada de varios animales: se elige la vaca y se carga en Registrar parto
+    if (tipoActual === "parto" && n === 2) { window.irParto(); return; }
     MiHacienda.activarTab(document.querySelector('[data-tab="j-' + n + '"]'));
     document.querySelectorAll("#pasos .paso").forEach(function (p) {
       var k = +p.dataset.paso;
@@ -646,7 +663,6 @@
 
     // Botones Preñada / Vacía del tacto
     document.querySelectorAll(".pv").forEach(function (pv) {
-      if (pv.closest("[data-tacto]")) return; // el tacto los maneja aparte
       var b = pv.querySelectorAll("button");
       b[0].addEventListener("click", function () { b[0].className = "sel-p"; b[1].className = ""; });
       b[1].addEventListener("click", function () { b[1].className = "sel-v"; b[0].className = ""; });
@@ -705,7 +721,7 @@
         if (!CHIPS[digitos]) return { error: "⚠ Ningún animal tiene este chip. Revisá el número o sacalo." };
         return { caravana: CHIPS[digitos], chip: true };
       }
-      return { caravana: c.indexOf("AB123") === 0 ? c : "AB123 " + c };
+      return { caravana: /^[A-Z]{2}\d{3} /.test(c) ? c : "AB123 " + c };
     }
     function revisarCastrados() {
       var lista = document.querySelector("[data-castrados]"), vistas = {}, ok = [];
@@ -748,51 +764,130 @@
       revisarCastrados();
     })();
 
-    // Tacto: caravanas que se agregan de a una, con su resultado (RF-021, RN-008)
-    var HEMBRAS = { "AB123 B081": "vaca", "AB123 B094": "vaca", "AB123 B102": "vaca", "AB123 B133": "vaca", "AB123 C004": "vaquillona", "AB123 C015": "vaquillona", "AB123 C022": "un novillito", "AB123 C061": "un ternero" };
+    // Tacto: se cargan solo las vacías y, si hay, las que no pasaron; el resto queda preñada (RF-023, RN-008)
+    // Parición esperada del servicio de la temporada 2025: entrada y salida de los toros + 283 días (RN-008)
+    var PARICION_SERVICIO = "06/06 al 21/10/2026";
+    var HEMBRAS = { "AB123 B081": "vaca", "AB123 B094": "vaca", "AB123 B102": "vaca", "AB123 B133": "vaca", "AB123 A140": "vaca", "EF789 A051": "vaca", "AB123 B147": "vaca", "AB123 B150": "vaca", "AB123 B152": "vaca", "AB123 B160": "vaca", "AB123 C004": "vaquillona", "AB123 C015": "vaquillona", "AB123 C022": "un novillito", "AB123 C061": "un ternero" };
+    var TOTAL_HEMBRAS = 97; // 92 vacas y 5 vaquillonas activas
     (function () {
-      var lista = document.querySelector("[data-tacto]");
+      var listas = document.querySelectorAll("[data-tacto-lista]"), serv = document.getElementById("tacto-servicio");
+      function corta(c) { return c.replace("AB123 ", ""); }
       function revisar() {
-        var filas = lista.querySelectorAll("[data-tacto-fila]"), vistas = {}, n = 0, pre = 0, vac = 0;
-        filas.forEach(function (fila) {
-          fila.querySelector("[data-quitar-tacto]").classList.toggle("oculto", filas.length < 2);
-          var id = identificar(fila.querySelector("input").value), c = id.caravana, msj = "", bien = false;
-          if (id.error) msj = id.error;
-          else if (id.vacio) msj = "";
-          else if (vistas[c]) msj = "⚠ Ya cargaste este animal" + (id.chip ? " (el chip es de " + c + ")." : ".");
-          else if (!HEMBRAS[c]) msj = "⚠ No está dada de alta. Revisá el número o sacala.";
-          else if (HEMBRAS[c] !== "vaca" && HEMBRAS[c] !== "vaquillona") msj = "⚠ Es " + HEMBRAS[c] + ": solo se tactan vacas y vaquillonas.";
-          else { bien = true; msj = "✔ " + (id.chip ? "Chip de " + c + " · " : "") + HEMBRAS[c].charAt(0).toUpperCase() + HEMBRAS[c].slice(1) + (PERDIDAS[c] ? " · ⚠ perdió la caravana el " + PERDIDAS[c] + " (se carga igual)" : ""); }
-          if (c) vistas[c] = true;
-          var est = fila.querySelector("[data-tacto-estado]");
-          est.textContent = msj; est.style.color = bien ? "var(--verde)" : "var(--rojo)";
-          var p = fila.querySelector(".sel-p"), v = fila.querySelector(".sel-v");
-          fila.querySelector("[data-tacto-paricion]").textContent = bien && p ? "06/06 al 21/10/2026" : "—";
-          if (bien) { n++; if (p) pre++; if (v) vac++; }
+        var vistas = {}, car = { vacia: [], nopaso: [] };
+        listas.forEach(function (lista) {
+          var tipo = lista.dataset.tactoLista, filas = lista.querySelectorAll("[data-tacto-fila]");
+          filas.forEach(function (fila) {
+            fila.querySelector("[data-quitar-tacto]").classList.toggle("oculto", filas.length < 2);
+            var id = identificar(fila.querySelector("input").value), c = id.caravana, msj = "", bien = false;
+            if (id.error) msj = id.error;
+            else if (id.vacio) msj = "";
+            else if (vistas[c]) msj = "⚠ Ya la cargaste" + (vistas[c] === tipo ? "." : vistas[c] === "vacia" ? " como vacía." : " como que no pasó.");
+            else if (!HEMBRAS[c]) msj = "⚠ No está dada de alta. Revisá el número o sacala.";
+            else if (HEMBRAS[c] !== "vaca" && HEMBRAS[c] !== "vaquillona") msj = "⚠ Es " + HEMBRAS[c] + ": solo se tactan vacas y vaquillonas.";
+            else { bien = true; msj = "✔ " + (id.chip ? "Chip de " + c + " · " : "") + HEMBRAS[c].charAt(0).toUpperCase() + HEMBRAS[c].slice(1) + (PERDIDAS[c] ? " · ⚠ perdió la caravana el " + PERDIDAS[c] + " (se carga igual)" : ""); }
+            if (c && !vistas[c]) vistas[c] = tipo;
+            var est = fila.querySelector("[data-tacto-estado]");
+            est.textContent = msj; est.style.color = bien ? "var(--verde)" : "var(--rojo)";
+            if (bien) car[tipo].push(corta(c));
+          });
         });
-        document.querySelector("[data-tacto-cuenta]").textContent = (pre + vac) + " de " + n + " con resultado · " + pre + " preñadas · " + vac + " vacías";
+        var vac = car.vacia.length, np = car.nopaso.length, tact = TOTAL_HEMBRAS - np, pre = tact - vac, par = PARICION_SERVICIO;
+        document.querySelector("[data-tacto-cuenta]").innerHTML =
+          "<div><span>Vacas y vaquillonas</span><strong>" + TOTAL_HEMBRAS + "</strong></div>" +
+          (np ? '<b class="op">−</b><div><span>No pasaron</span><strong>' + np + "</strong></div>" : "") +
+          '<b class="op">−</b><div><span>Vacías</span><strong>' + vac + "</strong></div>" +
+          '<b class="op">=</b><div class="total"><span>Preñadas</span><strong>' + pre + "</strong></div>";
+        // Paso 1 y paso 3
+        document.querySelector("[data-res-tacto-serv]").textContent = serv.value;
+        document.querySelector("[data-res-tacto-tact]").textContent = tact + " de " + TOTAL_HEMBRAS + " vacas y vaquillonas";
+        document.querySelector("[data-res-tacto-pre]").textContent = pre + " · parición esperada del " + par;
+        document.querySelector("[data-res-tacto-vac]").textContent = vac + (vac ? " · " + car.vacia.join(", ") : "");
+        document.querySelector("[data-res-tacto-np-fila]").classList.toggle("oculto", !np);
+        document.querySelector("[data-res-tacto-np]").textContent = np + " · " + car.nopaso.join(", ");
+        var conf = document.querySelector("[data-res-tacto-confirmar]");
+        conf.textContent = "CONFIRMAR EL TACTO";
+        conf.dataset.guardar = "Tacto guardado: " + pre + " preñadas y " + vac + " vacías";
       }
-      function agregar() {
+      function agregar(tipo) {
+        var lista = document.querySelector('[data-tacto-lista="' + tipo + '"]');
         var fila = lista.querySelector("[data-tacto-fila]").cloneNode(true);
         fila.querySelector("input").value = "";
-        fila.querySelector("[data-label=Meses] input").value = "";
-        fila.querySelectorAll(".pv button").forEach(function (b) { b.className = ""; });
         lista.appendChild(fila);
         revisar();
         fila.querySelector("input").focus();
       }
-      lista.addEventListener("input", revisar);
-      lista.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); agregar(); } });
-      lista.addEventListener("click", function (e) {
-        var q = e.target.closest("[data-quitar-tacto]");
-        if (q) { q.closest("[data-tacto-fila]").remove(); revisar(); return; }
-        var b = e.target.closest(".pv button");
-        if (!b) return;
-        var bs = b.parentNode.querySelectorAll("button");
-        bs[0].className = b === bs[0] ? "sel-p" : ""; bs[1].className = b === bs[1] ? "sel-v" : "";
-        revisar();
+      listas.forEach(function (lista) {
+        lista.addEventListener("input", revisar);
+        lista.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); agregar(lista.dataset.tactoLista); } });
+        lista.addEventListener("click", function (e) {
+          var q = e.target.closest("[data-quitar-tacto]");
+          if (q) { q.closest("[data-tacto-fila]").remove(); revisar(); }
+        });
       });
-      document.querySelector("[data-agregar-tacto]").addEventListener("click", agregar);
+      document.querySelectorAll("[data-agregar-tacto]").forEach(function (b) { b.addEventListener("click", function () { agregar(b.dataset.agregarTacto); }); });
+      revisar();
+    })();
+
+    // Parto: solo de una vaca o vaquillona preñada o parida (estimada) (RF-024, RN-003, RN-039)
+    var PARTO_VACAS = {
+      "AB123 B081": ["Vaca", "preñada", "parición esperada del 06/06 al 21/10/2026"],
+      "AB123 B126": ["Vaca", "preñada", "parición esperada del 06/06 al 21/10/2026"],
+      "AB123 B090": ["Vaca", "estimada", "parida (estimada) el 20/10/2025: el parto la reemplaza"],
+      "AB123 B133": ["Vaca", "vacía"],
+      "AB123 C022": ["un novillito"],
+      "AB123 C061": ["un ternero"]
+    };
+    var partoElegido = null;
+    function revisarParto() {
+      var id = identificar(document.getElementById("parto-vaca").value), c = id.caravana, v = PARTO_VACAS[c], msj = "", bien = false;
+      if (id.error) msj = id.error;
+      else if (id.vacio) msj = "";
+      else if (!v) msj = "⚠ No está dada de alta. Revisá el número.";
+      else if (v[0] !== "Vaca" && v[0] !== "Vaquillona") msj = "⚠ Es " + v[0] + ": solo paren vacas y vaquillonas.";
+      else if (v[1] === "vacía") msj = "⚠ Está vacía en el último tacto: solo se carga el parto de una vaca o vaquillona preñada.";
+      else { bien = true; msj = "✔ " + (id.chip ? "Chip de " + c + " · " : "") + v[0] + " · " + (v[1] === "preñada" ? "preñada, " : "") + v[2]; }
+      var est = document.querySelector("[data-parto-estado]");
+      est.textContent = msj; est.style.color = bien ? "var(--verde)" : "var(--rojo)";
+      partoElegido = bien ? { vaca: c.replace("AB123 ", ""), estimada: v[1] === "estimada" } : null;
+      document.getElementById("btn-siguiente").disabled = !bien;
+    }
+    function irParto() {
+      if (!partoElegido) return;
+      location.href = "paricion.html?vaca=" + partoElegido.vaca + (partoElegido.estimada ? "&estimada" : "") + "&desde=jornada";
+    }
+    document.getElementById("parto-vaca").addEventListener("input", revisarParto);
+    document.getElementById("parto-vaca").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); irParto(); } });
+    window.revisarParto = revisarParto; window.irParto = irParto;
+    if (tipoActual === "parto") revisarParto();
+
+    // Servicio: uno solo por temporada, con sus fechas, sus toros y una observación; las vacas se asocian en el tacto (RF-022, RN-004, RN-008)
+    var SERVICIOS_CARGADOS = { "2025": "del 27/08/2025 al 11/01/2026", "2026": "desde el 01/09/2026" };
+    (function () {
+      var temp = document.getElementById("serv-temporada"), desde = document.getElementById("serv-desde"), hasta = document.getElementById("serv-hasta"), obs = document.getElementById("serv-obs");
+      function fecha(v) { var p = v.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
+      function ddmm(d, anio) { return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + (anio ? "/" + d.getFullYear() : ""); }
+      function mas283(v) { var d = fecha(v); d.setDate(d.getDate() + 283); return d; }
+      function revisar() {
+        var de = desde.value, ha = hasta.value;
+        var toros = [].map.call(document.querySelectorAll("[data-serv-toro]:checked"), function (c) { return c.parentNode.textContent.trim(); });
+        var est = document.querySelector("[data-serv-estado]"), msj, bien = false;
+        if (SERVICIOS_CARGADOS[temp.value]) msj = "⚠ La temporada " + temp.value + " ya tiene su servicio (" + SERVICIOS_CARGADOS[temp.value] + "). Hay uno solo por año: si cambiaste los toros, editalo en Reproducción y anotalo en la observación.";
+        else if (!toros.length) msj = "⚠ Elegí al menos un toro.";
+        else if (!de) msj = "⚠ Falta la fecha en que entran los toros.";
+        else if (ha && ha < de) msj = "⚠ Salen antes de entrar.";
+        else { bien = true; msj = toros.length + (toros.length === 1 ? " toro" : " toros") + " · parición esperada " + (ha ? "del " + ddmm(mas283(de)) + " al " + ddmm(mas283(ha), true) : "desde el " + ddmm(mas283(de), true)); }
+        est.textContent = msj; est.style.color = bien ? "" : "var(--rojo)";
+        document.querySelector("[data-res-serv-temporada]").textContent = temp.value;
+        document.querySelector("[data-res-serv-obs]").textContent = obs.value.trim() || "—";
+        document.querySelector("[data-res-serv-toros]").textContent = toros.length ? toros.slice(0, -1).join(", ") + (toros.length > 1 ? " y " : "") + toros[toros.length - 1] : "—";
+        document.querySelector("[data-res-serv-fechas]").textContent = (de ? ddmm(fecha(de), true) : "—") + (ha ? " al " + ddmm(fecha(ha), true) : " · falta la salida");
+        document.querySelector("[data-res-paricion]").textContent = bien ? (ha ? "Del " + ddmm(mas283(de)) + " al " + ddmm(mas283(ha), true) : "Desde el " + ddmm(mas283(de), true)) : "—";
+        var conf = document.querySelector("[data-res-servicio-confirmar]");
+        conf.disabled = !bien;
+        conf.dataset.guardar = "Servicio guardado: " + toros.length + (toros.length === 1 ? " toro" : " toros") + (de ? " desde el " + ddmm(fecha(de), true) : "");
+      }
+      [temp, desde, hasta, obs].forEach(function (i) { i.addEventListener("input", revisar); i.addEventListener("change", revisar); });
+      document.querySelector("[data-serv-toros]").addEventListener("change", revisar);
       revisar();
     })();
 

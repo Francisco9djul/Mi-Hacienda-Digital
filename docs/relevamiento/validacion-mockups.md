@@ -80,8 +80,12 @@
 - [ ] **F13 — Análisis** (raspaje de toros, sangrado, resultado por animal) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=analisis) — `Adicional`
   - Fecha OK: ____ · Observaciones:
 - [ ] **F14 — Tacto** (preñada o vacía, parición esperada) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=tacto) — `MVP`
+  - Mostrar en el [MVP](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=tacto): el tacto se asocia al servicio de la temporada (no se elige: hay uno por año) y la parición esperada sale de ese servicio. Se cargan solo las vacías (B133, A140) y, opcionalmente, las que no pasaron (C015); el resto queda preñada (97 − 1 − 2 = 94).
+  - [ ] ¿Le sirve cargar solo las vacías? ¿Siempre pasan todas las vacas y vaquillonas, o a veces queda alguna sin tactar?
   - Fecha OK: ____ · Observaciones:
 - [ ] **F15 — Servicio** (entrada y salida de los 4 toros) · [abrir](../07-modelado/mockups/jornada-nueva.html?tipo=servicio) — `MVP`
+  - Mostrar en el [MVP](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=servicio): un solo servicio por año, con fechas, toros y observación (sin vacas); no deja cargar un segundo servicio en el mismo año. En [Reproducción](../07-modelado/mockups-mvp/reproduccion.html#temporada), el servicio 2025 con los 4 toros y el cambio de toros anotado en la observación (del 27/08 al 31/10 con A007 y A011, desde el 01/11 con A102 y A115).
+  - [ ] Cuando cambia los toros a mitad de la temporada, ¿le alcanza con anotarlo como observación? ¿Tacta todas las vacas de la temporada juntas?
   - Fecha OK: ____ · Observaciones:
 - [ ] **F16 — Yerra** (castración: terneros con y sin caravana, y cantidad de vaquillonas) · [abrir](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=castrar) — `MVP`
   - [ ] ¿Qué cuenta como vaquillonas en la yerra: las terneras hembras o todas las vaquillonas del campo?

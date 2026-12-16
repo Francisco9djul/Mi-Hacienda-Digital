@@ -29,8 +29,8 @@
 | RF-019 | Alertas sanitarias | OE-02 | M3 | HU-19 | CP-019, CP-016b | M | 4 | Pendiente |
 | RF-020 | Historial sanitario | OE-02 | M3 | HU-20 | CP-020 | M | 4 | Pendiente |
 | RF-021 | Registrar celos (opcional) | OE-03 | M4 | HU-21 | CP-021 | C | 5 | Pendiente |
-| RF-022 | Temporada de servicio con toros en grupo | OE-03 | M4 | HU-22 | CP-022 | M | 5 | Pendiente |
-| RF-023 | Tacto y período de parición esperado | OE-03 | M4 | HU-23 | CP-023 | M | 5 | Pendiente |
+| RF-022 | Servicio de la temporada, uno por año | OE-03 | M4 | HU-22 | CP-022, CP-022b | M | 5 | Pendiente |
+| RF-023 | Tacto y período de parición esperado | OE-03 | M4 | HU-23 | CP-023, CP-023b | M | 5 | Pendiente |
 | RF-024 | Parición (suma las crías a los sin identificar) | OE-03 | M4 | HU-24 | CP-024 | M | 5 | Pendiente |
 | RF-025 | Abortos | OE-03 | M4 | HU-25 | CP-025 | S | 5 | Pendiente |
 | RF-027 | Alertas reproductivas | OE-03 | M4 | HU-27 | CP-027 | S | 5 | Pendiente |
@@ -88,11 +88,11 @@
 | RN-001 | RF-005, RF-006, RF-014 | CP-005, CP-005d, CP-005f, CP-006, CP-014 |
 | RN-002 | RF-007, RF-015 | CP-007 |
 | RN-003 | RF-021 a RF-025 | CP-021 |
-| RN-004 | RF-022 | CP-022 |
+| RN-004 | RF-022 | CP-022, CP-022b |
 | RN-005 | RF-024 | CP-024, CP-024b |
 | RN-006 | RF-005, RF-010 | CP-010, CP-005g |
 | RN-007 | Todos los eventos | CP-016 |
-| RN-008 | RF-023 | CP-023 |
+| RN-008 | RF-023 | CP-023, CP-023b |
 | RN-009 | RF-017, RF-041 | CP-017, CP-041c |
 | RN-010 | RF-019, RF-036, RF-051 | CP-019, CP-036, CP-051 |
 | RN-011 | RF-003, RF-004, RF-007 | CP-004, CP-007 |
