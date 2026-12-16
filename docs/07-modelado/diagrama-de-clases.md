@@ -246,7 +246,10 @@ classDiagram
         +TipoParto tipoParto
         +List~Cria~ crias
         +bool mellizos
+        +bool estimada
+        +bool murioMadre
         +criasVivas() int
+        +estimarPariciones(fecha)$ List~Paricion~
     }
     class Cria {
         +Sexo sexo
@@ -551,3 +554,4 @@ classDiagram
 | 0.48 | 2026-12-12 | Francisco Garcia Martinez | Se quitan `Jornada.cantidad` y `edadDesteteDias` (sin destete) |
 | 0.49 | 2026-12-14 | Francisco Garcia Martinez | `Animal.formaAlta` y enum `FormaAlta` (carga rápida de terneros, RF-054) |
 | 0.50 | 2026-12-14 | Francisco Garcia Martinez | `Venta`: sin `desbastePct`; `tipoCambio`, `precioKgUsd()` y `totalUsd()` (RN-020) |
+| 0.51 | 2026-12-15 | Francisco Garcia Martinez | `TemporadaServicio` es el único servicio del año: entrada, salida, toros y observación, sin vacas ni toro por vaca; el tacto se asocia a la temporada (RF-022, RF-023, RN-004); `Paricion.estimada`, `murioMadre` y `estimarPariciones(fecha)` (RF-055, RN-039); TemporadaServicio.anio (año en que empieza) |

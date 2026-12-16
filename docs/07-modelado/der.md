@@ -272,6 +272,7 @@ erDiagram
         date fecha
         date fecha_hasta
         string resultado_tacto
+        bool estimada
         int meses_gestacion
         date fecha_probable_parto
         string tipo_parto
@@ -281,6 +282,9 @@ erDiagram
         string sexo_cria2
         string pelaje_cria2
         string estado_cria2
+        string sexo_cria3
+        string pelaje_cria3
+        string estado_cria3
         string observaciones
         bool anulado
         string motivo_anulacion
@@ -456,7 +460,7 @@ erDiagram
 | `EVENTO_REPRODUCTIVO.tipo` | `CELO`, `SERVICIO`, `TACTO`, `PARICION`, `ABORTO` | Los atributos usados dependen del tipo (ver abajo) |
 | `EVENTO_REPRODUCTIVO.resultado_tacto` | `PRENADA`, `VACIA`, `NO_TACTADA` | En la jornada de tacto se cargan las `VACIA` y, opcionalmente, las `NO_TACTADA`; el resto de las vacas y vaquillonas activas recibe `PRENADA` (RF-023) |
 | `EVENTO_REPRODUCTIVO.tipo_parto` | `NORMAL`, `ASISTIDO`, `CESAREA` | |
-| `EVENTO_REPRODUCTIVO.estado_cria`, `estado_cria2` | `VIVA`, `MUERTA` | Solo en `PARICION`; los de la segunda cría, si son mellizos. Cada `VIVA` suma 1 a `sin_identificar` (RN-005, RN-034); no se crea ningún animal. `MUERTA` cuenta en la mortalidad de terneros (RN-016). `sexo_cria` y `pelaje_cria` sirven para el conteo de la parición |
+| `EVENTO_REPRODUCTIVO.estado_cria`, `estado_cria2`, `estado_cria3` | `VIVA`, `MUERTA` | Solo en `PARICION`; los de la segunda cría, si son mellizos, y los de la tercera, si son trillizos. Cada `VIVA` suma 1 a `sin_identificar` (RN-005, RN-034); no se crea ningún animal. `MUERTA` cuenta en la mortalidad de terneros (RN-016). `sexo_cria` y `pelaje_cria` sirven para el conteo de la parición |
 | `JORNADA.fecha` | Fecha | El día de trabajo. Todos los eventos de la jornada la toman; lo hecho otro día va en otra jornada (RN-023) |
 | `JORNADA.tipo` | `VACUNACION`, `DESPARASITACION`, `TACTO`, `SERVICIO`, `PESADA`, `VENTA`, `VENTA_TERNEROS`, `ENFERMEDAD`, `ANALISIS`, `COMPRA`, `YERRA`, `ALIMENTACION` | |
 
@@ -467,7 +471,7 @@ erDiagram
 | `CELO` | fecha, observaciones |
 | `SERVICIO` | Solo para el servicio individual de una hembra con `toro_id` y fecha (RN-004). El servicio con toros en grupo no crea eventos por hembra: es la propia `TEMPORADA_SERVICIO` (una por año, `anio` único), con la entrada y la salida de los toros (`fecha_inicio`, `fecha_fin`), sus toros (`TEMPORADA_TORO`) y una `observacion` (por ejemplo, si cambió los toros a mitad de la temporada). Las vacas se asocian en el tacto |
 | `TACTO` | fecha, resultado_tacto, meses_gestacion (opcional), temporada_id (el servicio de la temporada), fecha_probable_parto (solo si hay meses de gestación; si no, se usa el período de parición de la temporada, RN-008) |
-| `PARICION` | fecha, tipo_parto, sexo_cria, pelaje_cria, estado_cria y, si son mellizos, sexo_cria2, pelaje_cria2, estado_cria2 |
+| `PARICION` | fecha, tipo_parto, sexo_cria, pelaje_cria, estado_cria y, si son mellizos, sexo_cria2, pelaje_cria2, estado_cria2 (y si son trillizos, sexo_cria3, pelaje_cria3, estado_cria3). `estimada` (bool): el sistema crea la parición estimada, sin crías ni movimiento de sin identificar, cuando termina la gestación (RN-039); al cargar el parto se anula la estimada y se crea la cargada. Si la vaca murió en el parto, la baja (`ANIMAL.motivo_baja` = `MUERTE`, `causa_muerte` = `PARTO`) apunta a este evento |
 | `ABORTO` | fecha, observaciones |
 
 > **Alternativa a evaluar en la etapa 2:** dividir `EVENTO_REPRODUCTIVO` en una tabla por tipo (herencia tabla-por-tipo) si los campos nulos complican las validaciones. Se decide al implementar el esquema en Prisma, el ORM elegido.
@@ -537,3 +541,4 @@ erDiagram
 | 0.59 | 2026-12-14 | Francisco Garcia Martinez | `VENTA`: sin `desbaste_pct`; nuevo `tipo_cambio` (dólar del día) y los importes en dólares calculados (RN-020) |
 | 0.60 | 2026-12-14 | Francisco Garcia Martinez | `ANIMAL.forma_alta`: en la carga rápida, la raza se elige por rango (RN-038) |
 | 0.61 | 2026-12-14 | Francisco Garcia Martinez | `VENTA.tipo_cambio` opcional (RN-020) |
+| 0.62 | 2026-12-15 | Francisco Garcia Martinez | Un solo servicio por temporada (`TEMPORADA_SERVICIO.anio` único), con fechas, toros (`TEMPORADA_TORO`), `observacion` y `jornada_id`, sin eventos por hembra ni toro por vaca; el tacto se asocia a la temporada (RF-022, RF-023, RN-004, RN-008); `resultado_tacto` suma `NO_TACTADA` (la vaca no pasó por el tacto); `EVENTO_REPRODUCTIVO.estimada` para la parición estimada (RN-039) y vaca muerta en el parto con `causa_muerte` = `PARTO`; tercera cría en la parición (trillizos); TEMPORADA_SERVICIO.anio (año en que empieza) en lugar de nombre |

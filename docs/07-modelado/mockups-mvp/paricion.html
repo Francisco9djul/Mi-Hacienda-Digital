@@ -23,14 +23,23 @@
     </div>
   </div>
 
+  <div class="aviso info oculto" id="aviso-estimada" style="margin-bottom:1rem"><i data-ico="info"></i><div>El sistema la dio como <strong>parida (estimada)</strong> el <span data-fecha-est>20/10/2025</span>, sin crías. Al guardar, se reemplaza por este parto.</div></div>
+
   <form class="card">
     <div class="form-grid">
-      <p class="seccion-form completo">El parto</p>
-      <div class="campo">
-        <label for="fecha">Fecha del parto <span class="req">*</span></label>
-        <input class="input" id="fecha" type="date" value="2026-10-10">
+      <p class="seccion-form completo">Qué pasó</p>
+      <div class="campo completo">
+        <span class="label">¿Qué pasó? <span class="req">*</span></span>
+        <div class="opciones">
+          <label><input type="radio" name="que" value="parto" checked> Parió</label>
+          <label><input type="radio" name="que" value="aborto"> Abortó (perdió la preñez)</label>
+        </div>
       </div>
       <div class="campo">
+        <label for="fecha"><span data-label-fecha>Fecha del parto</span> <span class="req">*</span></label>
+        <input class="input" id="fecha" type="date" value="2026-10-10">
+      </div>
+      <div class="campo" data-solo-parto>
         <span class="label">Tipo de parto</span>
         <div class="opciones">
           <label><input type="radio" name="tp" checked> Normal</label>
@@ -39,39 +48,52 @@
         </div>
       </div>
 
-      <p class="seccion-form completo">El ternero</p>
-      <div class="campo completo">
+      <p class="seccion-form completo" data-solo-parto>El ternero</p>
+      <div class="campo completo" data-solo-parto>
         <span class="label">¿Cuántos terneros?</span>
         <div class="opciones">
-          <label><input type="radio" name="cant" checked onchange="mellizos(false)"> Uno</label>
-          <label><input type="radio" name="cant" onchange="mellizos(true)"> Mellizos</label>
+          <label><input type="radio" name="cant" value="1" checked> Uno</label>
+          <label><input type="radio" name="cant" value="2"> Mellizos</label>
+          <label><input type="radio" name="cant" value="3"> Trillizos</label>
         </div>
       </div>
-      <div class="campo">
+      <div class="campo" data-solo-parto>
         <span class="label">Estado <span class="req">*</span></span>
         <div class="opciones">
-          <label><input type="radio" name="ec" checked onchange="cria(true)"> Vivo</label>
-          <label><input type="radio" name="ec" onchange="cria(false)"> Nació muerto</label>
+          <label><input type="radio" name="ec" value="vivo" checked> Vivo</label>
+          <label><input type="radio" name="ec" value="muerto"> Nació muerto</label>
         </div>
       </div>
-      <div class="campo">
+      <div class="campo" data-solo-parto>
         <span class="label">Sexo <span class="req">*</span></span>
         <div class="opciones">
           <label><input type="radio" name="sx" checked> Macho</label>
           <label><input type="radio" name="sx"> Hembra</label>
         </div>
       </div>
-      <div class="campo" id="c-pelaje">
+      <div class="campo" id="c-pelaje" data-solo-parto>
         <label for="pel">Pelaje</label>
         <select class="input" id="pel"><option>Negro</option><option>Colorado</option></select>
       </div>
-      <div class="completo oculto" id="mellizo2">
-        <p class="seccion-form">Segundo ternero (mellizo)</p>
+      <div class="completo oculto" id="mellizo2" data-cria="2">
+        <p class="seccion-form">Segundo ternero</p>
         <div class="form-grid">
-          <div class="campo"><span class="label">Estado</span><div class="opciones"><label><input type="radio" name="ec2" checked> Vivo</label><label><input type="radio" name="ec2"> Nació muerto</label></div></div>
+          <div class="campo"><span class="label">Estado</span><div class="opciones"><label><input type="radio" name="ec2" value="vivo" checked> Vivo</label><label><input type="radio" name="ec2" value="muerto"> Nació muerto</label></div></div>
           <div class="campo"><span class="label">Sexo</span><div class="opciones"><label><input type="radio" name="sx2"> Macho</label><label><input type="radio" name="sx2" checked> Hembra</label></div></div>
           <div class="campo"><label>Pelaje</label><select class="input"><option>Negro</option><option>Colorado</option></select></div>
         </div>
+      </div>
+      <div class="completo oculto" id="mellizo3" data-cria="3">
+        <p class="seccion-form">Tercer ternero</p>
+        <div class="form-grid">
+          <div class="campo"><span class="label">Estado</span><div class="opciones"><label><input type="radio" name="ec3" value="vivo" checked> Vivo</label><label><input type="radio" name="ec3" value="muerto"> Nació muerto</label></div></div>
+          <div class="campo"><span class="label">Sexo</span><div class="opciones"><label><input type="radio" name="sx3" checked> Macho</label><label><input type="radio" name="sx3"> Hembra</label></div></div>
+          <div class="campo"><label>Pelaje</label><select class="input"><option>Negro</option><option>Colorado</option></select></div>
+        </div>
+      </div>
+      <div class="campo completo" data-solo-parto>
+        <span class="label">¿Murió la vaca en el parto?</span>
+        <div class="opciones"><label><input type="checkbox" id="murio-vaca" onchange="murioVaca(this.checked)"> Sí, murió la vaca</label></div>
       </div>
       <div class="campo completo">
         <label for="obs">Observaciones</label>
@@ -80,28 +102,89 @@
     </div>
 
     <div class="aviso info mt" id="aviso-cria"><i data-ico="info"></i>
-      <div>El parto queda en la ficha de la vaca <strong>AB123 B081</strong>. El ternero <strong>no se da de alta</strong>: suma 1 a los <strong>animales sin identificar</strong> (quedan <strong>16</strong>). Cuando lo caravanees, lo das de alta en <a href="animal-nuevo.html">Nuevo animal</a> o en la <a href="terneros-rapido.html">carga rápida de terneros</a>. La castración se carga en una jornada de castración, por cantidad.</div>
+      <div>El parto queda en la ficha de la vaca <strong data-vaca>AB123 B081</strong>. <span data-txt-vivos>El ternero <strong>no se da de alta</strong>: suma 1</span> a los <strong>animales sin identificar</strong> (quedan <strong data-quedan>16</strong>). Cuando lo caravanees, lo das de alta en <a href="animal-nuevo.html">Nuevo animal</a> o en la <a href="terneros-rapido.html">carga rápida de terneros</a>. La castración se carga en una jornada de castración, por cantidad.</div>
+    </div>
+    <div class="aviso warn mt oculto" id="aviso-aborto"><i data-ico="aviso"></i>
+      <div>La vaca <strong data-vaca>AB123 B081</strong> queda <strong>vacía</strong> y no pasa a parida (estimada). El aborto cuenta en los índices de la temporada. Si el ternero llegó a término y nació muerto, elegí <strong>Parió</strong> y marcá "Nació muerto".</div>
+    </div>
+    <div class="aviso danger mt oculto" id="aviso-vaca"><i data-ico="aviso"></i>
+      <div>La vaca <strong data-vaca>AB123 B081</strong> se <strong>da de baja por muerte</strong> (causa: parto) y queda en el reporte de pariciones. Las crías vivas suman igual a los animales sin identificar.</div>
     </div>
     <div class="aviso warn mt oculto" id="aviso-muerta"><i data-ico="aviso"></i>
-      <div>El ternero muerto queda registrado en el parto y <strong>cuenta en la mortalidad de terneros</strong> de la temporada. No suma a los animales sin identificar.</div>
+      <div><span data-txt-muertos>El ternero muerto queda registrado</span> en el parto y <strong>cuenta en la mortalidad de terneros</strong> de la temporada. No suma a los animales sin identificar.</div>
     </div>
 
     <div class="form-pie">
       <a class="btn" href="animal-ficha.html">Cancelar</a>
-      <button class="btn btn-primario btn-grande" type="button" data-guardar="Guardado. Parto registrado: ahora hay 16 animales sin identificar." data-ir="animal-ficha.html">GUARDAR</button>
+      <button class="btn btn-primario btn-grande" type="button" id="btn-guardar" data-guardar="Guardado. Parto registrado: ahora hay 16 animales sin identificar." data-ir="animal-ficha.html">GUARDAR</button>
     </div>
   </form>
 
 </main>
 
 <script>
-  function mellizos(si) {
-    document.getElementById("mellizo2").classList.toggle("oculto", !si);
+  // La vaca llega por la URL desde Nueva jornada → Parto, la ficha o Reproducción (paricion.html?vaca=B081)
+  (function () {
+    var q = new URLSearchParams(location.search), vaca = q.get("vaca");
+    var DATOS = {
+      B081: "Vaca · Preñada (tacto 14/04/2026) · Parición esperada del 06/06 al 21/10/2026",
+      B126: "Vaca · Preñada (tacto 14/04/2026) · Parición esperada del 06/06 al 21/10/2026",
+      B090: "Vaca · Parida (estimada) el 20/10/2025",
+      B105: "Vaca · Parida (estimada) el 20/10/2025",
+      B111: "Vaca · Parida (estimada) el 20/10/2025"
+    };
+    // Si se llega desde una vaca parida (estimada), el parto cargado la reemplaza (RN-039)
+    document.getElementById("aviso-estimada").classList.toggle("oculto", !q.has("estimada"));
+    if (vaca && DATOS[vaca]) {
+      var c = "AB123 " + vaca;
+      document.querySelector(".caravana-grande").textContent = c;
+      document.querySelector(".ficha-cab p").textContent = c + " · " + DATOS[vaca];
+      document.querySelectorAll("[data-vaca]").forEach(function (el) { el.textContent = c; });
+      var est = DATOS[vaca].match(/estimada\) el (\S+)/);
+      if (est) document.querySelector("[data-fecha-est]").textContent = est[1];
+    }
+    if (q.get("desde") === "jornada") {
+      var volver = document.querySelector(".volver");
+      volver.lastChild.textContent = " Volver a Nueva jornada";
+      volver.href = "jornada-nueva.html?tipo=parto";
+      document.querySelector('.form-pie a.btn').href = "jornada-nueva.html?tipo=parto";
+    } else if (vaca) {
+      document.querySelector(".volver").lastChild.textContent = " Volver a la vaca AB123 " + vaca;
+    }
+  })();
+  function murioVaca(si) {
+    document.getElementById("aviso-vaca").classList.toggle("oculto", !si);
   }
-  function cria(vivo) {
-    ["aviso-cria"].forEach(function (id) { document.getElementById(id).classList.toggle("oculto", !vivo); });
-    document.getElementById("aviso-muerta").classList.toggle("oculto", vivo);
+  // Crías del parto: uno, mellizos o trillizos; cada cría viva suma 1 a los sin identificar (RN-005, RN-034)
+  var SIN_IDENTIFICAR = 15;
+  function contarCrias() {
+    var n = +document.querySelector('input[name="cant"]:checked').value, vivos = 0, muertos = 0;
+    // Aborto: la vaca no parió; queda vacía y no pasa a parida (estimada) (RF-025, RN-039)
+    var aborto = document.querySelector('input[name="que"]:checked').value === "aborto";
+    document.querySelectorAll("[data-solo-parto]").forEach(function (el) { el.classList.toggle("oculto", aborto); });
+    document.getElementById("aviso-aborto").classList.toggle("oculto", !aborto);
+    document.querySelector("[data-label-fecha]").textContent = aborto ? "Fecha del aborto" : "Fecha del parto";
+    document.querySelector("h1").textContent = aborto ? "Registrar aborto" : "Registrar parto";
+    if (aborto) {
+      ["mellizo2", "mellizo3", "aviso-cria", "aviso-muerta", "aviso-vaca"].forEach(function (id) { document.getElementById(id).classList.add("oculto"); });
+      document.getElementById("btn-guardar").dataset.guardar = "Aborto registrado: la vaca queda vacía.";
+      return;
+    }
+    document.getElementById("aviso-vaca").classList.toggle("oculto", !document.getElementById("murio-vaca").checked);
+    document.getElementById("mellizo2").classList.toggle("oculto", n < 2);
+    document.getElementById("mellizo3").classList.toggle("oculto", n < 3);
+    ["ec", "ec2", "ec3"].slice(0, n).forEach(function (nombre) {
+      if (document.querySelector('input[name="' + nombre + '"]:checked').value === "vivo") vivos++; else muertos++;
+    });
+    document.getElementById("aviso-cria").classList.toggle("oculto", !vivos);
+    document.getElementById("aviso-muerta").classList.toggle("oculto", !muertos);
+    document.querySelector("[data-txt-vivos]").innerHTML = vivos === 1 ? "El ternero <strong>no se da de alta</strong>: suma 1" : "Los " + vivos + " terneros vivos <strong>no se dan de alta</strong>: suman " + vivos;
+    document.querySelector("[data-quedan]").textContent = SIN_IDENTIFICAR + vivos;
+    document.querySelector("[data-txt-muertos]").textContent = muertos === 1 ? "El ternero muerto queda registrado" : "Los " + muertos + " terneros muertos quedan registrados";
+    document.getElementById("btn-guardar").dataset.guardar = "Guardado. Parto registrado" + (vivos ? ": ahora hay " + (SIN_IDENTIFICAR + vivos) + " animales sin identificar." : ".");
   }
+  document.querySelector("form").addEventListener("change", contarCrias);
+  contarCrias();
 </script>
 
 </body>

@@ -134,6 +134,9 @@
   - Mostrar: paridas, nacidos por pelaje y sexo, mellizos, vacas que faltan parir.
   - Fecha OK: ____ · Observaciones:
 - [ ] **F31 — Registrar un parto (y mellizos)** · [parto](../07-modelado/mockups/paricion.html) — `MVP`
+  - Mostrar en el [MVP](../07-modelado/mockups-mvp/paricion.html): el parto con la vaca muerta (se da de baja) y, en [Reproducción](../07-modelado/mockups-mvp/reproduccion.html#t24-estimadas) (temporada 2024), las paridas estimadas que el sistema pasó solas al terminar la gestación, sin sumar crías, con el aviso de cargar el conteo de cabezas.
+  - Mostrar también cómo se llega al parto: [Nueva jornada → Parto](../07-modelado/mockups-mvp/jornada-nueva.html?tipo=parto) escribiendo la caravana de la vaca, o la opción Parto o aborto de Registrar evento en la [ficha](../07-modelado/mockups-mvp/animal-ficha.html) (solo en vacas y vaquillonas preñadas). En la misma pantalla se registra el aborto ("¿Qué pasó?: Abortó").
+  - [ ] ¿Le sirve que las preñadas pasen solas a paridas? ¿Cuándo cuenta las cabezas después de la parición?
   - Mostrar: la cría no se da de alta; suma 1 a los animales sin identificar.
   - Fecha OK: ____ · Observaciones:
 - [ ] **F32 — Temporada de servicio y servicio individual** · [temporada](../07-modelado/mockups/reproduccion.html#temporada) — `MVP` (adicional: servicio individual)
@@ -244,3 +247,4 @@
 | 0.38 | 2026-12-14 | Francisco Garcia Martinez | F46: venta general y registro de la venta |
 | 0.39 | 2026-12-14 | Francisco Garcia Martinez | F46: los terneros que se venden llevan solo la caravana electrónica; carga rápida y venta por rango de chips |
 | 0.40 | 2026-12-14 | Francisco Garcia Martinez | F46: raza por rango en la carga rápida |
+| 0.41 | 2026-12-15 | Francisco Garcia Martinez | F14 y F15: un solo servicio por año en el MVP, con el cambio de toros como observación, y preguntas para el productor; F31: las estimadas se muestran en la temporada 2024; F14: el tacto carga solo las vacías y las que no pasaron; F31: vaca muerta en el parto y parición estimada; F31: cómo se llega al parto; F31: el aborto en la pantalla del parto |

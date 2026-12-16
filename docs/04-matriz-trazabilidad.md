@@ -31,11 +31,11 @@
 | RF-021 | Registrar celos (opcional) | OE-03 | M4 | HU-21 | CP-021 | C | 5 | Pendiente |
 | RF-022 | Servicio de la temporada, uno por año | OE-03 | M4 | HU-22 | CP-022, CP-022b | M | 5 | Pendiente |
 | RF-023 | Tacto y período de parición esperado | OE-03 | M4 | HU-23 | CP-023, CP-023b | M | 5 | Pendiente |
-| RF-024 | Parición (suma las crías a los sin identificar) | OE-03 | M4 | HU-24 | CP-024 | M | 5 | Pendiente |
+| RF-024 | Parición (suma las crías a los sin identificar; vaca muerta en el parto) | OE-03 | M4 | HU-24 | CP-024, CP-024c, CP-024d, CP-024e | M | 5 | Pendiente |
 | RF-025 | Abortos | OE-03 | M4 | HU-25 | CP-025 | S | 5 | Pendiente |
 | RF-027 | Alertas reproductivas | OE-03 | M4 | HU-27 | CP-027 | S | 5 | Pendiente |
 | RF-028 | Stock por categoría | OE-04 | M5 | HU-28 | CP-028 | M | 6 | Pendiente |
-| RF-029 | Índices reproductivos | OE-04 | M5 | HU-29 | CP-029 | M | 6 | Pendiente |
+| RF-029 | Índices reproductivos | OE-04 | M5 | HU-29 | CP-029, CP-029c | M | 6 | Pendiente |
 | RF-030 | Mortandad, bajas y mortalidad de terneros | OE-04 | M5 | HU-30 | CP-030 | M | 6 | Pendiente |
 | RF-031 | Cobertura sanitaria | OE-02, OE-04 | M5 | HU-31 | CP-031 | S | 6 | Pendiente |
 | RF-032 | Filtros de reportes | OE-04 | M5 | HU-32 | CP-032 | S | 6 | Pendiente |
@@ -60,6 +60,7 @@
 | RF-050 | Permisos por rol | OE-05 | M1 | HU-50 | CP-050 | M | 3 | Pendiente |
 | RF-052 | Animales sin identificar: ver y corregir | OE-01, OE-04 | M2 | HU-52 | CP-052, CP-052b, CP-052c | M | 3 | Pendiente |
 | RF-054 | Carga rápida de terneros por rango | OE-01, OE-04 | M2 | HU-54 | CP-054, CP-054b | M | 3 | Pendiente |
+| RF-055 | Parición estimada | OE-03 | M4 | HU-55 | CP-055 | M | 3 | Pendiente |
 
 ## Requisitos no funcionales
 
@@ -100,7 +101,7 @@
 | RN-013 | RF-005, RF-006, RF-014 | CP-005b, CP-005f, CP-006c |
 | RN-014 | RF-015, RF-054 | CP-026b, CP-054 |
 | RN-015 | RF-016, RF-018, RF-019 | CP-018b, CP-018g |
-| RN-016 | RF-024, RF-030, RF-039 | CP-039 |
+| RN-016 | RF-024, RF-030, RF-039 | CP-024c, CP-039 |
 | RN-017 | RF-039 | CP-039 |
 | RN-018 | RF-015, RF-054 | CP-026b, CP-026c, CP-054 |
 | RN-019 | RF-042 | CP-042 |
@@ -123,6 +124,7 @@
 | RN-036 | RF-005, RF-006, RF-010, RF-014, RF-043 | CP-005j, CP-006d, CP-010b, CP-010c, CP-010d, CP-014b, CP-043c |
 | RN-037 | RF-049 | CP-049b, CP-049c |
 | RN-038 | RF-015, RF-054 | CP-026b, CP-026d, CP-054, CP-054b |
+| RN-039 | RF-024, RF-027, RF-029, RF-055 | CP-027, CP-055 |
 
 ## Cobertura
 
@@ -190,3 +192,4 @@
 | 0.49 | 2026-12-14 | Francisco Garcia Martinez | Nuevos RF-054 (HU-54, CP-054, CP-054b) y RN-038; RN-014, RN-018 y RN-034 con RF-054; RF-054 en OE-01 y OE-04 |
 | 0.50 | 2026-12-14 | Francisco Garcia Martinez | CP-026b y CP-026c (ventas de terneros y general) en RF-015 y RN-018 |
 | 0.51 | 2026-12-14 | Francisco Garcia Martinez | CP-026d en RF-015 y RN-038 |
+| 0.52 | 2026-12-15 | Francisco Garcia Martinez | CP-022b y CP-023b: el servicio de la temporada, uno por año (RF-022, RF-023, RN-004, RN-008); nuevos RF-055 (HU-55, CP-055) y RN-039; CP-024c en RF-024 y RN-016; CP-024d en RF-024; CP-024e en RF-024; CP-029c en RF-029 |

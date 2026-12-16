@@ -23,7 +23,7 @@
           <span class="badge danger oculto" data-trasladado>Dado de baja · llevado a otro campo el 10/07/2026</span>
           <span class="badge danger oculto" data-perdio>Perdió la caravana</span>
           <span class="badge ok">Preñada</span>
-          <span class="badge warn">Sin parir · la parición termina el 21/10</span>
+          <span class="badge warn">Sin parir · si no cargás el parto, el 21/10 pasa a parida (estimada)</span>
           <span class="badge warn">Sin desparasitar contra piojo</span>
         </div>
       </div>
@@ -37,8 +37,8 @@
         <div class="desplegable-menu">
           <div class="chico" style="padding:.4rem .85rem">Reproducción</div>
           <a href="#" data-abrir="modal-evento">Tacto</a>
-          <a href="paricion.html">Parto</a>
-          <a href="#" data-abrir="modal-evento">⚠️ Aborto</a>
+          <!-- Solo en vacas y vaquillonas preñadas o paridas (estimadas) (RF-024, RN-003) -->
+          <a href="paricion.html?vaca=B081" data-solo-prenada>Parto o aborto</a>
           <div class="chico" style="padding:.4rem .85rem">Sanidad</div>
           <a href="#" data-abrir="modal-enfermedad">Animal enfermo</a>
         </div>
@@ -271,7 +271,7 @@ motivoBaja();
   </div>
 </div>
 
-<!-- Modal: evento genérico (tacto, aborto) -->
+<!-- Modal: evento genérico (tacto) -->
 <div class="modal-fondo" id="modal-evento">
   <div class="modal" role="dialog">
     <div class="modal-cab"><h2>Tacto — AB123 B081</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>

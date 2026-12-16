@@ -43,6 +43,7 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | **Tacto** | Diagnóstico de preñez por palpación rectal. También puede hacerse por **ecografía**. En Los Álamos lo hace el productor en marzo – abril, sin anotar los meses de preñez. |
 | **Preñada / Vacía** | Resultado del diagnóstico: con cría en gestación o sin ella. |
 | **Parición** | Parto. También se le dice así a la temporada de partos. En Los Álamos, de fines de mayo a octubre. |
+| **Parida (estimada)** | Vaca preñada a la que el sistema da como parida porque terminó su gestación (salida de los toros del servicio + 283 días) sin que se cargara el parto. No suma crías a los animales sin identificar: se ajustan con el conteo de cabezas. Si el productor carga el parto, lo reemplaza. |
 | **Dentición (boca)** | Estado de los dientes que se usa para estimar la edad de un animal: diente de leche (de ternero, hasta 1 año, y hasta 1,5 años), 2, 4 y 6 dientes, boca llena y, después, el rasamiento (desgaste) de pinzas, medianos y extremos, hasta quedar sin dientes (RN-035). |
 | **Destete** | Separar a la cría de la madre. En Los Álamos se hace en dos tandas entre febrero y mayo, en general al vender los terneros. No se registra en el sistema. |
 | **Mellizos** | Dos crías de un mismo parto. |
@@ -141,3 +142,4 @@ Términos del campo y del proyecto que se usan en toda la documentación. Están
 | 0.35 | 2026-12-12 | Francisco Garcia Martinez | Destete: no se registra en el sistema; se quita el % de destete |
 | 0.36 | 2026-12-14 | Francisco Garcia Martinez | Dólar del día; el desbaste no se usa en la venta |
 | 0.37 | 2026-12-14 | Francisco Garcia Martinez | El dólar del día es opcional |
+| 0.38 | 2026-12-15 | Francisco Garcia Martinez | Temporada de servicio: un solo servicio por año, con el cambio de toros como observación; % de preñez y de parición sobre las vacas tactadas; Parida (estimada); % de abortos; la temporada se nombra por el año en que empieza |

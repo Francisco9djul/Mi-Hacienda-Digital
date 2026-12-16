@@ -429,17 +429,31 @@
 **Como** productor, **quiero** registrar el parto con el sexo y el pelaje de cada cría, **para** tener el conteo de la parición y saber cuántos animales sin identificar tengo.
 - RF-024 · Prioridad **M** · 5 pts
 - **Criterios de aceptación:**
-  - Registro fecha, tipo de parto (normal, asistido, cesárea) y si fueron **mellizos**. Por cada cría: sexo, pelaje y estado (viva o muerta).
+  - Registro fecha, tipo de parto (normal, asistido, cesárea) y si fueron **mellizos** o **trillizos**. Por cada cría: sexo, pelaje y estado (viva o muerta).
   - El parto queda en la ficha de la madre. La cría **no se da de alta**: cada cría viva suma 1 a los animales sin identificar y veo cuántos quedan (RN-005, RN-034). Cuando la caravaneo, la doy de alta (HU-05).
   - Si la cría nace muerta, queda registrada y cuenta en la mortalidad de terneros (RN-016).
+  - Si la vaca murió en el parto, lo marco y se da de baja por muerte con causa parto; queda en el reporte de pariciones.
+  - Llego al parto desde Nueva jornada → Parto, escribiendo la caravana (o el chip) de la vaca, o desde su ficha, con la opción **Parto** de Registrar evento, que solo aparece en vacas y vaquillonas preñadas o paridas (estimadas). Si la caravana es de un macho, de una vaca vacía o no existe, el sistema me avisa y no sigue (RN-003).
+  - Puedo cargar el parto antes o después de la fecha estimada; si la vaca ya figuraba como parida (estimada), el parto cargado la reemplaza (RN-039).
   - Si la madre era vaquillona, se sugiere pasarla a vaca.
+
+### HU-55 — Parición estimada
+**Como** productor, **quiero** que las vacas preñadas pasen solas a paridas cuando termina su gestación, **para** no tener que cargar todos los partos.
+- RF-055 · Prioridad **M** · 3 pts
+- Decisión del alumno (2026-12-15). ⚠️ Supuesto — a validar con el productor.
+- **Criterios de aceptación:**
+  - El día en que termina la gestación (salida de los toros del servicio del tacto + 283 días), las preñadas sin parto ni aborto cargado pasan a **parida (estimada)** (RN-039).
+  - Las estimadas se ven aparte de las cargadas en la ficha, en Reproducción y en los reportes.
+  - El parto estimado no suma crías a los animales sin identificar. Al terminar la parición, el sistema me avisa cuántos partos estimados no tienen crías cargadas para que cargue el conteo de cabezas (HU-52).
+  - Si veo que una estimada parió mellizos, que la cría nació muerta o que la vaca murió, cargo su parto y reemplaza al estimado (HU-24).
 
 ### HU-25 — Registrar abortos
 **Como** productor, **quiero** registrar abortos, **para** que los índices y el estado de la vaca sean correctos.
 - RF-025 · Prioridad **S** · 1 pt
 - **Criterios de aceptación:**
-  - Registro fecha y causa probable.
-  - La hembra vuelve a estado "vacía" y se cuenta en los índices de la temporada.
+  - Lo registro en la misma pantalla del parto (Nueva jornada → Parto, o Registrar evento → Parto o aborto en la ficha): en "¿Qué pasó?" elijo **Abortó** y cargo la fecha y, si quiero, una observación con la causa probable.
+  - La hembra vuelve a estado "vacía", no pasa a parida (estimada) (RN-039) y se cuenta en los índices de la temporada.
+  - Si el ternero llegó a término y nació muerto no es un aborto: elijo **Parió** y marco la cría como muerta (HU-24).
 
 ### HU-27 — Recibir alertas reproductivas
 **Como** productor, **quiero** saber qué vacas están por parir y cuáles quedaron vacías, **para** organizar el trabajo.
@@ -462,7 +476,7 @@
 - RF-029 · Prioridad **M** · 5 pts
 - **Criterios de aceptación:**
   - Elijo la temporada de servicio y veo los índices calculados según el [glosario](../00-glosario.md#índices-productivos) (RN-012).
-  - Veo el conteo de la parición: terneros nacidos por pelaje y sexo (por ejemplo, "46 terneros: 19 colorados y 27 negros"), vacas paridas, mellizos y vacas que faltan parir.
+  - Veo el conteo de la parición: terneros nacidos por pelaje y sexo (por ejemplo, "46 terneros: 19 colorados y 27 negros"), vacas paridas (cargadas y estimadas), abortos, mellizos, vacas que faltan parir y malas pariciones (terneros que nacieron muertos y vacas que murieron en el parto, RN-016).
   - Veo la comparación con temporadas anteriores (tabla y gráfico).
   - Cada índice muestra numerador y denominador, para poder controlarlo.
 
@@ -655,3 +669,4 @@
 | 0.87 | 2026-12-14 | Francisco Garcia Martinez | HU-54: raza por rango en la carga rápida de terneros |
 | 0.88 | 2026-12-14 | Francisco Garcia Martinez | HU-41: el dólar del día es opcional |
 | 0.89 | 2026-12-14 | Francisco Garcia Martinez | HU-54: el hasta con los últimos 3 números y el chip completo a la vista |
+| 0.90 | 2026-12-15 | Francisco Garcia Martinez | HU-22: un solo servicio por año, con toros y observación (el cambio de toros va en la observación), sin vacas; HU-23: el tacto se asocia al servicio de la temporada; HU-23: el tacto carga solo las vacías y, opcionalmente, las que no pasaron; nueva HU-55 (parición estimada); HU-24 con la vaca muerta en el parto y el reemplazo del parto estimado; HU-24: el parto desde Nueva jornada → Parto o desde la ficha; HU-24 admite trillizos; HU-25: el aborto se carga en la pantalla del parto; HU-29 con los abortos; HU-29: las malas pariciones en el conteo de la parición |
